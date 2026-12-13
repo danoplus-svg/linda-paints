@@ -553,14 +553,118 @@
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
     }
 
+    let staticPreviewMode = false;
+    const PREVIEW_CAT_KEY = 'lp_ghpages_catalog_v1';
+    const PREVIEW_ORD_KEY = 'lp_ghpages_orders_v1';
+
+    async function staticApiFallback(action, payload) {
+      let localCat = [];
+      try { localCat = JSON.parse(localStorage.getItem(PREVIEW_CAT_KEY) || '[]'); } catch (e) {}
+      if (!localCat.length) {
+        const seedRes = await fetch('assets/catalog-seed.json');
+        localCat = await seedRes.json();
+        try { localStorage.setItem(PREVIEW_CAT_KEY, JSON.stringify(localCat)); } catch (e) {}
+      }
+      let localOrd = [];
+      try { localOrd = JSON.parse(localStorage.getItem(PREVIEW_ORD_KEY) || '[]'); } catch (e) {}
+
+      const persistCat = () => { try { localStorage.setItem(PREVIEW_CAT_KEY, JSON.stringify(localCat)); } catch (e) {} };
+      const persistOrd = () => { try { localStorage.setItem(PREVIEW_ORD_KEY, JSON.stringify(localOrd)); } catch (e) {} };
+
+      if (action === 'catalog') {
+        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: 25, venmoHandle: 'LindaPaints', venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
+      }
+      if (action === 'login') return { ok: true, isAdmin: true };
+      if (action === 'logout') return { ok: true, isAdmin: false };
+      if (action === 'orders') return { ok: true, orders: localOrd };
+      if (action === 'save_painting') {
+        const entry = {
+          id: payload.id || ('art-' + Date.now()),
+          title: payload.title,
+          price: Math.max(1, Number(payload.price)),
+          category: payload.category || 'seascapes',
+          size: payload.size || 'Original Canvas',
+          frame: payload.frame || 'Framed canvas',
+          signature: payload.signature || 'Linda Demerchant',
+          marketplace: payload.marketplace || '',
+          desc: payload.desc || 'Original hand-painted canvas by Linda Demerchant.',
+          featured: Boolean(payload.featured),
+          isNew: Boolean(payload.isNew),
+          sold: false,
+          img: payload.imageDataUrl || payload.existingImg || '',
+          palette: ['#24474F', '#C88D55', '#E8DFD1', '#1C1917']
+        };
+        const idx = localCat.findIndex(a => a.id === entry.id);
+        if (idx !== -1) { entry.sold = localCat[idx].sold; localCat[idx] = { ...localCat[idx], ...entry }; }
+        else { localCat.unshift(entry); }
+        persistCat();
+        return { ok: true, painting: entry, artworks: localCat };
+      }
+      if (action === 'quick_update') {
+        const item = localCat.find(a => a.id === payload.id);
+        if (item) {
+          if (payload.price !== undefined) item.price = Math.max(1, Number(payload.price));
+          if (payload.sold !== undefined) item.sold = Boolean(payload.sold);
+          persistCat();
+        }
+        return { ok: true, artworks: localCat };
+      }
+      if (action === 'delete_painting') {
+        localCat = localCat.filter(a => a.id !== payload.id);
+        persistCat();
+        return { ok: true, artworks: localCat };
+      }
+      if (action === 'create_order') {
+        const orderedItems = [];
+        let sub = 0;
+        (payload.itemIds || []).forEach(id => {
+          const item = localCat.find(a => a.id === id);
+          if (item && !item.sold) { item.sold = true; orderedItems.push({ id: item.id, title: item.title, price: item.price }); sub += Number(item.price); }
+        });
+        const ship = payload.fulfillment === 'shipping' ? 25 : 0;
+        const order = {
+          id: 'LP-' + Math.floor(10000 + Math.random() * 90000),
+          date: new Date().toLocaleDateString(),
+          buyer: payload.name,
+          phone: payload.phone,
+          email: payload.email,
+          fulfillment: payload.fulfillment === 'pickup' ? 'Meriden, CT Local Pickup' : ('Insured Shipping: ' + (payload.address || 'Address provided')),
+          paymentMethod: payload.paymentMethod === 'venmo' ? 'Venmo' : 'Cash / Zelle at Pickup',
+          items: orderedItems,
+          total: sub + ship,
+          status: payload.paymentMethod === 'venmo' ? 'Awaiting Venmo' : 'Pending Pickup'
+        };
+        localOrd.unshift(order);
+        persistCat(); persistOrd();
+        return { ok: true, order, artworks: localCat };
+      }
+      if (action === 'update_order') {
+        const ord = localOrd.find(o => o.id === payload.id);
+        if (ord) { ord.status = payload.status; persistOrd(); }
+        return { ok: true, orders: localOrd };
+      }
+      return { ok: false, error: 'Unsupported action' };
+    }
+
     async function apiCall(action, payload = null) {
-      const opts = payload !== null
-        ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
-        : { method: 'GET' };
-      const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, opts);
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Request failed');
-      return data;
+      if (staticPreviewMode) return staticApiFallback(action, payload);
+      try {
+        const opts = payload !== null
+          ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
+          : { method: 'GET' };
+        const res = await fetch(`api.php?action=${encodeURIComponent(action)}`, opts);
+        const text = await res.text();
+        if (!text.trim().startsWith('{')) throw new Error('NON_JSON_STATIC_HOST');
+        const data = JSON.parse(text);
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Request failed');
+        return data;
+      } catch (err) {
+        if (action === 'catalog' && (err.message === 'NON_JSON_STATIC_HOST' || err.name === 'TypeError')) {
+          staticPreviewMode = true;
+          return staticApiFallback(action, payload);
+        }
+        throw err;
+      }
     }
 
     async function loadCatalog() {
