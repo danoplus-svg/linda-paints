@@ -1,0 +1,10 @@
+# Runtime data & uploaded photos on the live server
+data/*.json
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.png
+uploads/*.webp
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
