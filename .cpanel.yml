@@ -1,0 +1,14 @@
+---
+# InMotion Hosting cPanel Git™ Version Control Deployment
+# Update DEPLOYPATH below if your cPanel username or document root differs
+# (e.g., /home/YOUR_CPANEL_USER/lindapaints.com or /home/YOUR_CPANEL_USER/public_html/lindapaints.com)
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/lindapaints.com
+    - /bin/mkdir -p $DEPLOYPATH/assets $DEPLOYPATH/data $DEPLOYPATH/uploads
+    - /bin/cp index.html api.php .htaccess $DEPLOYPATH/
+    - /bin/cp -R assets/* $DEPLOYPATH/assets/
+    - /bin/cp data/.htaccess $DEPLOYPATH/data/
+    - /bin/cp uploads/.htaccess $DEPLOYPATH/uploads/
+    # Only copy config.php on first deploy so your live password, email & Venmo handle are never overwritten
+    - '[ -f "$DEPLOYPATH/config.php" ] || /bin/cp config.php $DEPLOYPATH/config.php'
