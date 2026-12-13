@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://lindapaints.com/" />
   <meta property="og:site_name" content="Linda Paints" />
   <meta property="og:title" content="Linda Paints — Original Hand-Painted Artwork" />
-  <meta property="og:description" content="One-of-a-kind framed canvases hand-painted in Meriden, CT by Linda Demerchant. Reserve online with Venmo or free local pickup." />
+  <meta property="og:description" content="One-of-a-kind framed canvases hand-painted in Meriden, CT by Linda Demerchant. Reserve online with Zelle ($0 fee) or free local pickup." />
   <meta property="og:image" content="https://lindapaints.com/assets/hero-studio.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Linda Paints — Original Hand-Painted Artwork" />
@@ -450,13 +450,17 @@
           <div>
             <span class="block text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-1.5">Payment Method</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer has-[:checked]:border-[#008CFF] has-[:checked]:bg-[#F0F8FF]">
-                <input type="radio" name="paymentMethod" value="venmo" checked class="mt-1 accent-[#008CFF]" />
-                <span><strong class="text-[#0074DE]">Venmo</strong><span class="block text-xs text-[#57534E]">Pay right away in Venmo app</span></span>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer has-[:checked]:border-[#6D1ED4] has-[:checked]:bg-[#F8F3FF]">
+                <input type="radio" name="paymentMethod" value="zelle" checked class="mt-1 accent-[#6D1ED4]" />
+                <span><strong class="text-[#6D1ED4]">Zelle ($0 Fee)</strong><span class="block text-xs text-[#57534E]">Instant bank transfer</span></span>
               </label>
               <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer has-[:checked]:border-[#24474F] has-[:checked]:bg-[#F2F7F8]">
                 <input type="radio" name="paymentMethod" value="pickup_cash" class="mt-1 accent-[#24474F]" />
-                <span><strong>Cash / Zelle at Pickup</strong><span class="block text-xs text-[#57534E]">Pay in person in Meriden</span></span>
+                <span><strong>Cash at Pickup</strong><span class="block text-xs text-[#57534E]">Pay in person in Meriden</span></span>
+              </label>
+              <label id="co-venmo-option" class="hidden sm:col-span-2 flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer has-[:checked]:border-[#008CFF] has-[:checked]:bg-[#F0F8FF]">
+                <input type="radio" name="paymentMethod" value="venmo" class="mt-1 accent-[#008CFF]" />
+                <span><strong class="text-[#0074DE]">Venmo</strong><span class="block text-xs text-[#57534E]">Pay right away in Venmo app</span></span>
               </label>
             </div>
           </div>
@@ -473,7 +477,31 @@
         <h3 class="font-serif-display text-2xl font-bold">Order Reserved!</h3>
         <p id="co-confirm-text" class="text-sm text-[#44403C]"></p>
 
-        <!-- Venmo Pre-filled Payment Box -->
+        <!-- Zelle Payment Instruction Card ($0 Fee) -->
+        <div id="co-zelle-wrap" class="hidden p-4 rounded-xl bg-[#F8F3FF] border border-[#DFC7FF] text-left space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#6D1ED4]">Send with Zelle ($0 Fee)</div>
+              <div id="co-zelle-recipient" class="text-base font-bold text-[#1C1917]">203-514-2013</div>
+              <div id="co-zelle-name" class="text-xs text-[#57534E]">Recipient: Linda Demerchant</div>
+            </div>
+            <button type="button" onclick="copyTextValue(zelleRecipient, 'copy-zelle-btn', 'Copy')" id="copy-zelle-btn" class="px-3 py-1.5 rounded-lg bg-white border border-[#DFC7FF] text-xs font-semibold text-[#6D1ED4] hover:bg-[#EFE5FF]">
+              Copy
+            </button>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-[#EAD9FF] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] text-[#78716C] uppercase font-semibold">Amount &amp; Memo Note</div>
+              <div id="co-zelle-amount-note" class="text-xs font-semibold text-[#1C1917] truncate"></div>
+            </div>
+            <button type="button" onclick="copyTextValue(lastZelleNote, 'copy-zelle-note-btn', 'Copy Note')" id="copy-zelle-note-btn" class="px-2.5 py-1.5 rounded-lg bg-[#6D1ED4] text-white text-xs font-semibold shrink-0 hover:bg-[#5816AD]">
+              Copy Note
+            </button>
+          </div>
+          <p class="text-[11px] text-[#44403C] leading-snug">Open your bank’s app → <strong>Zelle</strong> → send the exact total above with the order note. Cameron will confirm as soon as it arrives!</p>
+        </div>
+
+        <!-- Optional Venmo Payment Box -->
         <div id="co-venmo-wrap" class="hidden p-4 rounded-xl bg-[#F0F8FF] border border-[#BDE0FE] text-left space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -550,6 +578,9 @@
     let cart = [];
     let isAdmin = false;
     let shippingRate = 25;
+    let zelleRecipient = '203-514-2013';
+    let zelleName = 'Linda Demerchant';
+    let lastZelleNote = '';
     let venmoHandle = '';
     let venmoDisplayName = 'Linda Paints';
     let stripePaymentLink = '';
@@ -592,7 +623,7 @@
       const persistOrd = () => { try { localStorage.setItem(PREVIEW_ORD_KEY, JSON.stringify(localOrd)); } catch (e) {} };
 
       if (action === 'catalog') {
-        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: 25, venmoHandle: 'LindaPaints', venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
+        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: 25, zelleRecipient: '203-514-2013', zelleName: 'Linda Demerchant', venmoHandle: '', venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
       }
       if (action === 'login') return { ok: true, isAdmin: true };
       if (action === 'logout') return { ok: true, isAdmin: false };
@@ -649,10 +680,10 @@
           phone: payload.phone,
           email: payload.email,
           fulfillment: payload.fulfillment === 'pickup' ? 'Meriden, CT Local Pickup' : ('Insured Shipping: ' + (payload.address || 'Address provided')),
-          paymentMethod: payload.paymentMethod === 'venmo' ? 'Venmo' : 'Cash / Zelle at Pickup',
+          paymentMethod: payload.paymentMethod === 'zelle' ? 'Zelle' : (payload.paymentMethod === 'venmo' ? 'Venmo' : 'Cash at Pickup'),
           items: orderedItems,
           total: sub + ship,
-          status: payload.paymentMethod === 'venmo' ? 'Awaiting Venmo' : 'Pending Pickup'
+          status: payload.paymentMethod === 'zelle' ? 'Awaiting Zelle' : (payload.paymentMethod === 'venmo' ? 'Awaiting Venmo' : 'Pending Pickup')
         };
         localOrd.unshift(order);
         persistCat(); persistOrd();
@@ -693,9 +724,13 @@
         artworks = data.artworks || [];
         isAdmin = Boolean(data.isAdmin);
         shippingRate = Number(data.shippingRate ?? 25);
+        zelleRecipient = data.zelleRecipient || '203-514-2013';
+        zelleName = data.zelleName || 'Linda Demerchant';
         venmoHandle = (data.venmoHandle || '').replace(/^@/, '');
         venmoDisplayName = data.venmoDisplayName || 'Linda Paints';
         stripePaymentLink = data.stripePaymentLink || '';
+        const vOpt = document.getElementById('co-venmo-option');
+        if (vOpt) vOpt.classList.toggle('hidden', !venmoHandle);
         document.getElementById('pickup-ship-rate').textContent = shippingRate;
         document.getElementById('co-ship-label').textContent = shippingRate;
         renderCategoryTabs();
@@ -981,12 +1016,16 @@
       document.getElementById('co-total').textContent = `$${sub + ship}`;
     }
 
+    function copyTextValue(val, btnId, resetLabel) {
+      if (!val) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+      const b = document.getElementById(btnId);
+      if (b) { b.textContent = 'Copied!'; setTimeout(() => b.textContent = resetLabel, 1800); }
+    }
+
     function copyVenmoHandle() {
       if (!venmoHandle) return;
-      if (navigator.clipboard) navigator.clipboard.writeText('@' + venmoHandle).catch(() => {});
-      const b = document.getElementById('copy-venmo-btn');
-      b.textContent = 'Copied!';
-      setTimeout(() => b.textContent = 'Copy @handle', 1800);
+      copyTextValue('@' + venmoHandle, 'copy-venmo-btn', 'Copy @handle');
     }
 
     document.getElementById('checkout-form').addEventListener('submit', async (e) => {
@@ -1012,10 +1051,22 @@
         document.getElementById('checkout-success').classList.remove('hidden');
         document.getElementById('co-confirm-text').textContent = `Order ${data.order.id} ($${data.order.total}) is reserved! Cameron has been notified and will follow up at ${data.order.phone}.`;
 
+        const itemSummary = data.order.items.map(i => i.title).join(', ');
+        const note = `Linda Paints Order ${data.order.id} - ${itemSummary}`;
+        lastZelleNote = note;
+
+        const zelleWrap = document.getElementById('co-zelle-wrap');
+        if (paymentMethod === 'zelle') {
+          document.getElementById('co-zelle-recipient').textContent = zelleRecipient;
+          document.getElementById('co-zelle-name').textContent = `Recipient: ${zelleName}`;
+          document.getElementById('co-zelle-amount-note').textContent = `$${data.order.total} · ${note}`;
+          zelleWrap.classList.remove('hidden');
+        } else {
+          zelleWrap.classList.add('hidden');
+        }
+
         const venmoWrap = document.getElementById('co-venmo-wrap');
         if (venmoHandle && paymentMethod === 'venmo') {
-          const itemSummary = data.order.items.map(i => i.title).join(', ');
-          const note = `${venmoDisplayName} Order ${data.order.id} - ${itemSummary}`;
           const venmoUrl = `https://venmo.com/${encodeURIComponent(venmoHandle)}?txn=pay&amount=${encodeURIComponent(data.order.total)}&note=${encodeURIComponent(note)}`;
           document.getElementById('co-venmo-handle-text').textContent = '@' + venmoHandle;
           document.getElementById('co-venmo-link').href = venmoUrl;

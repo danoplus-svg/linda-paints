@@ -151,6 +151,8 @@ switch ($action) {
             'artworks' => $catalog,
             'isAdmin' => isAdmin(),
             'shippingRate' => (int)($config['shipping_rate'] ?? 25),
+            'zelleRecipient' => (string)($config['zelle_recipient'] ?? ''),
+            'zelleName' => (string)($config['zelle_name'] ?? 'Linda Demerchant'),
             'venmoHandle' => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
             'venmoDisplayName' => (string)($config['venmo_display_name'] ?? 'Linda Paints'),
             'stripePaymentLink' => (string)($config['stripe_payment_link'] ?? ''),
@@ -272,8 +274,19 @@ switch ($action) {
         $phone = trim((string)($body['phone'] ?? ''));
         $email = trim((string)($body['email'] ?? ''));
         $mode  = (string)($body['fulfillment'] ?? 'pickup');
-        $payMethod = (string)($body['paymentMethod'] ?? 'venmo');
-        $payLabel = $payMethod === 'venmo' ? 'Venmo' : 'Cash / Zelle at Pickup';
+        $payMethod = (string)($body['paymentMethod'] ?? 'zelle');
+        $payLabelMap = [
+            'zelle'       => 'Zelle',
+            'pickup_cash' => 'Cash at Pickup',
+            'venmo'       => 'Venmo',
+        ];
+        $payLabel = $payLabelMap[$payMethod] ?? 'Zelle';
+        $statusMap = [
+            'zelle'       => 'Awaiting Zelle',
+            'pickup_cash' => 'Pending Pickup',
+            'venmo'       => 'Awaiting Venmo',
+        ];
+        $initialStatus = $statusMap[$payMethod] ?? 'Pending';
         $addr  = trim((string)($body['address'] ?? ''));
         $itemIds = is_array($body['itemIds'] ?? null) ? $body['itemIds'] : [];
 
@@ -314,7 +327,7 @@ switch ($action) {
             'paymentMethod' => $payLabel,
             'items'         => $orderedItems,
             'total'         => $total,
-            'status'        => $payMethod === 'venmo' ? 'Awaiting Venmo' : 'Pending Pickup',
+            'status'        => $initialStatus,
         ];
 
         writeJsonFile($catalogFile, $catalog);
