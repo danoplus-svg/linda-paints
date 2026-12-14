@@ -18,14 +18,18 @@ session_start();
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-$config = require __DIR__ . '/config.php';
+$baseConfig = require __DIR__ . '/config.php';
 $dataDir = __DIR__ . '/data';
 $uploadsDir = __DIR__ . '/uploads';
 $catalogFile = $dataDir . '/catalog.json';
 $ordersFile = $dataDir . '/orders.json';
+$settingsFile = $dataDir . '/settings.json';
 
 if (!is_dir($dataDir)) @mkdir($dataDir, 0755, true);
 if (!is_dir($uploadsDir)) @mkdir($uploadsDir, 0755, true);
+
+$savedSettings = file_exists($settingsFile) ? json_decode((string)@file_get_contents($settingsFile), true) : [];
+$config = array_merge($baseConfig, is_array($savedSettings) ? $savedSettings : []);
 
 function jsonResponse(array $payload, int $status = 200): void {
     http_response_code($status);
@@ -151,6 +155,8 @@ switch ($action) {
             'artworks' => $catalog,
             'isAdmin' => isAdmin(),
             'shippingRate' => (int)($config['shipping_rate'] ?? 25),
+            'storePhone' => (string)($config['store_phone'] ?? '(203) 514-2013'),
+            'heroPaintingId' => (string)($config['hero_painting_id'] ?? 'orange-koi-fish'),
             'zelleRecipient' => (string)($config['zelle_recipient'] ?? ''),
             'zelleName' => (string)($config['zelle_name'] ?? 'Linda DeMerchant'),
             'venmoHandle' => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
@@ -251,6 +257,9 @@ switch ($action) {
                 if (isset($body['sold'])) {
                     $catalog[$idx]['sold'] = (bool)$body['sold'];
                 }
+                if (isset($body['featured'])) {
+                    $catalog[$idx]['featured'] = (bool)$body['featured'];
+                }
                 $found = true;
                 break;
             }
@@ -258,6 +267,52 @@ switch ($action) {
         if (!$found) jsonResponse(['ok' => false, 'error' => 'Painting not found.'], 404);
         writeJsonFile($catalogFile, $catalog);
         jsonResponse(['ok' => true, 'artworks' => $catalog]);
+
+    case 'get_settings':
+        requireAdmin();
+        jsonResponse([
+            'ok' => true,
+            'settings' => [
+                'zelle_recipient'    => (string)($config['zelle_recipient'] ?? ''),
+                'zelle_name'         => (string)($config['zelle_name'] ?? 'Linda DeMerchant'),
+                'notify_email'       => (string)($config['notify_email'] ?? ''),
+                'store_phone'        => (string)($config['store_phone'] ?? '(203) 514-2013'),
+                'shipping_rate'      => (int)($config['shipping_rate'] ?? 25),
+                'venmo_handle'       => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
+                'hero_painting_id'   => (string)($config['hero_painting_id'] ?? 'orange-koi-fish'),
+            ],
+        ]);
+
+    case 'save_settings':
+        requireAdmin();
+        $body = getJsonBody();
+        $current = readJsonFile($settingsFile, []);
+        $allowed = ['zelle_recipient', 'zelle_name', 'notify_email', 'store_phone', 'venmo_handle', 'hero_painting_id'];
+        foreach ($allowed as $key) {
+            if (array_key_exists($key, $body)) {
+                $current[$key] = trim((string)$body[$key]);
+            }
+        }
+        if (isset($body['shipping_rate'])) {
+            $current['shipping_rate'] = max(0, (int)$body['shipping_rate']);
+        }
+        if (!empty($body['new_password']) && is_string($body['new_password']) && strlen($body['new_password']) >= 6) {
+            $current['admin_password'] = $body['new_password'];
+        }
+        writeJsonFile($settingsFile, $current);
+        $merged = array_merge($baseConfig, $current);
+        jsonResponse([
+            'ok' => true,
+            'settings' => [
+                'zelle_recipient'    => (string)($merged['zelle_recipient'] ?? ''),
+                'zelle_name'         => (string)($merged['zelle_name'] ?? 'Linda DeMerchant'),
+                'notify_email'       => (string)($merged['notify_email'] ?? ''),
+                'store_phone'        => (string)($merged['store_phone'] ?? '(203) 514-2013'),
+                'shipping_rate'      => (int)($merged['shipping_rate'] ?? 25),
+                'venmo_handle'       => ltrim((string)($merged['venmo_handle'] ?? ''), '@'),
+                'hero_painting_id'   => (string)($merged['hero_painting_id'] ?? 'orange-koi-fish'),
+            ],
+        ]);
 
     case 'delete_painting':
         requireAdmin();

@@ -132,16 +132,16 @@
       <section class="hero-spotlight border-b border-[#2F2B26]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <!-- Spotlighted Framed Painting -->
+            <!-- Spotlighted Framed Painting (Changeable from iPhone Studio) -->
             <div class="lg:col-span-6 flex justify-center">
-              <button type="button" onclick="openModal('orange-koi-fish')" class="group relative max-w-md w-full focus:outline-none">
-                <div class="rounded-lg overflow-hidden museum-shadow border border-[#3A352E] bg-[#1C1A18]">
-                  <img src="assets/painting_koi_fish.jpg" alt="Orange Koi Fish — Original framed acrylic painting by Linda DeMerchant"
-                    class="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+              <button type="button" id="hero-painting-btn" onclick="openModal(heroPaintingId)" class="group relative max-w-lg w-full focus:outline-none">
+                <div class="rounded-md overflow-hidden museum-shadow bg-[#141312] border border-[#2F2B26]">
+                  <img id="hero-painting-img" src="assets/painting_koi_fish.jpg" alt="Featured original framed acrylic painting by Linda DeMerchant"
+                    class="w-full max-h-[420px] object-contain bg-[#141312] group-hover:scale-[1.015] transition-transform duration-500" />
                 </div>
                 <div class="mt-3 flex items-center justify-between text-xs text-[#A8A095] px-1">
-                  <span class="font-serif-display text-sm italic text-[#F5F0E8]">Featured · Orange Koi Fish</span>
-                  <span class="text-[#C9A66B] group-hover:underline">View in Gallery →</span>
+                  <span id="hero-painting-caption" class="font-serif-display text-sm italic text-[#F5F0E8]">Featured · Orange Koi Fish</span>
+                  <span class="text-[#C9A66B] group-hover:underline">View Details →</span>
                 </div>
               </button>
             </div>
@@ -305,9 +305,10 @@
     </div>
 
     <div class="flex items-center gap-1 sm:gap-2 border-b border-[#2F2B26] mb-6 overflow-x-auto no-scrollbar">
-      <button type="button" id="tab-btn-upload" onclick="setStudioTab('upload')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#C9A66B] text-[#C9A66B] whitespace-nowrap">📷 Phone / Quick Upload</button>
-      <button type="button" id="tab-btn-inventory" onclick="setStudioTab('inventory')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#A8A095] whitespace-nowrap">Prices &amp; Inventory</button>
+      <button type="button" id="tab-btn-upload" onclick="setStudioTab('upload')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#C9A66B] text-[#C9A66B] whitespace-nowrap">📷 Upload</button>
+      <button type="button" id="tab-btn-inventory" onclick="setStudioTab('inventory')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#A8A095] whitespace-nowrap">Prices &amp; Art</button>
       <button type="button" id="tab-btn-orders" onclick="setStudioTab('orders')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#A8A095] whitespace-nowrap">Orders (<span id="orders-tab-count">0</span>)</button>
+      <button type="button" id="tab-btn-settings" onclick="setStudioTab('settings')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#A8A095] whitespace-nowrap">⚙ Settings</button>
     </div>
 
     <!-- UPLOAD TAB -->
@@ -435,6 +436,58 @@
 
     <!-- ORDERS TAB -->
     <div id="studio-tab-orders" class="hidden"><div id="orders-list" class="space-y-4"></div></div>
+
+    <!-- SETTINGS TAB (FULL IPHONE MANAGEMENT) -->
+    <div id="studio-tab-settings" class="hidden max-w-2xl">
+      <form id="settings-form" class="bg-[#1C1A18] rounded-2xl border border-[#2F2B26] p-5 sm:p-7 space-y-4">
+        <div>
+          <h2 class="font-serif-display text-2xl font-semibold text-[#F5F0E8]">Store &amp; Payment Settings</h2>
+          <p class="text-xs text-[#A8A095] mt-1">Manage everything right from your iPhone—no PC or cPanel needed.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="set-zelle-recipient" class="block text-xs font-semibold text-[#C9A66B] mb-1">Zelle Phone or Email ($0 Fee)</label>
+            <input id="set-zelle-recipient" type="text" required placeholder="203-514-2013" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+          </div>
+          <div>
+            <label for="set-zelle-name" class="block text-xs font-semibold text-[#A8A095] mb-1">Zelle Recipient Name</label>
+            <input id="set-zelle-name" type="text" required placeholder="Linda DeMerchant" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="set-notify-email" class="block text-xs font-semibold text-[#A8A095] mb-1">Order Alert Email</label>
+            <input id="set-notify-email" type="email" placeholder="cameron@lindapaints.com" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+          </div>
+          <div>
+            <label for="set-store-phone" class="block text-xs font-semibold text-[#A8A095] mb-1">Studio Phone (Call / Text)</label>
+            <input id="set-store-phone" type="tel" placeholder="(203) 514-2013" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="set-shipping" class="block text-xs font-semibold text-[#A8A095] mb-1">Insured Shipping Flat Rate ($)</label>
+            <input id="set-shipping" type="number" inputmode="numeric" min="0" step="1" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+          </div>
+          <div>
+            <label for="set-venmo" class="block text-xs font-semibold text-[#A8A095] mb-1">Optional Venmo Handle (blank = hidden)</label>
+            <input id="set-venmo" type="text" placeholder="Leave blank for Zelle + Cash only" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[#2A2622]">
+          <label for="set-password" class="block text-xs font-semibold text-[#A8A095] mb-1">Change Studio Password (Optional, min 6 chars)</label>
+          <input id="set-password" type="password" minlength="6" placeholder="Leave blank to keep current password" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+        </div>
+
+        <button type="submit" id="save-settings-btn" class="w-full py-3.5 rounded-xl bg-[#C9A66B] text-[#141312] text-sm font-bold hover:bg-[#D8B880]">
+          Save Store Settings
+        </button>
+      </form>
+    </div>
   </div>
 
   <!-- MOBILE BOTTOM NAV -->
@@ -602,6 +655,8 @@
     let cart = [];
     let isAdmin = false;
     let shippingRate = 25;
+    let storePhone = '(203) 514-2013';
+    let heroPaintingId = 'orange-koi-fish';
     let zelleRecipient = '203-514-2013';
     let zelleName = 'Linda DeMerchant';
     let lastZelleNote = '';
@@ -611,13 +666,12 @@
     let activeCategory = 'featured';
     let currentModalItem = null;
     let currentVariantIdx = 0;
-    let previewMode = 'gallery';
-    let wallScale = 'md';
     let uploadedImageDataUrl = '';
     let pendingStudioTab = 'upload';
     let staticPreviewMode = false;
-    const PREVIEW_CAT_KEY = 'lp_ghpages_catalog_v1';
+    const PREVIEW_CAT_KEY = 'lp_ghpages_catalog_v2';
     const PREVIEW_ORD_KEY = 'lp_ghpages_orders_v1';
+    const PREVIEW_SET_KEY = 'lp_ghpages_settings_v1';
 
     function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
     function categoryLabel(c) { return { seascapes: 'Seascapes & Coastal', wildlife: 'Wildlife & Birds', landscapes: 'Landscapes', florals: 'Florals & Still Life' }[c] || 'Original'; }
@@ -645,8 +699,18 @@
       const persistCat = () => { try { localStorage.setItem(PREVIEW_CAT_KEY, JSON.stringify(localCat)); } catch (e) {} };
       const persistOrd = () => { try { localStorage.setItem(PREVIEW_ORD_KEY, JSON.stringify(localOrd)); } catch (e) {} };
 
+      let localSet = { zelle_recipient: '203-514-2013', zelle_name: 'Linda DeMerchant', notify_email: 'cameron@lindapaints.com', store_phone: '(203) 514-2013', shipping_rate: 25, venmo_handle: '', hero_painting_id: 'orange-koi-fish' };
+      try { localSet = { ...localSet, ...JSON.parse(localStorage.getItem(PREVIEW_SET_KEY) || '{}') }; } catch (e) {}
+      const persistSet = () => { try { localStorage.setItem(PREVIEW_SET_KEY, JSON.stringify(localSet)); } catch (e) {} };
+
       if (action === 'catalog') {
-        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: 25, zelleRecipient: '203-514-2013', zelleName: 'Linda DeMerchant', venmoHandle: '', venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
+        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: Number(localSet.shipping_rate), storePhone: localSet.store_phone, heroPaintingId: localSet.hero_painting_id, zelleRecipient: localSet.zelle_recipient, zelleName: localSet.zelle_name, venmoHandle: localSet.venmo_handle, venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
+      }
+      if (action === 'get_settings') return { ok: true, settings: localSet };
+      if (action === 'save_settings') {
+        localSet = { ...localSet, ...payload };
+        persistSet();
+        return { ok: true, settings: localSet };
       }
       if (action === 'login') return { ok: true, isAdmin: true };
       if (action === 'logout') return { ok: true, isAdmin: false };
@@ -679,6 +743,7 @@
         if (item) {
           if (payload.price !== undefined) item.price = Math.max(1, Number(payload.price));
           if (payload.sold !== undefined) item.sold = Boolean(payload.sold);
+          if (payload.featured !== undefined) item.featured = Boolean(payload.featured);
           persistCat();
         }
         return { ok: true, artworks: localCat };
@@ -741,12 +806,24 @@
       }
     }
 
+    function renderHeroPainting() {
+      const heroItem = artworks.find(a => a.id === heroPaintingId) || artworks.find(a => a.img) || artworks[0];
+      if (!heroItem) return;
+      heroPaintingId = heroItem.id;
+      const imgEl = document.getElementById('hero-painting-img');
+      const capEl = document.getElementById('hero-painting-caption');
+      if (imgEl && heroItem.img) { imgEl.src = heroItem.img; imgEl.alt = heroItem.title; }
+      if (capEl) capEl.textContent = `Featured · ${heroItem.title} ($${heroItem.price})`;
+    }
+
     async function loadCatalog() {
       try {
         const data = await apiCall('catalog');
         artworks = data.artworks || [];
         isAdmin = Boolean(data.isAdmin);
         shippingRate = Number(data.shippingRate ?? 25);
+        storePhone = data.storePhone || '(203) 514-2013';
+        heroPaintingId = data.heroPaintingId || 'orange-koi-fish';
         zelleRecipient = data.zelleRecipient || '203-514-2013';
         zelleName = data.zelleName || 'Linda DeMerchant';
         venmoHandle = (data.venmoHandle || '').replace(/^@/, '');
@@ -756,6 +833,7 @@
         if (vOpt) vOpt.classList.toggle('hidden', !venmoHandle);
         document.getElementById('pickup-ship-rate').textContent = shippingRate;
         document.getElementById('co-ship-label').textContent = shippingRate;
+        renderHeroPainting();
         renderCategoryTabs();
         renderGallery();
         if (window.location.hash === '#studio') openStudioManager('upload');
@@ -822,7 +900,7 @@
     }
 
     function setStudioTab(tab) {
-      ['upload', 'inventory', 'orders'].forEach(t => {
+      ['upload', 'inventory', 'orders', 'settings'].forEach(t => {
         document.getElementById(`studio-tab-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`tab-btn-${t}`).className = t === tab
           ? 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#C9A66B] text-[#C9A66B] whitespace-nowrap'
@@ -830,6 +908,7 @@
       });
       if (tab === 'inventory') renderInventoryViews();
       if (tab === 'orders') loadOrders();
+      if (tab === 'settings') loadSettingsForm();
     }
 
     // ==================== STOREFRONT ====================
@@ -883,10 +962,10 @@
         const inCart = cart.some(c => c.id === item.id);
         return `
           <article class="artwork-card bg-[#1C1A18] rounded-xl border border-[#2F2B26] overflow-hidden flex flex-col ${item.sold ? 'opacity-70' : ''}">
-            <button type="button" onclick="openModal('${item.id}')" class="relative aspect-[4/3] w-full overflow-hidden card-spotlight p-3 sm:p-4 text-left flex items-center justify-center">
+            <button type="button" onclick="openModal('${item.id}')" class="relative aspect-[4/3] w-full overflow-hidden card-spotlight p-1.5 sm:p-2 text-left flex items-center justify-center bg-[#141312]">
               ${item.img
-                ? `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" class="artwork-img w-full h-full object-cover rounded shadow-lg" loading="lazy" />`
-                : `<div class="w-full h-full rounded overflow-hidden shadow-lg">${renderCatalogCanvasSVG(item)}</div>`}
+                ? `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" class="artwork-img w-full h-full object-contain rounded-[2px] museum-shadow" loading="lazy" />`
+                : `<div class="w-full h-full rounded-[2px] overflow-hidden museum-shadow">${renderCatalogCanvasSVG(item)}</div>`}
               ${item.sold
                 ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-bold bg-red-900/90 text-red-100 border border-red-500/40">Sold</span>`
                 : item.isNew
@@ -1222,9 +1301,14 @@
             <div class="flex-1 min-w-0"><div class="font-semibold text-sm text-[#F5F0E8] truncate">${escapeHtml(item.title)}</div><div class="text-xs text-[#8A8277]">${categoryLabel(item.category)}</div></div>
             <button type="button" onclick="toggleSold('${item.id}', ${!item.sold})" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${item.sold ? 'bg-red-950 text-red-300 border-red-700/40' : 'bg-emerald-950 text-emerald-300 border-emerald-700/40'}">${item.sold ? 'Sold' : 'Available'}</button>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-[#2A2622]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#2A2622]">
             <div class="flex items-center gap-1.5"><span class="text-[#C9A66B]">$</span><input type="number" inputmode="numeric" value="${item.price}" id="mprice-${item.id}" class="w-20 px-2 py-1 text-sm font-bold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg" /><button type="button" onclick="saveInlinePrice('${item.id}','mprice-')" class="px-3 py-1.5 rounded-lg bg-[#C9A66B] text-[#141312] text-xs font-bold">Save</button></div>
-            <div class="flex gap-3 text-xs font-semibold"><button type="button" onclick="startEditing('${item.id}')" class="text-[#C9A66B]">Edit</button><button type="button" onclick="deletePainting('${item.id}')" class="text-red-400">Delete</button></div>
+            <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+              <button type="button" onclick="toggleFeatured('${item.id}', ${!item.featured})" class="${item.featured ? 'text-[#C9A66B]' : 'text-[#8A8277]'}">${item.featured ? '★ Featured' : '☆ Feature'}</button>
+              <button type="button" onclick="setHeroPainting('${item.id}')" class="${item.id === heroPaintingId ? 'text-emerald-400' : 'text-[#A8A095] hover:text-[#C9A66B]'}">${item.id === heroPaintingId ? 'Hero ✓' : 'Set Hero'}</button>
+              <button type="button" onclick="startEditing('${item.id}')" class="text-[#C9A66B]">Edit</button>
+              <button type="button" onclick="deletePainting('${item.id}')" class="text-red-400">Delete</button>
+            </div>
           </div>
         </div>`).join('');
 
@@ -1234,7 +1318,12 @@
           <td class="py-3 px-3 text-xs text-[#A8A095]">${categoryLabel(item.category)}</td>
           <td class="py-3 px-3"><div class="flex items-center gap-1.5"><span class="text-[#C9A66B]">$</span><input type="number" value="${item.price}" id="dprice-${item.id}" class="w-20 px-2 py-1 font-semibold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-md" /><button type="button" onclick="saveInlinePrice('${item.id}','dprice-')" class="px-2.5 py-1 rounded-md bg-[#C9A66B] text-[#141312] text-xs font-bold">Save</button></div></td>
           <td class="py-3 px-3"><button type="button" onclick="toggleSold('${item.id}', ${!item.sold})" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${item.sold ? 'bg-red-950 text-red-300 border-red-700/40' : 'bg-emerald-950 text-emerald-300 border-emerald-700/40'}">${item.sold ? 'Sold' : 'Available'}</button></td>
-          <td class="py-3 px-4 text-right space-x-3"><button type="button" onclick="startEditing('${item.id}')" class="text-xs font-semibold text-[#C9A66B]">Edit</button><button type="button" onclick="deletePainting('${item.id}')" class="text-xs font-semibold text-red-400">Delete</button></td>
+          <td class="py-3 px-4 text-right space-x-2.5 whitespace-nowrap">
+            <button type="button" onclick="toggleFeatured('${item.id}', ${!item.featured})" class="text-xs font-semibold ${item.featured ? 'text-[#C9A66B]' : 'text-[#8A8277]'}">${item.featured ? '★' : '☆'}</button>
+            <button type="button" onclick="setHeroPainting('${item.id}')" class="text-xs font-semibold ${item.id === heroPaintingId ? 'text-emerald-400' : 'text-[#A8A095] hover:text-[#C9A66B]'}">${item.id === heroPaintingId ? 'Hero ✓' : 'Set Hero'}</button>
+            <button type="button" onclick="startEditing('${item.id}')" class="text-xs font-semibold text-[#C9A66B]">Edit</button>
+            <button type="button" onclick="deletePainting('${item.id}')" class="text-xs font-semibold text-red-400">Delete</button>
+          </td>
         </tr>`).join('');
     }
 
@@ -1242,7 +1331,7 @@
       const price = Math.max(1, Number(document.getElementById(`${prefix}${id}`).value));
       try {
         const data = await apiCall('quick_update', { id, price });
-        artworks = data.artworks; renderStudioStats(); renderInventoryViews(); renderGallery();
+        artworks = data.artworks; renderStudioStats(); renderInventoryViews(); renderHeroPainting(); renderGallery();
         showToast(`Saved new price: $${price}`);
       } catch (err) { showToast(err.message, true); }
     }
@@ -1255,11 +1344,77 @@
       } catch (err) { showToast(err.message, true); }
     }
 
+    async function toggleFeatured(id, featured) {
+      try {
+        const data = await apiCall('quick_update', { id, featured });
+        artworks = data.artworks; renderInventoryViews(); renderCategoryTabs(); renderGallery();
+        showToast(featured ? 'Added to Featured homepage' : 'Removed from Featured');
+      } catch (err) { showToast(err.message, true); }
+    }
+
+    async function setHeroPainting(id) {
+      try {
+        await apiCall('save_settings', { hero_painting_id: id });
+        heroPaintingId = id;
+        renderHeroPainting(); renderInventoryViews();
+        showToast('Homepage Hero painting updated!');
+      } catch (err) { showToast(err.message, true); }
+    }
+
+    async function loadSettingsForm() {
+      try {
+        const data = await apiCall('get_settings');
+        const s = data.settings || {};
+        document.getElementById('set-zelle-recipient').value = s.zelle_recipient || '';
+        document.getElementById('set-zelle-name').value = s.zelle_name || '';
+        document.getElementById('set-notify-email').value = s.notify_email || '';
+        document.getElementById('set-store-phone').value = s.store_phone || '';
+        document.getElementById('set-shipping').value = s.shipping_rate ?? 25;
+        document.getElementById('set-venmo').value = s.venmo_handle || '';
+        document.getElementById('set-password').value = '';
+      } catch (err) {}
+    }
+
+    document.getElementById('settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('save-settings-btn');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      try {
+        const payload = {
+          zelle_recipient: document.getElementById('set-zelle-recipient').value.trim(),
+          zelle_name: document.getElementById('set-zelle-name').value.trim(),
+          notify_email: document.getElementById('set-notify-email').value.trim(),
+          store_phone: document.getElementById('set-store-phone').value.trim(),
+          shipping_rate: Number(document.getElementById('set-shipping').value || 0),
+          venmo_handle: document.getElementById('set-venmo').value.trim().replace(/^@/, '')
+        };
+        const newPw = document.getElementById('set-password').value;
+        if (newPw) payload.new_password = newPw;
+        const data = await apiCall('save_settings', payload);
+        const s = data.settings;
+        zelleRecipient = s.zelle_recipient;
+        zelleName = s.zelle_name;
+        storePhone = s.store_phone;
+        shippingRate = Number(s.shipping_rate);
+        venmoHandle = s.venmo_handle || '';
+        const vOpt = document.getElementById('co-venmo-option');
+        if (vOpt) vOpt.classList.toggle('hidden', !venmoHandle);
+        document.getElementById('pickup-ship-rate').textContent = shippingRate;
+        document.getElementById('co-ship-label').textContent = shippingRate;
+        document.getElementById('set-password').value = '';
+        showToast('Store settings saved!');
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Save Store Settings';
+      }
+    });
+
     async function deletePainting(id) {
       if (!confirm('Delete this painting from the live website?')) return;
       try {
         const data = await apiCall('delete_painting', { id });
-        artworks = data.artworks; renderStudioStats(); renderInventoryViews(); renderCategoryTabs(); renderGallery();
+        artworks = data.artworks; renderStudioStats(); renderInventoryViews(); renderCategoryTabs(); renderHeroPainting(); renderGallery();
         showToast('Painting deleted.');
       } catch (err) { showToast(err.message, true); }
     }
@@ -1280,9 +1435,13 @@
                 <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#1F172B] text-[#C79BFF]">${escapeHtml(ord.paymentMethod || 'Zelle')}</span>
                 <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${ord.status === 'Paid / Completed' ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'}">${escapeHtml(ord.status)}</span>
               </div>
-              <div class="font-semibold text-sm text-[#F5F0E8]">${escapeHtml(ord.buyer)} · ${escapeHtml(ord.phone)} · ${escapeHtml(ord.email)}</div>
+              <div class="font-semibold text-sm text-[#F5F0E8]">${escapeHtml(ord.buyer)} · ${escapeHtml(ord.phone)}</div>
               <div class="text-xs text-[#A8A095]">${escapeHtml(ord.fulfillment)}</div>
               <div class="text-xs text-[#F5F0E8]">${ord.items.map(i => `${escapeHtml(i.title)} ($${i.price})`).join(', ')}</div>
+              <div class="flex gap-2 pt-1.5">
+                <a href="tel:${escapeHtml(ord.phone)}" class="px-2.5 py-1 rounded-md bg-[#141312] border border-[#35302A] text-[11px] font-semibold text-[#C9A66B]">Call Buyer</a>
+                <a href="sms:${escapeHtml(ord.phone)}" class="px-2.5 py-1 rounded-md bg-[#141312] border border-[#35302A] text-[11px] font-semibold text-[#C9A66B]">Text Buyer</a>
+              </div>
             </div>
             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2">
               <div class="font-serif-display text-2xl font-semibold text-[#C9A66B]">$${ord.total}</div>
