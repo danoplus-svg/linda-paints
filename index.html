@@ -3,38 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#24474F" />
+  <meta name="theme-color" content="#141312" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Linda Paints" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <title>Linda Paints — Original Hand-Painted Artwork | Meriden, CT</title>
-  <meta name="description" content="Shop original hand-painted, framed artwork by Connecticut artist Linda Demerchant. Free local pickup in Meriden, CT or insured US shipping." />
+  <title>Linda Paints — Fine Art Gallery | Meriden, CT</title>
+  <meta name="description" content="Explore original hand-painted, framed artwork by Connecticut artist Linda Demerchant. Reserve online with Zelle ($0 fee), free Meriden CT pickup, or insured US shipping." />
   <link rel="canonical" href="https://lindapaints.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lindapaints.com/" />
   <meta property="og:site_name" content="Linda Paints" />
-  <meta property="og:title" content="Linda Paints — Original Hand-Painted Artwork" />
-  <meta property="og:description" content="One-of-a-kind framed canvases hand-painted in Meriden, CT by Linda Demerchant. Reserve online with Zelle ($0 fee) or free local pickup." />
-  <meta property="og:image" content="https://lindapaints.com/assets/hero-studio.jpg" />
+  <meta property="og:title" content="Linda Paints — Fine Art Gallery" />
+  <meta property="og:description" content="Original hand-painted framed canvases from Meriden, CT by Linda Demerchant. Reserve online with Zelle ($0 fee) or free local pickup." />
+  <meta property="og:image" content="https://lindapaints.com/assets/painting_koi_fish.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Linda Paints — Original Hand-Painted Artwork" />
-  <meta name="twitter:description" content="One-of-a-kind framed canvases hand-painted in Meriden, CT by Linda Demerchant." />
-  <meta name="twitter:image" content="https://lindapaints.com/assets/hero-studio.jpg" />
+  <meta name="twitter:title" content="Linda Paints — Fine Art Gallery" />
+  <meta name="twitter:description" content="Original hand-painted framed canvases from Meriden, CT by Linda Demerchant." />
+  <meta name="twitter:image" content="https://lindapaints.com/assets/painting_koi_fish.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --canvas: #FAF8F5;
-      --ink: #1C1917;
-      --accent: #24474F;
+      --bg-wall: #141312;
+      --bg-panel: #1C1A18;
+      --bg-elevated: #23201D;
+      --border-wall: #2F2B26;
+      --ink-ivory: #F5F0E8;
+      --ink-muted: #A8A095;
+      --gold: #C9A66B;
+      --gold-hover: #D8B880;
     }
     body {
-      background-color: var(--canvas);
-      color: var(--ink);
+      background-color: var(--bg-wall);
+      color: var(--ink-ivory);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       padding: 0;
@@ -43,78 +48,88 @@
     }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
     .font-serif-display { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
-    .font-art-script { font-family: "Caveat", cursive; }
-    .hero-bg {
-      background-image: linear-gradient(95deg, rgba(250, 248, 245, 0.96) 0%, rgba(250, 248, 245, 0.88) 44%, rgba(250, 248, 245, 0.25) 75%, rgba(250, 248, 245, 0.08) 100%), url('assets/hero-studio.jpg');
-      background-size: cover;
-      background-position: center right;
+
+    /* Museum Overhead Warm Spotlight */
+    .hero-spotlight {
+      background:
+        radial-gradient(ellipse 60% 75% at 28% 18%, rgba(201, 166, 107, 0.16) 0%, rgba(201, 166, 107, 0.04) 45%, rgba(20, 19, 18, 0) 75%),
+        linear-gradient(180deg, #191715 0%, #141312 100%);
     }
-    @media (max-width: 768px) {
-      .hero-bg {
-        background-image: linear-gradient(180deg, rgba(250, 248, 245, 0.94) 0%, rgba(250, 248, 245, 0.86) 65%, rgba(250, 248, 245, 0.72) 100%), url('assets/hero-studio.jpg');
-        background-position: center;
-      }
+    .card-spotlight {
+      background: radial-gradient(ellipse 80% 70% at 50% 0%, rgba(201, 166, 107, 0.14) 0%, rgba(28, 26, 24, 0) 72%), #191715;
     }
-    .artwork-card { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
-    .artwork-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -12px rgba(28, 25, 23, 0.14); border-color: #D6CEC1; }
+    .museum-shadow {
+      box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.78), 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+    .artwork-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .artwork-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201, 166, 107, 0.45);
+      box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.7);
+    }
     .artwork-img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .artwork-card:hover .artwork-img { transform: scale(1.03); }
+
+    /* Painting hung on sunlit studio wall next to easel */
     .studio-wall-painting {
       position: absolute;
       left: 26%;
       top: 42%;
       transform: translate(-50%, -50%);
-      box-shadow: -10px 14px 26px rgba(28, 25, 23, 0.46), -2px 4px 8px rgba(28, 25, 23, 0.28);
+      box-shadow: -10px 14px 26px rgba(28, 25, 23, 0.48), -2px 4px 8px rgba(28, 25, 23, 0.3);
       transition: width 0.25s ease;
     }
-    .modal-backdrop { backdrop-filter: blur(4px); }
-    .drop-zone.drag-over { border-color: #24474F; background-color: #EDF4F5; }
+
+    .modal-backdrop { backdrop-filter: blur(6px); }
+    .drop-zone.drag-over { border-color: #C9A66B; background-color: #25211C; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     input, select, textarea { font-size: 16px; }
     @media (min-width: 640px) { input, select, textarea { font-size: 14px; } }
   </style>
 </head>
-<body class="antialiased selection:bg-[#24474F] selection:text-white">
+<body class="antialiased selection:bg-[#C9A66B] selection:text-[#141312]">
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-[70] md:max-w-sm bg-[#1C1917] text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5">
-    <span id="toast-icon" class="text-emerald-400 font-bold">✓</span>
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-[70] md:max-w-sm bg-[#23201D] text-[#F5F0E8] text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl border border-[#C9A66B]/40 flex items-center gap-2.5">
+    <span id="toast-icon" class="text-[#C9A66B] font-bold">✓</span>
     <span id="toast-msg"></span>
   </div>
 
-  <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E6E0D6]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 h-16 flex items-center justify-between gap-3">
-      <a href="#top" onclick="switchAppMode('store')" class="flex items-center gap-2.5 group">
-        <img src="assets/logo.png" alt="Linda Paints logo" class="w-10 h-10 rounded-full border border-[#E6E0D6] bg-[#FAF8F5] object-contain shadow-sm group-hover:scale-105 transition-transform" />
+  <!-- Sticky Dark Museum Navbar -->
+  <header class="sticky top-0 z-40 bg-[#141312]/95 backdrop-blur border-b border-[#2F2B26]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" onclick="switchAppMode('store')" class="flex items-center gap-3 group min-w-0">
+        <img src="assets/logo.png" alt="Linda Paints emblem" class="w-9 h-9 rounded-full border border-[#C9A66B]/40 bg-[#FAF8F5] object-contain shrink-0" />
         <div class="flex flex-col leading-none">
-          <span class="font-art-script text-[1.5rem] sm:text-[1.95rem] font-bold whitespace-nowrap text-[#1C1917] group-hover:text-[#24474F] transition-colors -mb-0.5">Linda Paints</span>
-          <span class="hidden sm:inline text-[9.5px] uppercase tracking-[0.22em] text-[#8C6A4A] font-semibold">Fine Art Studio · Meriden, CT</span>
+          <span class="font-serif-display text-xl sm:text-2xl font-semibold tracking-[0.14em] uppercase text-[#F5F0E8] group-hover:text-[#C9A66B] transition-colors whitespace-nowrap">Linda Paints</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.26em] text-[#C9A66B]/90 mt-1">Fine Art Gallery</span>
         </div>
       </a>
 
-      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 font-serif-display text-[17px] font-semibold tracking-wide text-[#44403C]">
-        <a href="#gallery" onclick="switchAppMode('store')" class="hover:text-[#24474F] transition-colors">Gallery</a>
-        <a href="#gallery" onclick="switchAppMode('store'); setCategory('new');" class="hover:text-[#24474F] transition-colors">New Arrivals</a>
-        <a href="#about" onclick="switchAppMode('store')" class="hover:text-[#24474F] transition-colors">The Artist</a>
-        <a href="#pickup" onclick="switchAppMode('store')" class="hover:text-[#24474F] transition-colors">Local Pickup</a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.18em] font-medium text-[#A8A095]">
+        <a href="#gallery" onclick="switchAppMode('store')" class="hover:text-[#F5F0E8] transition-colors">Gallery</a>
+        <a href="#gallery" onclick="switchAppMode('store'); setCategory('new');" class="hover:text-[#F5F0E8] transition-colors">New Works</a>
+        <a href="#about" onclick="switchAppMode('store')" class="hover:text-[#F5F0E8] transition-colors">About</a>
+        <a href="#pickup" onclick="switchAppMode('store')" class="hover:text-[#F5F0E8] transition-colors">Pickup</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button type="button" onclick="openStudioManager()"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D6CEC1] bg-white text-xs font-semibold text-[#1C1917] hover:border-[#24474F] hover:text-[#24474F] transition-colors">
-          <svg class="w-4 h-4 text-[#24474F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#38332C] bg-[#1C1A18] text-xs font-medium text-[#F5F0E8] hover:border-[#C9A66B]/60 hover:text-[#C9A66B] transition-colors">
+          <svg class="w-4 h-4 text-[#C9A66B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>Studio</span>
         </button>
 
         <button type="button" onclick="openCart()" aria-label="Open shopping cart"
-          class="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg bg-[#24474F] text-white text-xs sm:text-sm font-semibold hover:bg-[#1A353B] transition-colors shadow-sm">
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg bg-[#C9A66B] text-[#141312] text-xs font-bold hover:bg-[#D8B880] transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
           </svg>
-          <span class="hidden sm:inline">Cart</span>
-          <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#D69E6B] text-[#1C1917] text-xs font-bold flex items-center justify-center">0</span>
+          <span class="hidden sm:inline uppercase tracking-wider">Cart</span>
+          <span id="cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#141312] text-[#C9A66B] text-[11px] font-bold flex items-center justify-center">0</span>
         </button>
       </div>
     </div>
@@ -123,82 +138,86 @@
   <!-- ==================== STOREFRONT VIEW ==================== -->
   <div id="storefront-view">
     <main id="top">
-      <section class="hero-bg border-b border-[#E6E0D6]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 lg:py-24">
-          <div class="max-w-xl">
-            <!-- Hand-lettered Painterly Eyebrow -->
-            <div class="inline-flex items-center gap-2.5 mb-3">
-              <span class="font-art-script text-2xl sm:text-[1.7rem] font-semibold text-[#9A5B25] leading-none">Original hand-painted canvases</span>
-              <svg class="w-12 h-3 text-[#C48A4F] shrink-0" viewBox="0 0 60 12" fill="none" aria-hidden="true">
-                <path d="M2 8.5C16 3.5 36 2.5 58 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
+      <!-- Dark Museum Spotlight Hero -->
+      <section class="hero-spotlight border-b border-[#2F2B26]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Spotlighted Framed Painting -->
+            <div class="lg:col-span-6 flex justify-center">
+              <button type="button" onclick="openModal('orange-koi-fish')" class="group relative max-w-md w-full focus:outline-none">
+                <div class="rounded-lg overflow-hidden museum-shadow border border-[#3A352E] bg-[#1C1A18]">
+                  <img src="assets/painting_koi_fish.jpg" alt="Orange Koi Fish — Original framed acrylic painting by Linda Demerchant"
+                    class="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+                </div>
+                <div class="mt-3 flex items-center justify-between text-xs text-[#A8A095] px-1">
+                  <span class="font-serif-display text-sm italic text-[#F5F0E8]">Featured · Orange Koi Fish</span>
+                  <span class="text-[#C9A66B] group-hover:underline">View in Gallery →</span>
+                </div>
+              </button>
             </div>
 
-            <!-- Museum Editorial Headline with Brushstroke Accent -->
-            <h1 class="font-serif-display text-[2.65rem] sm:text-6xl leading-[1.04] font-semibold text-[#1C1917] tracking-[-0.015em] mb-5">
-              One-of-a-kind art,<br />
-              <span class="relative inline-block italic font-bold text-[#24474F] pr-1">
-                hand-painted
-                <svg class="absolute left-0 -bottom-1.5 w-full h-3 text-[#D69E6B]/85 pointer-events-none" viewBox="0 0 220 14" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                  <path d="M3 10.5C52 3.5 148 2.5 217 8.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-                </svg>
-              </span>
-              &amp; framed for your walls.
-            </h1>
+            <!-- Museum Exhibition Copy -->
+            <div class="lg:col-span-6 text-left">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C9A66B] mb-3">Original Hand-Painted Art · Meriden, CT</p>
+              <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] font-semibold text-[#F5F0E8] tracking-tight mb-5">
+                Original Hand-Painted Art<br />
+                <span class="italic text-[#C9A66B] font-medium">Linda Paints Collection</span>
+              </h1>
+              <p class="text-sm sm:text-base text-[#A8A095] leading-relaxed mb-7 max-w-lg">
+                One-of-a-kind original canvases, hand-painted and framed by <span class="text-[#F5F0E8] font-medium">Linda Demerchant</span> in Connecticut. Reserve directly with $0-fee Zelle, free Meriden pickup, or insured US shipping.
+              </p>
 
-            <p class="text-sm sm:text-base text-[#44403C] leading-relaxed mb-3 max-w-lg">
-              Each piece is painted by hand in Meriden, Connecticut—bringing coastal lighthouses, New England wildlife, and tranquil landscapes directly from the easel to your home.
-            </p>
-            <p class="font-art-script text-xl sm:text-2xl text-[#57534E] mb-7">— Linda Demerchant</p>
-
-            <div class="flex flex-wrap items-center gap-3 mb-9">
-              <a href="#gallery" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#24474F] text-white text-sm font-semibold hover:bg-[#1A353B] shadow-sm transition-colors">
-                Explore the Gallery
-              </a>
-              <a href="tel:+12035142013" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/95 border border-[#D6CEC1] text-[#1C1917] text-sm font-semibold hover:bg-white transition-colors">
-                Call / Text (203) 514-2013
-              </a>
-            </div>
-
-            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-[#D6CEC1]/80 max-w-md text-xs sm:text-sm">
-              <div>
-                <div id="hero-available-count" class="font-serif-display text-2xl sm:text-3xl font-bold italic text-[#1C1917] leading-none mb-1">—</div>
-                <div class="text-[#57534E]">Available now</div>
+              <div class="flex flex-wrap items-center gap-3 mb-9">
+                <a href="#gallery" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#C9A66B] text-[#141312] text-xs uppercase tracking-[0.16em] font-bold hover:bg-[#D8B880] transition-colors">
+                  Shop Collection →
+                </a>
+                <button type="button" onclick="openModal('orange-koi-fish','room')" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#3D3831] bg-[#1C1A18] text-[#F5F0E8] text-xs uppercase tracking-[0.14em] font-semibold hover:border-[#C9A66B] hover:text-[#C9A66B] transition-colors">
+                  Preview by Easel
+                </button>
               </div>
-              <div class="border-l border-[#D6CEC1]/80 pl-4">
-                <div class="font-serif-display text-2xl sm:text-3xl font-bold italic text-[#1C1917] leading-none mb-1">1-of-1</div>
-                <div class="text-[#57534E]">Signed originals</div>
-              </div>
-              <div class="border-l border-[#D6CEC1]/80 pl-4">
-                <div class="font-serif-display text-2xl sm:text-3xl font-bold italic text-[#1C1917] leading-none mb-1">Free</div>
-                <div class="text-[#57534E]">Meriden pickup</div>
+
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#2F2B26] max-w-md text-xs">
+                <div>
+                  <div id="hero-available-count" class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#F5F0E8] leading-none mb-1">—</div>
+                  <div class="text-[#8A8277] uppercase tracking-wider text-[10px]">Available</div>
+                </div>
+                <div class="border-l border-[#2F2B26] pl-4">
+                  <div class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#F5F0E8] leading-none mb-1">1-of-1</div>
+                  <div class="text-[#8A8277] uppercase tracking-wider text-[10px]">Signed Works</div>
+                </div>
+                <div class="border-l border-[#2F2B26] pl-4">
+                  <div class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#C9A66B] leading-none mb-1">$0 Fee</div>
+                  <div class="text-[#8A8277] uppercase tracking-wider text-[10px]">Zelle / Pickup</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6">
+      <!-- Exhibition Gallery Section -->
+      <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 pb-4 border-b border-[#2F2B26] mb-6">
           <div>
-            <p class="font-art-script text-xl sm:text-2xl font-semibold text-[#9A5B25] leading-none mb-1">Fresh from the easel</p>
-            <h2 class="font-serif-display text-3xl sm:text-[2.75rem] font-semibold text-[#1C1917] tracking-tight leading-tight">Shop <span class="italic text-[#24474F]">Original</span> Paintings</h2>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A66B] mb-1">Featured Exhibition</p>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#F5F0E8] tracking-tight">Available Original Works</h2>
           </div>
-          <p id="gallery-count" class="text-sm text-[#57534E]">Loading gallery…</p>
+          <p id="gallery-count" class="text-xs uppercase tracking-widest text-[#8A8277]">Loading gallery…</p>
         </div>
 
-        <div class="bg-white border border-[#E6E0D6] rounded-xl p-3 sm:p-4 mb-6 shadow-sm space-y-3">
+        <!-- Dark Gallery Filter Bar -->
+        <div class="bg-[#1C1A18] border border-[#2F2B26] rounded-xl p-3 sm:p-4 mb-7 space-y-3">
           <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></div>
-          <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-[#F3EFE8]">
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-2.5 border-t border-[#2A2622]">
             <input id="search-input" type="search" placeholder="Search title, subject, frame..."
-              class="flex-1 px-4 py-2 bg-[#FAF8F5] border border-[#E6E0D6] rounded-lg focus:outline-none focus:border-[#24474F] focus:bg-white" />
+              class="flex-1 px-4 py-2 bg-[#141312] border border-[#35302A] text-[#F5F0E8] placeholder-[#7A7268] rounded-lg focus:outline-none focus:border-[#C9A66B]" />
             <div class="grid grid-cols-2 sm:flex items-center gap-2">
-              <select id="status-filter" class="px-3 py-2 bg-[#FAF8F5] border border-[#E6E0D6] rounded-lg">
+              <select id="status-filter" class="px-3 py-2 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg focus:outline-none focus:border-[#C9A66B]">
                 <option value="all">All Statuses</option>
                 <option value="available">Available Only</option>
                 <option value="sold">Sold Archive</option>
               </select>
-              <select id="sort-select" class="px-3 py-2 bg-[#FAF8F5] border border-[#E6E0D6] rounded-lg">
+              <select id="sort-select" class="px-3 py-2 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg focus:outline-none focus:border-[#C9A66B]">
                 <option value="featured">Featured &amp; New</option>
                 <option value="price-asc">Price: Low–High</option>
                 <option value="price-desc">Price: High–Low</option>
@@ -208,163 +227,165 @@
           </div>
         </div>
 
-        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-        <div id="empty-state" class="hidden text-center py-14 bg-white rounded-xl border border-[#E6E0D6]">
-          <p class="font-serif-display text-xl text-[#1C1917] mb-2">No paintings match those filters</p>
-          <button type="button" onclick="resetFilters()" class="mt-2 px-4 py-2 text-sm font-semibold rounded-lg bg-[#24474F] text-white">Reset Filters</button>
+        <div id="empty-state" class="hidden text-center py-14 bg-[#1C1A18] rounded-xl border border-[#2F2B26]">
+          <p class="font-serif-display text-2xl text-[#F5F0E8] mb-2">No paintings match those filters</p>
+          <button type="button" onclick="resetFilters()" class="mt-2 px-5 py-2 text-xs uppercase tracking-wider font-bold rounded-lg bg-[#C9A66B] text-[#141312]">Reset Filters</button>
         </div>
 
-        <div id="view-all-banner" class="hidden mt-8 text-center">
-          <button type="button" onclick="setCategory('all')" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#24474F] text-[#24474F] font-semibold text-sm hover:bg-[#24474F] hover:text-white transition-colors">
-            Browse Complete Catalog (<span id="total-catalog-count">0</span> Pieces) →
+        <div id="view-all-banner" class="hidden mt-10 text-center">
+          <button type="button" onclick="setCategory('all')" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#C9A66B]/60 text-[#C9A66B] uppercase tracking-[0.16em] font-semibold text-xs hover:bg-[#C9A66B] hover:text-[#141312] transition-colors">
+            View Complete Catalog (<span id="total-catalog-count">0</span> Works) →
           </button>
         </div>
       </section>
 
-      <section id="about" class="bg-[#F3EFE8] border-y border-[#E6E0D6]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-white rounded-2xl border border-[#E6E0D6] p-6 sm:p-8 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A5B25] mb-1">Behind the Canvas</p>
-            <h2 class="font-serif-display text-2xl font-bold text-[#1C1917] mb-3">Linda Demerchant &amp; Cameron</h2>
-            <p class="text-sm text-[#44403C] leading-relaxed mb-4">
-              Linda paints original wildlife, coastal lighthouses, landscapes, and florals by hand in Connecticut. Cameron manages studio photography, pricing, local pickups, and online orders so every framed piece reaches its new home safely.
+      <!-- About & Meriden Pickup -->
+      <section id="about" class="bg-[#191715] border-y border-[#2F2B26]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-[#141312] rounded-2xl border border-[#2F2B26] p-6 sm:p-8">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A66B] mb-2">The Studio</p>
+            <h2 class="font-serif-display text-3xl font-semibold text-[#F5F0E8] mb-3">Linda Demerchant &amp; Cameron</h2>
+            <p class="text-sm text-[#A8A095] leading-relaxed mb-5">
+              Linda paints original wildlife, coastal lighthouses, landscapes, and florals by hand in Meriden, Connecticut. Cameron manages studio photography, pricing, local pickups, and online reservations so every framed piece reaches its new home safely.
             </p>
-            <a href="tel:+12035142013" class="inline-block px-3.5 py-2 rounded-lg bg-[#FAF8F5] border border-[#D6CEC1] text-xs font-semibold text-[#1C1917] hover:border-[#24474F]">Call / Text (203) 514-2013</a>
+            <a href="tel:+12035142013" class="inline-block px-4 py-2.5 rounded-lg border border-[#3A352E] text-xs uppercase tracking-wider font-semibold text-[#F5F0E8] hover:border-[#C9A66B] hover:text-[#C9A66B] transition-colors">Call / Text (203) 514-2013</a>
           </div>
-          <div id="pickup" class="bg-white rounded-2xl border border-[#E6E0D6] p-6 sm:p-8 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A5B25] mb-1">Delivery &amp; Local Pickup</p>
-            <h2 class="font-serif-display text-2xl font-bold text-[#1C1917] mb-3">Meriden, CT Pickup or Insured Shipping</h2>
-            <ul class="space-y-2 text-sm text-[#44403C] mb-4">
-              <li><strong class="text-[#1C1917]">Free Local Pickup:</strong> Inspect your painting in person in Meriden, CT (minutes off I-91 / Route 15).</li>
-              <li><strong class="text-[#1C1917]">Insured Shipping ($<span id="pickup-ship-rate">25</span> flat rate):</strong> Protective corner guards and tracked US delivery.</li>
-              <li><strong class="text-[#1C1917]">One-of-a-Kind Guarantee:</strong> When an original sells, it is immediately marked Sold.</li>
+          <div id="pickup" class="bg-[#141312] rounded-2xl border border-[#2F2B26] p-6 sm:p-8">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A66B] mb-2">Pickup &amp; Delivery</p>
+            <h2 class="font-serif-display text-3xl font-semibold text-[#F5F0E8] mb-3">Meriden, CT Pickup or Shipping</h2>
+            <ul class="space-y-2.5 text-sm text-[#A8A095] mb-5">
+              <li><strong class="text-[#F5F0E8]">Free Local Pickup:</strong> View and pick up your painting in person in Meriden, CT (minutes off I-91 / Route 15).</li>
+              <li><strong class="text-[#F5F0E8]">Insured Shipping ($<span id="pickup-ship-rate">25</span> flat rate):</strong> Protective corner guards and tracked US delivery.</li>
+              <li><strong class="text-[#F5F0E8]">Zelle ($0 Fee) or Cash:</strong> Instant bank transfer with zero processing fees, or pay in person.</li>
             </ul>
-            <a href="https://maps.google.com/?q=Meriden,+CT,+USA" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#24474F] hover:underline">View Meriden, CT on Google Maps ↗</a>
+            <a href="https://maps.google.com/?q=Meriden,+CT,+USA" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-wider font-semibold text-[#C9A66B] hover:underline">Open Meriden, CT in Maps ↗</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="bg-[#141210] text-[#A8A29E]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+    <footer class="bg-[#0F0E0D] text-[#8A8277]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span class="font-serif-display text-sm font-bold text-white">Linda Paints</span>
-          <span>Meriden, CT</span><span>·</span>
-          <a href="tel:+12035142013" class="hover:text-white">(203) 514-2013</a>
+          <span class="font-serif-display text-base uppercase tracking-[0.14em] font-semibold text-[#F5F0E8]">Linda Paints</span>
+          <span>·</span><span>Meriden, CT</span><span>·</span>
+          <a href="tel:+12035142013" class="hover:text-[#F5F0E8]">(203) 514-2013</a>
         </div>
-        <button type="button" onclick="openStudioManager()" class="text-[#D69E6B] hover:underline">Artist Login (Studio Manager) →</button>
+        <button type="button" onclick="openStudioManager()" class="text-[#C9A66B] hover:underline uppercase tracking-wider text-[11px] font-semibold">Studio Manager Login →</button>
       </div>
     </footer>
   </div>
 
   <!-- ==================== STUDIO LOGIN GATE ==================== -->
-  <div id="login-modal" class="hidden fixed inset-0 z-[60] modal-backdrop bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-[#FAF8F5] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-[#E6E0D6] relative">
-      <button type="button" onclick="closeLoginModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white border border-[#E6E0D6] flex items-center justify-center">✕</button>
-      <p class="text-xs font-semibold uppercase tracking-wider text-[#9A5B25] mb-1">Private Artist Access</p>
-      <h2 class="font-serif-display text-2xl font-bold text-[#1C1917] mb-2">Studio Manager Login</h2>
-      <p class="text-xs text-[#57534E] mb-4">Enter your Studio Password (from <code class="bg-[#F3EFE8] px-1 rounded">config.php</code>) to upload paintings from your phone and set prices.</p>
+  <div id="login-modal" class="hidden fixed inset-0 z-[60] modal-backdrop bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-[#1C1A18] text-[#F5F0E8] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-[#35302A] relative">
+      <button type="button" onclick="closeLoginModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#141312] border border-[#35302A] text-[#A8A095] hover:text-white flex items-center justify-center">✕</button>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A66B] mb-1">Private Artist Access</p>
+      <h2 class="font-serif-display text-2xl font-semibold mb-2">Studio Manager Login</h2>
+      <p class="text-xs text-[#A8A095] mb-4">Enter your Studio Password (from <code class="bg-[#141312] px-1.5 py-0.5 rounded text-[#C9A66B]">config.php</code>) to upload paintings from your phone and set prices.</p>
       <form id="login-form" class="space-y-3">
-        <input id="login-password" type="password" required placeholder="Studio Password" class="w-full px-3.5 py-2.5 bg-white border border-[#D6CEC1] rounded-xl focus:outline-none focus:border-[#24474F]" />
-        <p id="login-error" class="hidden text-xs font-medium text-red-700"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#24474F] text-white text-sm font-semibold hover:bg-[#1A353B]">Sign In to Studio</button>
+        <input id="login-password" type="password" required placeholder="Studio Password" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:outline-none focus:border-[#C9A66B]" />
+        <p id="login-error" class="hidden text-xs font-medium text-red-400"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#C9A66B] text-[#141312] text-sm font-bold hover:bg-[#D8B880]">Sign In to Studio</button>
       </form>
     </div>
   </div>
 
   <!-- ==================== STUDIO MANAGER VIEW ==================== -->
   <div id="studio-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6E0D6] mb-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#2F2B26] mb-5">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A5B25] mb-1">Live InMotion Server · Signed In</p>
-        <h1 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#1C1917]">Studio Manager</h1>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A66B] mb-1">Phone &amp; Desktop Seller Utility</p>
+        <h1 class="font-serif-display text-3xl font-semibold text-[#F5F0E8]">Studio Manager</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="logoutStudio()" class="px-3 py-2 rounded-lg border border-[#D6CEC1] bg-white text-xs font-semibold text-[#57534E] hover:text-red-700">Sign Out</button>
-        <button type="button" onclick="switchAppMode('store')" class="px-3.5 py-2 rounded-lg bg-[#24474F] text-white text-xs font-semibold hover:bg-[#1A353B]">View Live Store →</button>
+        <button type="button" onclick="logoutStudio()" class="px-3 py-2 rounded-lg border border-[#35302A] bg-[#1C1A18] text-xs font-semibold text-[#A8A095] hover:text-red-400">Sign Out</button>
+        <button type="button" onclick="switchAppMode('store')" class="px-4 py-2 rounded-lg bg-[#C9A66B] text-[#141312] text-xs font-bold hover:bg-[#D8B880]">View Live Gallery →</button>
       </div>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
-      <div class="bg-white rounded-xl border border-[#E6E0D6] p-3.5"><div class="text-[11px] text-[#78716C] uppercase font-semibold">Total</div><div id="stat-total" class="font-serif-display text-2xl font-bold">0</div></div>
-      <div class="bg-white rounded-xl border border-[#E6E0D6] p-3.5"><div class="text-[11px] text-[#78716C] uppercase font-semibold">Available</div><div id="stat-available" class="font-serif-display text-2xl font-bold text-[#24474F]">0</div></div>
-      <div class="bg-white rounded-xl border border-[#E6E0D6] p-3.5"><div class="text-[11px] text-[#78716C] uppercase font-semibold">Catalog Value</div><div id="stat-value" class="font-serif-display text-2xl font-bold">$0</div></div>
-      <div class="bg-white rounded-xl border border-[#E6E0D6] p-3.5"><div class="text-[11px] text-[#78716C] uppercase font-semibold">Orders</div><div id="stat-orders" class="font-serif-display text-2xl font-bold text-[#9A5B25]">0</div></div>
+      <div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-3.5"><div class="text-[10px] text-[#8A8277] uppercase tracking-wider font-semibold">Total</div><div id="stat-total" class="font-serif-display text-2xl font-semibold text-[#F5F0E8]">0</div></div>
+      <div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-3.5"><div class="text-[10px] text-[#8A8277] uppercase tracking-wider font-semibold">Available</div><div id="stat-available" class="font-serif-display text-2xl font-semibold text-[#C9A66B]">0</div></div>
+      <div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-3.5"><div class="text-[10px] text-[#8A8277] uppercase tracking-wider font-semibold">Catalog Value</div><div id="stat-value" class="font-serif-display text-2xl font-semibold text-[#F5F0E8]">$0</div></div>
+      <div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-3.5"><div class="text-[10px] text-[#8A8277] uppercase tracking-wider font-semibold">Orders</div><div id="stat-orders" class="font-serif-display text-2xl font-semibold text-emerald-400">0</div></div>
     </div>
 
-    <div class="flex items-center gap-1 sm:gap-2 border-b border-[#E6E0D6] mb-6 overflow-x-auto no-scrollbar">
-      <button type="button" id="tab-btn-upload" onclick="setStudioTab('upload')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#24474F] text-[#24474F] whitespace-nowrap">📷 Phone / Quick Upload</button>
-      <button type="button" id="tab-btn-inventory" onclick="setStudioTab('inventory')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#57534E] whitespace-nowrap">Prices &amp; Inventory</button>
-      <button type="button" id="tab-btn-orders" onclick="setStudioTab('orders')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#57534E] whitespace-nowrap">Orders (<span id="orders-tab-count">0</span>)</button>
+    <div class="flex items-center gap-1 sm:gap-2 border-b border-[#2F2B26] mb-6 overflow-x-auto no-scrollbar">
+      <button type="button" id="tab-btn-upload" onclick="setStudioTab('upload')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#C9A66B] text-[#C9A66B] whitespace-nowrap">📷 Phone / Quick Upload</button>
+      <button type="button" id="tab-btn-inventory" onclick="setStudioTab('inventory')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#A8A095] whitespace-nowrap">Prices &amp; Inventory</button>
+      <button type="button" id="tab-btn-orders" onclick="setStudioTab('orders')" class="px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#A8A095] whitespace-nowrap">Orders (<span id="orders-tab-count">0</span>)</button>
     </div>
 
     <!-- UPLOAD TAB -->
     <div id="studio-tab-upload" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <form id="upload-form" class="lg:col-span-7 bg-white rounded-2xl border border-[#E6E0D6] p-4 sm:p-7 space-y-5 shadow-sm">
+      <form id="upload-form" class="lg:col-span-7 bg-[#1C1A18] rounded-2xl border border-[#2F2B26] p-4 sm:p-7 space-y-5">
         <div class="flex items-center justify-between">
-          <h2 id="upload-form-heading" class="font-serif-display text-xl font-bold">Upload a New Painting</h2>
-          <button type="button" id="cancel-edit-btn" onclick="cancelEditing()" class="hidden text-xs font-semibold text-[#9A5B25]">Cancel Edit</button>
+          <h2 id="upload-form-heading" class="font-serif-display text-2xl font-semibold text-[#F5F0E8]">Upload a New Painting</h2>
+          <button type="button" id="cancel-edit-btn" onclick="cancelEditing()" class="hidden text-xs font-semibold text-[#C9A66B]">Cancel Edit</button>
         </div>
         <input type="hidden" id="edit-id" value="" />
         <input type="hidden" id="edit-existing-img" value="" />
 
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#24474F]">Step 1 · Painting Photo</span>
-            <span id="photo-size-badge" class="hidden text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#C9A66B]">Step 1 · Painting Photo</span>
+            <span id="photo-size-badge" class="hidden text-[11px] font-medium text-emerald-300 bg-emerald-950/80 border border-emerald-700/40 px-2 py-0.5 rounded-full"></span>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <label class="flex flex-col items-center justify-center gap-1.5 py-4 px-3 rounded-xl bg-[#24474F] text-white text-center cursor-pointer active:scale-[0.98] shadow-sm">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span class="text-xs sm:text-sm font-semibold">Take Photo</span>
-              <span class="text-[11px] text-white/75">Opens phone camera</span>
+            <label class="flex flex-col items-center justify-center gap-1.5 py-4 px-3 rounded-xl bg-[#C9A66B] text-[#141312] text-center cursor-pointer active:scale-[0.98] shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span class="text-xs sm:text-sm font-bold">Take Photo</span>
+              <span class="text-[11px] text-[#141312]/75">Opens phone camera</span>
               <input id="camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
-            <label class="flex flex-col items-center justify-center gap-1.5 py-4 px-3 rounded-xl bg-[#FAF8F5] border-2 border-[#D6CEC1] text-[#1C1917] text-center cursor-pointer hover:border-[#24474F]">
-              <svg class="w-6 h-6 text-[#24474F]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <label class="flex flex-col items-center justify-center gap-1.5 py-4 px-3 rounded-xl bg-[#141312] border border-[#3A352E] text-[#F5F0E8] text-center cursor-pointer hover:border-[#C9A66B]">
+              <svg class="w-6 h-6 text-[#C9A66B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               <span class="text-xs sm:text-sm font-semibold">Photo Library</span>
-              <span class="text-[11px] text-[#78716C]">Pick saved photo</span>
+              <span class="text-[11px] text-[#8A8277]">Pick saved photo</span>
               <input id="photo-input" type="file" accept="image/*" class="hidden" />
             </label>
           </div>
 
-          <div id="drop-zone" class="drop-zone rounded-xl border border-dashed border-[#D6CEC1] bg-[#FAF8F5] p-3 text-center">
-            <div id="drop-placeholder" class="text-xs text-[#78716C] py-1">Or drag &amp; drop an image file here on desktop.</div>
+          <div id="drop-zone" class="drop-zone rounded-xl border border-dashed border-[#3A352E] bg-[#141312] p-3 text-center">
+            <div id="drop-placeholder" class="text-xs text-[#8A8277] py-1">Or drag &amp; drop an image file here on desktop.</div>
             <div id="drop-preview-wrap" class="hidden flex items-center gap-3.5 text-left">
-              <img id="drop-preview-img" src="" alt="Preview" class="h-20 w-28 object-cover rounded-lg border border-[#D6CEC1] shrink-0" />
+              <img id="drop-preview-img" src="" alt="Preview" class="h-20 w-28 object-cover rounded-lg border border-[#3A352E] shrink-0" />
               <div>
-                <p class="text-xs font-semibold text-[#24474F]">Photo ready to upload</p>
-                <button type="button" onclick="clearUploadedPhoto()" class="mt-1 text-[11px] font-semibold text-red-700 hover:underline">Remove photo</button>
+                <p class="text-xs font-semibold text-[#C9A66B]">Photo ready to upload</p>
+                <button type="button" onclick="clearUploadedPhoto()" class="mt-1 text-[11px] font-semibold text-red-400 hover:underline">Remove photo</button>
               </div>
             </div>
           </div>
         </div>
 
         <div class="space-y-3">
-          <span class="block text-xs font-bold uppercase tracking-wider text-[#24474F]">Step 2 · Title, Price &amp; Category</span>
+          <span class="block text-xs font-bold uppercase tracking-wider text-[#C9A66B]">Step 2 · Title, Price &amp; Category</span>
           <div>
-            <label for="up-title" class="block text-xs font-semibold text-[#57534E] mb-1">Painting Title *</label>
-            <input id="up-title" type="text" required placeholder="e.g., Sunset Over Lighthouse Cove" class="w-full px-3.5 py-2.5 bg-[#FAF8F5] border border-[#D6CEC1] rounded-xl focus:bg-white focus:border-[#24474F] focus:outline-none" />
+            <label for="up-title" class="block text-xs font-semibold text-[#A8A095] mb-1">Painting Title *</label>
+            <input id="up-title" type="text" required placeholder="e.g., Sunset Over Lighthouse Cove" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="up-price" class="block text-xs font-semibold text-[#57534E] mb-1">Price (USD) *</label>
+              <label for="up-price" class="block text-xs font-semibold text-[#A8A095] mb-1">Price (USD) *</label>
               <div class="relative">
-                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-[#57534E]">$</span>
-                <input id="up-price" type="number" inputmode="numeric" min="1" step="1" required placeholder="200" class="w-full pl-8 pr-3 py-2.5 font-bold bg-[#FAF8F5] border border-[#D6CEC1] rounded-xl focus:bg-white focus:border-[#24474F] focus:outline-none" />
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-[#C9A66B]">$</span>
+                <input id="up-price" type="number" inputmode="numeric" min="1" step="1" required placeholder="200" class="w-full pl-8 pr-3 py-2.5 font-bold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
               </div>
               <div class="flex flex-wrap gap-1.5 mt-2">
-                <button type="button" onclick="setQuickPrice(100)" class="px-2.5 py-1 rounded-full bg-[#F3EFE8] hover:bg-[#24474F] hover:text-white text-xs font-semibold">$100</button>
-                <button type="button" onclick="setQuickPrice(160)" class="px-2.5 py-1 rounded-full bg-[#F3EFE8] hover:bg-[#24474F] hover:text-white text-xs font-semibold">$160</button>
-                <button type="button" onclick="setQuickPrice(200)" class="px-2.5 py-1 rounded-full bg-[#F3EFE8] hover:bg-[#24474F] hover:text-white text-xs font-semibold">$200</button>
-                <button type="button" onclick="setQuickPrice(250)" class="px-2.5 py-1 rounded-full bg-[#F3EFE8] hover:bg-[#24474F] hover:text-white text-xs font-semibold">$250</button>
-                <button type="button" onclick="setQuickPrice(300)" class="px-2.5 py-1 rounded-full bg-[#F3EFE8] hover:bg-[#24474F] hover:text-white text-xs font-semibold">$300</button>
+                <button type="button" onclick="setQuickPrice(100)" class="px-2.5 py-1 rounded-full bg-[#25221E] border border-[#35302A] hover:border-[#C9A66B] hover:text-[#C9A66B] text-xs font-semibold">$100</button>
+                <button type="button" onclick="setQuickPrice(160)" class="px-2.5 py-1 rounded-full bg-[#25221E] border border-[#35302A] hover:border-[#C9A66B] hover:text-[#C9A66B] text-xs font-semibold">$160</button>
+                <button type="button" onclick="setQuickPrice(200)" class="px-2.5 py-1 rounded-full bg-[#25221E] border border-[#35302A] hover:border-[#C9A66B] hover:text-[#C9A66B] text-xs font-semibold">$200</button>
+                <button type="button" onclick="setQuickPrice(250)" class="px-2.5 py-1 rounded-full bg-[#25221E] border border-[#35302A] hover:border-[#C9A66B] hover:text-[#C9A66B] text-xs font-semibold">$250</button>
+                <button type="button" onclick="setQuickPrice(300)" class="px-2.5 py-1 rounded-full bg-[#25221E] border border-[#35302A] hover:border-[#C9A66B] hover:text-[#C9A66B] text-xs font-semibold">$300</button>
               </div>
             </div>
             <div>
-              <label for="up-category" class="block text-xs font-semibold text-[#57534E] mb-1">Category</label>
-              <select id="up-category" class="w-full px-3 py-2.5 bg-[#FAF8F5] border border-[#D6CEC1] rounded-xl focus:bg-white">
+              <label for="up-category" class="block text-xs font-semibold text-[#A8A095] mb-1">Category</label>
+              <select id="up-category" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B]">
                 <option value="seascapes">Seascapes &amp; Coastal</option>
                 <option value="wildlife">Wildlife &amp; Birds</option>
                 <option value="landscapes">Landscapes</option>
@@ -374,50 +395,50 @@
           </div>
         </div>
 
-        <details class="rounded-xl border border-[#E6E0D6] bg-[#FAF8F5] p-3.5">
-          <summary class="text-xs font-bold uppercase tracking-wider text-[#57534E] cursor-pointer">Optional Details (Size, Frame, Description)</summary>
+        <details class="rounded-xl border border-[#2F2B26] bg-[#141312] p-3.5">
+          <summary class="text-xs font-bold uppercase tracking-wider text-[#A8A095] cursor-pointer">Optional Details (Size, Frame, Description)</summary>
           <div class="mt-3 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="up-size" type="text" placeholder='Dimensions (e.g., 16" × 20")' class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg" />
-              <input id="up-frame" type="text" placeholder="Frame (e.g., Black wood frame)" class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg" />
+              <input id="up-size" type="text" placeholder='Dimensions (e.g., 16" × 20")' class="w-full px-3 py-2 bg-[#1C1A18] border border-[#35302A] text-[#F5F0E8] rounded-lg" />
+              <input id="up-frame" type="text" placeholder="Frame (e.g., Black wood frame)" class="w-full px-3 py-2 bg-[#1C1A18] border border-[#35302A] text-[#F5F0E8] rounded-lg" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="up-sig" type="text" value="Linda Demerchant · Acrylic" class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg" />
-              <input id="up-marketplace" type="url" placeholder="Facebook Marketplace URL (optional)" class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg" />
+              <input id="up-sig" type="text" value="Linda Demerchant · Acrylic" class="w-full px-3 py-2 bg-[#1C1A18] border border-[#35302A] text-[#F5F0E8] rounded-lg" />
+              <input id="up-marketplace" type="url" placeholder="Facebook Marketplace URL (optional)" class="w-full px-3 py-2 bg-[#1C1A18] border border-[#35302A] text-[#F5F0E8] rounded-lg" />
             </div>
-            <textarea id="up-desc" rows="2" placeholder="Short description..." class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg"></textarea>
-            <div class="flex flex-wrap gap-4 text-xs sm:text-sm">
-              <label class="inline-flex items-center gap-2"><input id="up-featured" type="checkbox" checked class="accent-[#24474F] w-4 h-4" /> Feature on homepage</label>
-              <label class="inline-flex items-center gap-2"><input id="up-new" type="checkbox" checked class="accent-[#24474F] w-4 h-4" /> Mark “New Arrival”</label>
+            <textarea id="up-desc" rows="2" placeholder="Short description..." class="w-full px-3 py-2 bg-[#1C1A18] border border-[#35302A] text-[#F5F0E8] rounded-lg"></textarea>
+            <div class="flex flex-wrap gap-4 text-xs sm:text-sm text-[#A8A095]">
+              <label class="inline-flex items-center gap-2"><input id="up-featured" type="checkbox" checked class="accent-[#C9A66B] w-4 h-4" /> Feature on homepage</label>
+              <label class="inline-flex items-center gap-2"><input id="up-new" type="checkbox" checked class="accent-[#C9A66B] w-4 h-4" /> Mark “New Arrival”</label>
             </div>
           </div>
         </details>
 
-        <button type="submit" id="upload-submit-btn" class="w-full py-3.5 rounded-xl bg-[#24474F] text-white text-sm sm:text-base font-semibold hover:bg-[#1A353B] shadow-sm">
-          Publish Live to Website
+        <button type="submit" id="upload-submit-btn" class="w-full py-3.5 rounded-xl bg-[#C9A66B] text-[#141312] text-sm sm:text-base font-bold hover:bg-[#D8B880] shadow-sm">
+          Publish Live to Gallery
         </button>
       </form>
 
       <div class="lg:col-span-5">
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#78716C] mb-2.5">Live Card Preview</p>
-        <div id="live-card-preview" class="bg-white rounded-xl border border-[#E6E0D6] overflow-hidden shadow-sm max-w-sm"></div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#8A8277] mb-2.5">Live Dark Gallery Preview</p>
+        <div id="live-card-preview" class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] overflow-hidden max-w-sm"></div>
       </div>
     </div>
 
     <!-- INVENTORY TAB -->
     <div id="studio-tab-inventory" class="hidden space-y-4">
-      <div class="bg-white p-3.5 rounded-xl border border-[#E6E0D6]">
-        <input id="inv-search" type="search" placeholder="Search paintings to change price or status..." class="w-full px-3.5 py-2 bg-[#FAF8F5] border border-[#D6CEC1] rounded-lg" />
+      <div class="bg-[#1C1A18] p-3.5 rounded-xl border border-[#2F2B26]">
+        <input id="inv-search" type="search" placeholder="Search paintings to change price or status..." class="w-full px-3.5 py-2 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg" />
       </div>
       <div id="inventory-mobile-cards" class="md:hidden space-y-3"></div>
-      <div class="hidden md:block bg-white rounded-xl border border-[#E6E0D6] overflow-x-auto shadow-sm">
+      <div class="hidden md:block bg-[#1C1A18] rounded-xl border border-[#2F2B26] overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
-            <tr class="border-b border-[#E6E0D6] bg-[#FAF8F5] text-xs uppercase text-[#57534E]">
+            <tr class="border-b border-[#2F2B26] bg-[#141312] text-xs uppercase text-[#8A8277]">
               <th class="py-3 px-4">Painting</th><th class="py-3 px-3">Category</th><th class="py-3 px-3">Set Price ($)</th><th class="py-3 px-3">Status</th><th class="py-3 px-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody id="inventory-tbody" class="divide-y divide-[#F3EFE8]"></tbody>
+          <tbody id="inventory-tbody" class="divide-y divide-[#2A2622]"></tbody>
         </table>
       </div>
     </div>
@@ -427,177 +448,170 @@
   </div>
 
   <!-- MOBILE BOTTOM NAV -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#E6E0D6] grid grid-cols-4 text-[11px] font-semibold">
-    <button type="button" id="mnav-store" onclick="switchAppMode('store')" class="py-2.5 flex flex-col items-center gap-0.5 text-[#24474F]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
-      <span>Store</span>
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#141312]/95 backdrop-blur border-t border-[#2F2B26] grid grid-cols-4 text-[11px] font-semibold">
+    <button type="button" id="mnav-store" onclick="switchAppMode('store')" class="py-2.5 flex flex-col items-center gap-0.5 text-[#C9A66B]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+      <span>Gallery</span>
     </button>
-    <button type="button" id="mnav-upload" onclick="openStudioManager('upload')" class="py-2.5 flex flex-col items-center gap-0.5 text-[#57534E]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+    <button type="button" id="mnav-upload" onclick="openStudioManager('upload')" class="py-2.5 flex flex-col items-center gap-0.5 text-[#A8A095]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       <span>Upload</span>
     </button>
-    <button type="button" id="mnav-prices" onclick="openStudioManager('inventory')" class="py-2.5 flex flex-col items-center gap-0.5 text-[#57534E]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <button type="button" id="mnav-prices" onclick="openStudioManager('inventory')" class="py-2.5 flex flex-col items-center gap-0.5 text-[#A8A095]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       <span>Prices</span>
     </button>
-    <button type="button" onclick="openCart()" class="py-2.5 flex flex-col items-center gap-0.5 text-[#57534E]">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+    <button type="button" onclick="openCart()" class="py-2.5 flex flex-col items-center gap-0.5 text-[#A8A095]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
       <span>Cart (<span id="mnav-cart-count">0</span>)</span>
     </button>
   </nav>
 
   <!-- CART DRAWER -->
-  <div id="cart-drawer" class="hidden fixed inset-0 z-50 modal-backdrop bg-black/50 flex justify-end">
-    <div class="bg-[#FAF8F5] w-full max-w-md h-full flex flex-col shadow-2xl border-l border-[#E6E0D6]">
-      <div class="p-5 bg-white border-b border-[#E6E0D6] flex items-center justify-between">
-        <div><h2 class="font-serif-display text-xl font-bold">Your Art Cart</h2><p id="cart-subtitle" class="text-xs text-[#78716C]"></p></div>
-        <button type="button" onclick="closeCart()" class="w-8 h-8 rounded-full border border-[#E6E0D6]">✕</button>
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 modal-backdrop bg-black/70 flex justify-end">
+    <div class="bg-[#141312] text-[#F5F0E8] w-full max-w-md h-full flex flex-col shadow-2xl border-l border-[#2F2B26]">
+      <div class="p-5 bg-[#1C1A18] border-b border-[#2F2B26] flex items-center justify-between">
+        <div><h2 class="font-serif-display text-2xl font-semibold">Your Art Cart</h2><p id="cart-subtitle" class="text-xs text-[#8A8277]"></p></div>
+        <button type="button" onclick="closeCart()" class="w-8 h-8 rounded-full border border-[#35302A] text-[#A8A095] hover:text-white">✕</button>
       </div>
       <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-      <div id="cart-footer" class="hidden p-5 bg-white border-t border-[#E6E0D6] space-y-3">
-        <div class="flex justify-between text-sm"><span class="text-[#57534E]">Subtotal</span><span id="cart-subtotal" class="font-bold">$0</span></div>
-        <button type="button" onclick="openCheckout()" class="w-full py-3 rounded-lg bg-[#24474F] text-white text-sm font-semibold">Proceed to Checkout →</button>
+      <div id="cart-footer" class="hidden p-5 bg-[#1C1A18] border-t border-[#2F2B26] space-y-3">
+        <div class="flex justify-between text-sm"><span class="text-[#A8A095]">Subtotal</span><span id="cart-subtotal" class="font-bold text-[#C9A66B]">$0</span></div>
+        <button type="button" onclick="openCheckout()" class="w-full py-3 rounded-lg bg-[#C9A66B] text-[#141312] text-xs uppercase tracking-[0.16em] font-bold hover:bg-[#D8B880]">Proceed to Checkout →</button>
       </div>
     </div>
   </div>
 
   <!-- CHECKOUT MODAL -->
-  <div id="checkout-modal" class="hidden fixed inset-0 z-[60] modal-backdrop bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-[#FAF8F5] rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E6E0D6] p-6 relative">
-      <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-[#E6E0D6]">✕</button>
+  <div id="checkout-modal" class="hidden fixed inset-0 z-[60] modal-backdrop bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-[#1C1A18] text-[#F5F0E8] rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#35302A] p-6 relative">
+      <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#141312] border border-[#35302A] text-[#A8A095] hover:text-white">✕</button>
       <div id="checkout-form-wrap">
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#9A5B25] mb-1">Direct Order</p>
-        <h2 class="font-serif-display text-2xl font-bold mb-4">Complete Your Purchase</h2>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A66B] mb-1">Direct Reservation</p>
+        <h2 class="font-serif-display text-3xl font-semibold mb-4">Complete Your Order</h2>
         <form id="checkout-form" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="co-name" type="text" required placeholder="Full Name *" class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg" />
-            <input id="co-phone" type="tel" required placeholder="Phone / Text *" class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg" />
+            <input id="co-name" type="text" required placeholder="Full Name *" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg focus:outline-none focus:border-[#C9A66B]" />
+            <input id="co-phone" type="tel" required placeholder="Phone / Text *" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg focus:outline-none focus:border-[#C9A66B]" />
           </div>
-          <input id="co-email" type="email" required placeholder="Email Address *" class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg" />
+          <input id="co-email" type="email" required placeholder="Email Address *" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg focus:outline-none focus:border-[#C9A66B]" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer"><input type="radio" name="fulfillment" value="pickup" checked onchange="updateCheckoutTotal()" class="mt-1 accent-[#24474F]" /><span><strong>Meriden Pickup</strong><span class="block text-xs text-[#57534E]">Free</span></span></label>
-            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer"><input type="radio" name="fulfillment" value="shipping" onchange="updateCheckoutTotal()" class="mt-1 accent-[#24474F]" /><span><strong>Insured Shipping</strong><span class="block text-xs text-[#57534E]">+$<span id="co-ship-label">25</span></span></span></label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]"><input type="radio" name="fulfillment" value="pickup" checked onchange="updateCheckoutTotal()" class="mt-1 accent-[#C9A66B]" /><span><strong>Meriden Pickup</strong><span class="block text-xs text-[#8A8277]">Free</span></span></label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]"><input type="radio" name="fulfillment" value="shipping" onchange="updateCheckoutTotal()" class="mt-1 accent-[#C9A66B]" /><span><strong>Insured Shipping</strong><span class="block text-xs text-[#8A8277]">+$<span id="co-ship-label">25</span></span></span></label>
           </div>
-          <div id="co-address-wrap" class="hidden"><input id="co-address" type="text" placeholder="Shipping Address" class="w-full px-3 py-2 bg-white border border-[#D6CEC1] rounded-lg" /></div>
+          <div id="co-address-wrap" class="hidden"><input id="co-address" type="text" placeholder="Shipping Address" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg" /></div>
           <div>
-            <span class="block text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-1.5">Payment Method</span>
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#A8A095] mb-1.5">Payment Method</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer has-[:checked]:border-[#6D1ED4] has-[:checked]:bg-[#F8F3FF]">
-                <input type="radio" name="paymentMethod" value="zelle" checked class="mt-1 accent-[#6D1ED4]" />
-                <span><strong class="text-[#6D1ED4]">Zelle ($0 Fee)</strong><span class="block text-xs text-[#57534E]">Instant bank transfer</span></span>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#9D5CFF] has-[:checked]:bg-[#1F172B]">
+                <input type="radio" name="paymentMethod" value="zelle" checked class="mt-1 accent-[#9D5CFF]" />
+                <span><strong class="text-[#C79BFF]">Zelle ($0 Fee)</strong><span class="block text-xs text-[#8A8277]">Instant bank transfer</span></span>
               </label>
-              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer has-[:checked]:border-[#24474F] has-[:checked]:bg-[#F2F7F8]">
-                <input type="radio" name="paymentMethod" value="pickup_cash" class="mt-1 accent-[#24474F]" />
-                <span><strong>Cash at Pickup</strong><span class="block text-xs text-[#57534E]">Pay in person in Meriden</span></span>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]">
+                <input type="radio" name="paymentMethod" value="pickup_cash" class="mt-1 accent-[#C9A66B]" />
+                <span><strong>Cash at Pickup</strong><span class="block text-xs text-[#8A8277]">Pay in person in Meriden</span></span>
               </label>
-              <label id="co-venmo-option" class="hidden sm:col-span-2 flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#D6CEC1] cursor-pointer has-[:checked]:border-[#008CFF] has-[:checked]:bg-[#F0F8FF]">
-                <input type="radio" name="paymentMethod" value="venmo" class="mt-1 accent-[#008CFF]" />
-                <span><strong class="text-[#0074DE]">Venmo</strong><span class="block text-xs text-[#57534E]">Pay right away in Venmo app</span></span>
+              <label id="co-venmo-option" class="hidden sm:col-span-2 flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#3D9BFF]">
+                <input type="radio" name="paymentMethod" value="venmo" class="mt-1 accent-[#3D9BFF]" />
+                <span><strong class="text-[#5EB1FF]">Venmo</strong><span class="block text-xs text-[#8A8277]">Pay in Venmo app</span></span>
               </label>
             </div>
           </div>
-          <div class="p-4 rounded-xl bg-white border border-[#E6E0D6] space-y-1.5 text-sm">
-            <div class="flex justify-between text-[#57534E]"><span>Artwork (<span id="co-count">0</span>)</span><span id="co-sub">$0</span></div>
-            <div class="flex justify-between text-[#57534E]"><span>Shipping / Pickup</span><span id="co-ship">Free</span></div>
-            <div class="flex justify-between font-bold text-base pt-2 border-t border-[#F3EFE8]"><span>Total</span><span id="co-total">$0</span></div>
+          <div class="p-4 rounded-xl bg-[#141312] border border-[#2F2B26] space-y-1.5 text-sm">
+            <div class="flex justify-between text-[#A8A095]"><span>Artwork (<span id="co-count">0</span>)</span><span id="co-sub">$0</span></div>
+            <div class="flex justify-between text-[#A8A095]"><span>Shipping / Pickup</span><span id="co-ship">Free</span></div>
+            <div class="flex justify-between font-bold text-base pt-2 border-t border-[#2A2622]"><span>Total</span><span id="co-total" class="text-[#C9A66B]">$0</span></div>
           </div>
-          <button type="submit" id="co-submit-btn" class="w-full py-3 rounded-lg bg-[#24474F] text-white text-sm font-semibold">Place Order &amp; Reserve Originals</button>
+          <button type="submit" id="co-submit-btn" class="w-full py-3 rounded-lg bg-[#C9A66B] text-[#141312] text-xs uppercase tracking-[0.16em] font-bold hover:bg-[#D8B880]">Place Order &amp; Reserve Originals</button>
         </form>
       </div>
       <div id="checkout-success" class="hidden text-center py-4 space-y-4">
-        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xl flex items-center justify-center mx-auto">✓</div>
-        <h3 class="font-serif-display text-2xl font-bold">Order Reserved!</h3>
-        <p id="co-confirm-text" class="text-sm text-[#44403C]"></p>
+        <div class="w-12 h-12 rounded-full bg-emerald-950 border border-emerald-600/40 text-emerald-400 font-bold text-xl flex items-center justify-center mx-auto">✓</div>
+        <h3 class="font-serif-display text-3xl font-semibold">Order Reserved!</h3>
+        <p id="co-confirm-text" class="text-sm text-[#A8A095]"></p>
 
         <!-- Zelle Payment Instruction Card ($0 Fee) -->
-        <div id="co-zelle-wrap" class="hidden p-4 rounded-xl bg-[#F8F3FF] border border-[#DFC7FF] text-left space-y-3">
+        <div id="co-zelle-wrap" class="hidden p-4 rounded-xl bg-[#1F172B] border border-[#7C3AED]/40 text-left space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-[#6D1ED4]">Send with Zelle ($0 Fee)</div>
-              <div id="co-zelle-recipient" class="text-base font-bold text-[#1C1917]">203-514-2013</div>
-              <div id="co-zelle-name" class="text-xs text-[#57534E]">Recipient: Linda Demerchant</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#C79BFF]">Send with Zelle ($0 Fee)</div>
+              <div id="co-zelle-recipient" class="text-base font-bold text-[#F5F0E8]">203-514-2013</div>
+              <div id="co-zelle-name" class="text-xs text-[#A8A095]">Recipient: Linda Demerchant</div>
             </div>
-            <button type="button" onclick="copyTextValue(zelleRecipient, 'copy-zelle-btn', 'Copy')" id="copy-zelle-btn" class="px-3 py-1.5 rounded-lg bg-white border border-[#DFC7FF] text-xs font-semibold text-[#6D1ED4] hover:bg-[#EFE5FF]">
-              Copy
-            </button>
+            <button type="button" onclick="copyTextValue(zelleRecipient, 'copy-zelle-btn', 'Copy')" id="copy-zelle-btn" class="px-3 py-1.5 rounded-lg bg-[#2B203C] border border-[#7C3AED]/50 text-xs font-semibold text-[#E2C8FF]">Copy</button>
           </div>
-          <div class="p-3 rounded-lg bg-white border border-[#EAD9FF] flex items-center justify-between gap-2">
+          <div class="p-3 rounded-lg bg-[#141312] border border-[#35302A] flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="text-[11px] text-[#78716C] uppercase font-semibold">Amount &amp; Memo Note</div>
-              <div id="co-zelle-amount-note" class="text-xs font-semibold text-[#1C1917] truncate"></div>
+              <div class="text-[10px] text-[#8A8277] uppercase font-semibold">Amount &amp; Memo Note</div>
+              <div id="co-zelle-amount-note" class="text-xs font-semibold text-[#F5F0E8] truncate"></div>
             </div>
-            <button type="button" onclick="copyTextValue(lastZelleNote, 'copy-zelle-note-btn', 'Copy Note')" id="copy-zelle-note-btn" class="px-2.5 py-1.5 rounded-lg bg-[#6D1ED4] text-white text-xs font-semibold shrink-0 hover:bg-[#5816AD]">
-              Copy Note
-            </button>
+            <button type="button" onclick="copyTextValue(lastZelleNote, 'copy-zelle-note-btn', 'Copy Note')" id="copy-zelle-note-btn" class="px-2.5 py-1.5 rounded-lg bg-[#7C3AED] text-white text-xs font-semibold shrink-0">Copy Note</button>
           </div>
-          <p class="text-[11px] text-[#44403C] leading-snug">Open your bank’s app → <strong>Zelle</strong> → send the exact total above with the order note. Cameron will confirm as soon as it arrives!</p>
+          <p class="text-[11px] text-[#A8A095] leading-snug">Open your bank’s app → <strong class="text-[#F5F0E8]">Zelle</strong> → send the exact total above with the order note. Cameron will confirm as soon as it arrives!</p>
         </div>
 
         <!-- Optional Venmo Payment Box -->
-        <div id="co-venmo-wrap" class="hidden p-4 rounded-xl bg-[#F0F8FF] border border-[#BDE0FE] text-left space-y-3">
+        <div id="co-venmo-wrap" class="hidden p-4 rounded-xl bg-[#12202E] border border-[#3D9BFF]/40 text-left space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-[#0074DE]">Pay with Venmo</div>
-              <div id="co-venmo-handle-text" class="text-sm font-bold text-[#1C1917]">@LindaPaints</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#5EB1FF]">Pay with Venmo</div>
+              <div id="co-venmo-handle-text" class="text-sm font-bold text-[#F5F0E8]">@LindaPaints</div>
             </div>
-            <button type="button" onclick="copyVenmoHandle()" id="copy-venmo-btn" class="px-3 py-1.5 rounded-lg bg-white border border-[#BDE0FE] text-xs font-semibold text-[#0074DE] hover:bg-[#E6F3FF]">
-              Copy @handle
-            </button>
+            <button type="button" onclick="copyVenmoHandle()" id="copy-venmo-btn" class="px-3 py-1.5 rounded-lg bg-[#192D40] border border-[#3D9BFF]/40 text-xs font-semibold text-[#8CC8FF]">Copy @handle</button>
           </div>
-          <a id="co-venmo-link" href="#" target="_blank" rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#008CFF] hover:bg-[#0074DE] text-white text-sm font-bold shadow-sm transition-colors">
+          <a id="co-venmo-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#008CFF] text-white text-sm font-bold">
             <span id="co-venmo-btn-label">Open Venmo to Pay</span> ↗
           </a>
-          <p id="co-venmo-note-hint" class="text-[11px] text-[#44403C] leading-snug"></p>
+          <p id="co-venmo-note-hint" class="text-[11px] text-[#A8A095] leading-snug"></p>
         </div>
 
         <div id="co-stripe-wrap" class="hidden pt-1">
-          <a id="co-stripe-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2.5 rounded-lg bg-[#24474F] text-white text-sm font-semibold">Pay Online Now via Stripe ↗</a>
+          <a id="co-stripe-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2.5 rounded-lg bg-[#C9A66B] text-[#141312] text-sm font-bold">Pay Online via Stripe ↗</a>
         </div>
-        <button type="button" onclick="closeCheckout()" class="px-5 py-2.5 rounded-lg border border-[#D6CEC1] bg-white text-sm font-semibold">Back to Gallery</button>
+        <button type="button" onclick="closeCheckout()" class="px-5 py-2.5 rounded-lg border border-[#35302A] bg-[#141312] text-[#F5F0E8] text-sm font-semibold">Back to Gallery</button>
       </div>
     </div>
   </div>
 
   <!-- LIGHTBOX MODAL -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop bg-black/65 flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#FAF8F5] rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E6E0D6] relative">
-      <button type="button" onclick="closeModal()" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/95 border border-[#E6E0D6]">✕</button>
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop bg-black/80 flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#1C1A18] text-[#F5F0E8] rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#35302A] relative">
+      <button type="button" onclick="closeModal()" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#141312]/90 border border-[#35302A] text-[#F5F0E8] hover:border-[#C9A66B]">✕</button>
       <div class="grid grid-cols-1 md:grid-cols-12">
-        <div id="modal-stage" class="md:col-span-7 bg-[#EFECE6] p-4 sm:p-6 flex flex-col items-center justify-center min-h-[260px]">
+        <div id="modal-stage" class="md:col-span-7 card-spotlight p-4 sm:p-7 flex flex-col items-center justify-center min-h-[260px]">
           <div id="modal-visual" class="w-full flex items-center justify-center"></div>
-          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <div class="flex items-center gap-1 bg-white/95 border border-[#E6E0D6] rounded-full p-1 text-xs font-medium shadow-sm">
-              <button type="button" id="view-gallery-btn" onclick="setPreviewMode('gallery')" class="px-3 py-1 rounded-full bg-[#24474F] text-white">Gallery View</button>
-              <button type="button" id="view-room-btn" onclick="setPreviewMode('room')" class="px-3 py-1 rounded-full text-[#57534E]">Studio Wall (By Easel)</button>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <div class="flex items-center gap-1 bg-[#141312] border border-[#35302A] rounded-full p-1 text-xs font-medium">
+              <button type="button" id="view-gallery-btn" onclick="setPreviewMode('gallery')" class="px-3 py-1 rounded-full bg-[#C9A66B] text-[#141312] font-semibold">Gallery View</button>
+              <button type="button" id="view-room-btn" onclick="setPreviewMode('room')" class="px-3 py-1 rounded-full text-[#A8A095]">Studio Wall (By Easel)</button>
             </div>
-            <div id="wall-scale-controls" class="hidden flex items-center gap-1 bg-white/95 border border-[#E6E0D6] rounded-full p-1 text-[11px] font-semibold shadow-sm">
-              <span class="pl-2 pr-1 text-[#78716C]">Size:</span>
-              <button type="button" id="scale-sm-btn" onclick="setWallScale('sm')" class="px-2 py-0.5 rounded-full text-[#57534E]">S</button>
-              <button type="button" id="scale-md-btn" onclick="setWallScale('md')" class="px-2 py-0.5 rounded-full bg-[#24474F] text-white">M</button>
-              <button type="button" id="scale-lg-btn" onclick="setWallScale('lg')" class="px-2 py-0.5 rounded-full text-[#57534E]">L</button>
+            <div id="wall-scale-controls" class="hidden flex items-center gap-1 bg-[#141312] border border-[#35302A] rounded-full p-1 text-[11px] font-semibold">
+              <span class="pl-2 pr-1 text-[#8A8277]">Size:</span>
+              <button type="button" id="scale-sm-btn" onclick="setWallScale('sm')" class="px-2 py-0.5 rounded-full text-[#A8A095]">S</button>
+              <button type="button" id="scale-md-btn" onclick="setWallScale('md')" class="px-2 py-0.5 rounded-full bg-[#C9A66B] text-[#141312]">M</button>
+              <button type="button" id="scale-lg-btn" onclick="setWallScale('lg')" class="px-2 py-0.5 rounded-full text-[#A8A095]">L</button>
             </div>
           </div>
         </div>
-        <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-white">
+        <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-[#141312] border-t md:border-t-0 md:border-l border-[#2F2B26]">
           <div>
-            <div class="flex items-center gap-2 mb-2"><span id="modal-category" class="text-xs font-semibold uppercase text-[#9A5B25]"></span><span id="modal-status-pill" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span></div>
-            <h3 id="modal-title" class="font-serif-display text-2xl sm:text-3xl font-bold mb-1"></h3>
-            <div id="modal-price" class="text-2xl font-semibold text-[#24474F] mb-4"></div>
-            <div id="modal-variants" class="hidden mb-4 p-3 rounded-xl bg-[#FAF8F5] border border-[#E6E0D6]">
-              <div class="text-xs font-semibold uppercase text-[#57534E] mb-2">2 Variations In Stock</div>
+            <div class="flex items-center gap-2 mb-2"><span id="modal-category" class="text-[11px] font-semibold uppercase tracking-widest text-[#C9A66B]"></span><span id="modal-status-pill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span></div>
+            <h3 id="modal-title" class="font-serif-display text-3xl font-semibold mb-1"></h3>
+            <div id="modal-price" class="text-2xl font-semibold text-[#C9A66B] mb-4"></div>
+            <div id="modal-variants" class="hidden mb-4 p-3 rounded-xl bg-[#1C1A18] border border-[#2F2B26]">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#A8A095] mb-2">2 Variations In Stock</div>
               <div id="modal-variant-buttons" class="grid grid-cols-1 gap-2"></div>
             </div>
-            <p id="modal-desc" class="text-sm text-[#44403C] mb-5"></p>
-            <dl class="space-y-2 text-xs sm:text-sm border-t border-[#F3EFE8] pt-4 mb-6">
-              <div class="flex justify-between"><dt class="text-[#78716C]">Frame</dt><dd id="modal-frame" class="font-medium text-right"></dd></div>
-              <div class="flex justify-between"><dt class="text-[#78716C]">Dimensions</dt><dd id="modal-size" class="font-medium text-right"></dd></div>
-              <div class="flex justify-between"><dt class="text-[#78716C]">Signature</dt><dd id="modal-sig" class="font-medium text-right"></dd></div>
+            <p id="modal-desc" class="text-sm text-[#A8A095] leading-relaxed mb-5"></p>
+            <dl class="space-y-2 text-xs sm:text-sm border-t border-[#2A2622] pt-4 mb-6">
+              <div class="flex justify-between"><dt class="text-[#8A8277]">Frame</dt><dd id="modal-frame" class="font-medium text-right text-[#F5F0E8]"></dd></div>
+              <div class="flex justify-between"><dt class="text-[#8A8277]">Dimensions</dt><dd id="modal-size" class="font-medium text-right text-[#F5F0E8]"></dd></div>
+              <div class="flex justify-between"><dt class="text-[#8A8277]">Signature</dt><dd id="modal-sig" class="font-medium text-right text-[#F5F0E8]"></dd></div>
             </dl>
           </div>
           <div class="space-y-2.5">
-            <button type="button" id="modal-add-cart-btn" class="w-full px-5 py-3 rounded-lg bg-[#24474F] text-white text-sm font-semibold">Add to Cart</button>
-            <a id="modal-marketplace" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-[#D6CEC1] text-xs font-semibold">Also on Facebook Marketplace ↗</a>
+            <button type="button" id="modal-add-cart-btn" class="w-full px-5 py-3 rounded-lg bg-[#C9A66B] text-[#141312] text-xs uppercase tracking-[0.14em] font-bold hover:bg-[#D8B880]">Add to Cart</button>
+            <a id="modal-marketplace" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-[#35302A] text-xs font-semibold text-[#A8A095] hover:text-[#F5F0E8] hover:border-[#C9A66B]">Also on Facebook Marketplace ↗</a>
           </div>
         </div>
       </div>
@@ -620,8 +634,12 @@
     let currentModalItem = null;
     let currentVariantIdx = 0;
     let previewMode = 'gallery';
+    let wallScale = 'md';
     let uploadedImageDataUrl = '';
     let pendingStudioTab = 'upload';
+    let staticPreviewMode = false;
+    const PREVIEW_CAT_KEY = 'lp_ghpages_catalog_v1';
+    const PREVIEW_ORD_KEY = 'lp_ghpages_orders_v1';
 
     function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
     function categoryLabel(c) { return { seascapes: 'Seascapes & Coastal', wildlife: 'Wildlife & Birds', landscapes: 'Landscapes', florals: 'Florals & Still Life' }[c] || 'Original'; }
@@ -630,15 +648,11 @@
       const t = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       document.getElementById('toast-icon').textContent = isWarn ? '!' : '✓';
-      document.getElementById('toast-icon').className = isWarn ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold';
+      document.getElementById('toast-icon').className = isWarn ? 'text-amber-400 font-bold' : 'text-[#C9A66B] font-bold';
       t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
     }
-
-    let staticPreviewMode = false;
-    const PREVIEW_CAT_KEY = 'lp_ghpages_catalog_v1';
-    const PREVIEW_ORD_KEY = 'lp_ghpages_orders_v1';
 
     async function staticApiFallback(action, payload) {
       let localCat = [];
@@ -650,7 +664,6 @@
       }
       let localOrd = [];
       try { localOrd = JSON.parse(localStorage.getItem(PREVIEW_ORD_KEY) || '[]'); } catch (e) {}
-
       const persistCat = () => { try { localStorage.setItem(PREVIEW_CAT_KEY, JSON.stringify(localCat)); } catch (e) {} };
       const persistOrd = () => { try { localStorage.setItem(PREVIEW_ORD_KEY, JSON.stringify(localOrd)); } catch (e) {} };
 
@@ -675,7 +688,7 @@
           isNew: Boolean(payload.isNew),
           sold: false,
           img: payload.imageDataUrl || payload.existingImg || '',
-          palette: ['#24474F', '#C88D55', '#E8DFD1', '#1C1917']
+          palette: ['#24474F', '#C9A66B', '#E8DFD1', '#1C1917']
         };
         const idx = localCat.findIndex(a => a.id === entry.id);
         if (idx !== -1) { entry.sold = localCat[idx].sold; localCat[idx] = { ...localCat[idx], ...entry }; }
@@ -769,16 +782,16 @@
         renderGallery();
         if (window.location.hash === '#studio') openStudioManager('upload');
       } catch (err) {
-        showToast('Could not load catalog from server.', true);
+        showToast('Could not load gallery from server.', true);
       }
     }
 
     function renderCatalogCanvasSVG(item) {
-      const [c1, c2, c3, c4] = item.palette || ['#24474F', '#8C6242', '#D8CFC2', '#1C1917'];
-      return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover"><rect width="400" height="300" fill="#F0ECE5"/><rect x="46" y="34" width="308" height="232" fill="#332C27"/><rect x="64" y="52" width="272" height="196" fill="${c1}"/><path d="M64 175 Q 150 135 230 170 T 336 155 L 336 248 L 64 248 Z" fill="${c2}" opacity="0.85"/><circle cx="255" cy="112" r="36" fill="${c3}" opacity="0.72"/><text x="200" y="286" text-anchor="middle" fill="#78716C" font-size="12" font-family="sans-serif">Upload photo in Studio</text></svg>`;
+      const [c1, c2, c3] = item.palette || ['#24474F', '#8C6242', '#D8CFC2'];
+      return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover"><rect width="400" height="300" fill="#191715"/><rect x="46" y="34" width="308" height="232" fill="#3B3126" stroke="#C9A66B" stroke-opacity="0.3"/><rect x="64" y="52" width="272" height="196" fill="${c1}"/><path d="M64 175 Q 150 135 230 170 T 336 155 L 336 248 L 64 248 Z" fill="${c2}" opacity="0.85"/><circle cx="255" cy="112" r="36" fill="${c3}" opacity="0.72"/><text x="200" y="286" text-anchor="middle" fill="#8A8277" font-size="11" font-family="sans-serif">Upload photo in Studio</text></svg>`;
     }
 
-    // ==================== STUDIO AUTH & NAVIGATION ====================
+    // ==================== STUDIO AUTH & NAV ====================
     async function openStudioManager(tab = 'upload') {
       pendingStudioTab = tab;
       if (isAdmin) {
@@ -791,7 +804,6 @@
         setTimeout(() => document.getElementById('login-password').focus(), 100);
       }
     }
-
     function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
@@ -824,13 +836,10 @@
       document.getElementById('storefront-view').classList.toggle('hidden', mode === 'studio');
       document.getElementById('studio-view').classList.toggle('hidden', mode !== 'studio');
       if (mode === 'studio') {
-        renderStudioStats();
-        renderInventoryViews();
-        updateLiveCardPreview();
+        renderStudioStats(); renderInventoryViews(); updateLiveCardPreview();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        renderCategoryTabs();
-        renderGallery();
+        renderCategoryTabs(); renderGallery();
       }
     }
 
@@ -838,14 +847,14 @@
       ['upload', 'inventory', 'orders'].forEach(t => {
         document.getElementById(`studio-tab-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`tab-btn-${t}`).className = t === tab
-          ? 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#24474F] text-[#24474F] whitespace-nowrap'
-          : 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#57534E] whitespace-nowrap';
+          ? 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#C9A66B] text-[#C9A66B] whitespace-nowrap'
+          : 'px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-[#A8A095] whitespace-nowrap';
       });
       if (tab === 'inventory') renderInventoryViews();
       if (tab === 'orders') loadOrders();
     }
 
-    // ==================== STOREFRONT RENDER ====================
+    // ==================== STOREFRONT ====================
     function renderCategoryTabs() {
       const featCount = artworks.filter(a => a.featured).length;
       const cats = [
@@ -855,11 +864,11 @@
         { id: 'wildlife', label: 'Wildlife & Birds' },
         { id: 'landscapes', label: 'Landscapes' },
         { id: 'florals', label: 'Florals' },
-        { id: 'new', label: 'New Arrivals' }
+        { id: 'new', label: 'New Works' }
       ];
       document.getElementById('category-tabs').innerHTML = cats.map(c =>
-        `<button type="button" onclick="setCategory('${c.id}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border ${
-          c.id === activeCategory ? 'bg-[#24474F] text-white border-[#24474F]' : 'bg-[#FAF8F5] text-[#44403C] border-[#E6E0D6]'
+        `<button type="button" onclick="setCategory('${c.id}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+          c.id === activeCategory ? 'bg-[#C9A66B] text-[#141312] border-[#C9A66B]' : 'bg-[#141312] text-[#A8A095] border-[#35302A] hover:border-[#C9A66B]/50 hover:text-[#F5F0E8]'
         }">${c.label}</button>`
       ).join('');
       document.getElementById('hero-available-count').textContent = artworks.filter(a => !a.sold).length;
@@ -888,42 +897,47 @@
       else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
       else if (sort === 'title-asc') list.sort((a, b) => a.title.localeCompare(b.title));
 
-      document.getElementById('gallery-count').textContent = `Showing ${list.length} ${list.length === 1 ? 'painting' : 'paintings'}`;
+      document.getElementById('gallery-count').textContent = `Showing ${list.length} ${list.length === 1 ? 'work' : 'works'}`;
       document.getElementById('view-all-banner').classList.toggle('hidden', activeCategory !== 'featured' || Boolean(q) || artworks.length <= list.length);
       document.getElementById('empty-state').classList.toggle('hidden', list.length > 0);
 
       document.getElementById('gallery-grid').innerHTML = list.map(item => {
         const inCart = cart.some(c => c.id === item.id);
         return `
-          <article class="artwork-card bg-white rounded-xl border border-[#E6E0D6] overflow-hidden flex flex-col ${item.sold ? 'opacity-80' : ''}">
-            <button type="button" onclick="openModal('${item.id}')" class="relative aspect-[4/3] w-full overflow-hidden bg-[#EFECE6] text-left">
-              ${item.img ? `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" class="artwork-img w-full h-full object-cover" loading="lazy" />` : renderCatalogCanvasSVG(item)}
-              ${item.sold ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold bg-red-700 text-white">SOLD</span>` : item.isNew ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#1C1917]/85 text-white">New Arrival</span>` : ''}
+          <article class="artwork-card bg-[#1C1A18] rounded-xl border border-[#2F2B26] overflow-hidden flex flex-col ${item.sold ? 'opacity-70' : ''}">
+            <button type="button" onclick="openModal('${item.id}')" class="relative aspect-[4/3] w-full overflow-hidden card-spotlight p-3 sm:p-4 text-left flex items-center justify-center">
+              ${item.img
+                ? `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" class="artwork-img w-full h-full object-cover rounded shadow-lg" loading="lazy" />`
+                : `<div class="w-full h-full rounded overflow-hidden shadow-lg">${renderCatalogCanvasSVG(item)}</div>`}
+              ${item.sold
+                ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-bold bg-red-900/90 text-red-100 border border-red-500/40">Sold</span>`
+                : item.isNew
+                  ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-bold bg-[#C9A66B] text-[#141312]">New Work</span>`
+                  : ''}
             </button>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4 border-t border-[#2A2622]">
               <div>
                 <div class="flex items-start justify-between gap-2 mb-1">
-                  <h3 class="font-serif-display text-lg font-bold leading-snug">${escapeHtml(item.title)}</h3>
-                  <span class="font-semibold text-base text-[#24474F]">$${item.price}</span>
+                  <h3 class="font-serif-display text-xl font-semibold text-[#F5F0E8] leading-snug">${escapeHtml(item.title)}</h3>
+                  <span class="font-semibold text-base text-[#C9A66B] whitespace-nowrap">$${item.price}</span>
                 </div>
-                <p class="text-xs text-[#78716C] mb-1.5">${categoryLabel(item.category)} · ${escapeHtml(item.size || 'Original')}</p>
-                <p class="text-xs sm:text-sm text-[#57534E] line-clamp-2">${escapeHtml(item.desc)}</p>
+                <p class="text-[11px] uppercase tracking-wider text-[#8A8277] mb-2">${categoryLabel(item.category)} · ${escapeHtml(item.size || 'Original')}</p>
+                <p class="text-xs text-[#A8A095] line-clamp-2 leading-relaxed">${escapeHtml(item.desc)}</p>
               </div>
-              <div class="flex items-center gap-1.5 pt-3 border-t border-[#F3EFE8]">
-                <button type="button" onclick="openModal('${item.id}','room')" title="Preview on studio wall next to easel" class="px-2.5 py-2 rounded-lg border border-[#D6CEC1] text-xs font-semibold text-[#1C1917] hover:bg-[#FAF8F5]">On Wall</button>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#2A2622]">
+                <button type="button" onclick="openModal('${item.id}','room')" class="px-3 py-2 rounded-lg border border-[#38332C] text-xs font-medium text-[#C9A66B] hover:border-[#C9A66B] transition-colors">On Wall</button>
                 ${item.sold
-                  ? `<button type="button" disabled class="flex-1 px-3 py-2 rounded-lg bg-[#E6E0D6] text-[#78716C] text-xs font-semibold">Sold Out</button>`
+                  ? `<button type="button" disabled class="flex-1 px-3 py-2 rounded-lg bg-[#25221E] text-[#7A7268] text-xs font-semibold">Sold Out</button>`
                   : inCart
-                    ? `<button type="button" onclick="openCart()" class="flex-1 px-3 py-2 rounded-lg bg-emerald-700 text-white text-xs font-semibold">In Cart · Checkout</button>`
-                    : `<button type="button" onclick="addToCart('${item.id}')" class="flex-1 px-3 py-2 rounded-lg bg-[#24474F] text-white text-xs font-semibold hover:bg-[#1A353B]">Add to Cart</button>`}
+                    ? `<button type="button" onclick="openCart()" class="flex-1 px-3 py-2 rounded-lg bg-emerald-800 text-emerald-50 text-xs font-semibold">In Cart · Checkout</button>`
+                    : `<button type="button" onclick="addToCart('${item.id}')" class="flex-1 px-3 py-2 rounded-lg bg-[#C9A66B] text-[#141312] text-xs uppercase tracking-wider font-bold hover:bg-[#D8B880] transition-colors">Add to Cart</button>`}
               </div>
             </div>
           </article>`;
       }).join('');
     }
 
-    // ==================== MODAL / CART / CHECKOUT ====================
-    let wallScale = 'md';
+    // ==================== LIGHTBOX & STUDIO WALL ====================
     function openModal(id, initialMode = 'gallery') {
       currentModalItem = artworks.find(a => a.id === id);
       if (!currentModalItem) return;
@@ -939,7 +953,9 @@
       document.getElementById('modal-category').textContent = categoryLabel(item.category);
       const pill = document.getElementById('modal-status-pill');
       pill.textContent = item.sold ? 'Sold' : 'Available · 1 of 1';
-      pill.className = item.sold ? 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800' : 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      pill.className = item.sold
+        ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-950 text-red-300 border border-red-700/40'
+        : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/40';
       document.getElementById('modal-title').textContent = item.variants ? active.label.split(' — ')[0] : item.title;
       document.getElementById('modal-price').textContent = `$${active.price}`;
       document.getElementById('modal-desc').textContent = item.desc;
@@ -954,7 +970,7 @@
       if (item.variants) {
         vBox.classList.remove('hidden');
         document.getElementById('modal-variant-buttons').innerHTML = item.variants.map((v, idx) =>
-          `<button type="button" onclick="currentVariantIdx=${idx}; renderModalContent();" class="flex justify-between px-3 py-2 rounded-lg text-xs font-medium border ${idx === currentVariantIdx ? 'bg-[#24474F] text-white border-[#24474F]' : 'bg-white border-[#D6CEC1]'}"><span>${escapeHtml(v.label)}</span><span>$${v.price}</span></button>`
+          `<button type="button" onclick="currentVariantIdx=${idx}; renderModalContent();" class="flex justify-between px-3 py-2 rounded-lg text-xs font-medium border ${idx === currentVariantIdx ? 'bg-[#C9A66B] text-[#141312] border-[#C9A66B] font-bold' : 'bg-[#141312] text-[#F5F0E8] border-[#35302A]'}"><span>${escapeHtml(v.label)}</span><span>$${v.price}</span></button>`
         ).join('');
       } else { vBox.classList.add('hidden'); }
 
@@ -969,13 +985,12 @@
     function setWallScale(s) { wallScale = s; updateModalVisual(); }
 
     function updateModalVisual() {
-      document.getElementById('view-gallery-btn').className = previewMode === 'gallery' ? 'px-3 py-1 rounded-full bg-[#24474F] text-white' : 'px-3 py-1 rounded-full text-[#57534E]';
-      document.getElementById('view-room-btn').className = previewMode === 'room' ? 'px-3 py-1 rounded-full bg-[#24474F] text-white' : 'px-3 py-1 rounded-full text-[#57534E]';
+      document.getElementById('view-gallery-btn').className = previewMode === 'gallery' ? 'px-3 py-1 rounded-full bg-[#C9A66B] text-[#141312] font-semibold' : 'px-3 py-1 rounded-full text-[#A8A095]';
+      document.getElementById('view-room-btn').className = previewMode === 'room' ? 'px-3 py-1 rounded-full bg-[#C9A66B] text-[#141312] font-semibold' : 'px-3 py-1 rounded-full text-[#A8A095]';
       document.getElementById('wall-scale-controls').classList.toggle('hidden', previewMode !== 'room');
-
       ['sm', 'md', 'lg'].forEach(s => {
         const b = document.getElementById(`scale-${s}-btn`);
-        if (b) b.className = s === wallScale ? 'px-2 py-0.5 rounded-full bg-[#24474F] text-white' : 'px-2 py-0.5 rounded-full text-[#57534E]';
+        if (b) b.className = s === wallScale ? 'px-2 py-0.5 rounded-full bg-[#C9A66B] text-[#141312]' : 'px-2 py-0.5 rounded-full text-[#A8A095]';
       });
 
       const visual = document.getElementById('modal-visual');
@@ -985,21 +1000,20 @@
           ? `<img src="${escapeHtml(currentModalItem.img)}" alt="${escapeHtml(currentModalItem.title)} on studio wall" class="w-full h-full object-cover scale-[1.26]" />`
           : renderCatalogCanvasSVG(currentModalItem);
         visual.innerHTML = `
-          <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden shadow-lg border border-[#D6CEC1] bg-[#E5DFD5]">
+          <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden museum-shadow border border-[#3A352E] bg-[#141312]">
             <img src="assets/hero-studio.jpg" alt="Sunlit art studio wall next to wooden easel" class="w-full h-full object-cover" />
-            <div class="studio-wall-painting aspect-[4/3] overflow-hidden rounded-[2px] border border-black/15" style="width:${widthPct};">
-              ${innerArt}
-            </div>
-            <span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-black/55 text-white text-[10px] font-medium backdrop-blur-sm">Preview next to studio easel</span>
+            <div class="studio-wall-painting aspect-[4/3] overflow-hidden rounded-[2px] border border-black/15" style="width:${widthPct};">${innerArt}</div>
+            <span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-black/65 text-[#F5F0E8] text-[10px] font-medium backdrop-blur-sm">Preview next to studio easel</span>
           </div>`;
       } else {
         visual.innerHTML = currentModalItem.img
-          ? `<img src="${escapeHtml(currentModalItem.img)}" alt="${escapeHtml(currentModalItem.title)}" class="w-full max-w-md shadow-md rounded-lg object-cover" />`
-          : `<div class="w-full max-w-md shadow-md rounded-lg overflow-hidden">${renderCatalogCanvasSVG(currentModalItem)}</div>`;
+          ? `<img src="${escapeHtml(currentModalItem.img)}" alt="${escapeHtml(currentModalItem.title)}" class="w-full max-w-md museum-shadow rounded-lg object-cover border border-[#35302A]" />`
+          : `<div class="w-full max-w-md museum-shadow rounded-lg overflow-hidden border border-[#35302A]">${renderCatalogCanvasSVG(currentModalItem)}</div>`;
       }
     }
     function closeModal() { document.getElementById('detail-modal').classList.add('hidden'); document.body.style.overflow = ''; }
 
+    // ==================== CART & CHECKOUT ====================
     function addToCart(id, vIdx = 0) {
       const item = artworks.find(a => a.id === id);
       if (!item || item.sold || cart.some(c => c.id === id)) return;
@@ -1015,14 +1029,14 @@
       document.getElementById('cart-subtitle').textContent = `${cart.length} original ${cart.length === 1 ? 'painting' : 'paintings'}`;
       const list = document.getElementById('cart-items');
       document.getElementById('cart-footer').classList.toggle('hidden', cart.length === 0);
-      if (cart.length === 0) { list.innerHTML = `<div class="text-center py-12 text-sm text-[#78716C]">Your cart is empty.</div>`; return; }
+      if (!cart.length) { list.innerHTML = `<div class="text-center py-12 text-sm text-[#8A8277]">Your cart is empty.</div>`; return; }
       const sub = cart.reduce((s, i) => s + i.price, 0);
       document.getElementById('cart-subtotal').textContent = `$${sub}`;
       list.innerHTML = cart.map(i => `
-        <div class="bg-white rounded-xl border border-[#E6E0D6] p-3 flex items-center gap-3">
-          <div class="w-14 h-12 rounded-lg overflow-hidden bg-[#EFECE6] shrink-0">${i.img ? `<img src="${escapeHtml(i.img)}" class="w-full h-full object-cover" />` : renderCatalogCanvasSVG(i)}</div>
-          <div class="flex-1 min-w-0"><div class="font-serif-display font-bold text-sm truncate">${escapeHtml(i.title)}</div><div class="text-sm font-semibold text-[#24474F]">$${i.price}</div></div>
-          <button type="button" onclick="removeFromCart('${i.id}')" class="text-xs text-[#78716C] hover:text-red-700">Remove</button>
+        <div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-3 flex items-center gap-3">
+          <div class="w-14 h-12 rounded-lg overflow-hidden bg-[#141312] shrink-0">${i.img ? `<img src="${escapeHtml(i.img)}" class="w-full h-full object-cover" />` : renderCatalogCanvasSVG(i)}</div>
+          <div class="flex-1 min-w-0"><div class="font-serif-display font-semibold text-base truncate">${escapeHtml(i.title)}</div><div class="text-sm font-semibold text-[#C9A66B]">$${i.price}</div></div>
+          <button type="button" onclick="removeFromCart('${i.id}')" class="text-xs text-[#8A8277] hover:text-red-400">Remove</button>
         </div>`).join('');
     }
     function openCart() { updateCartUI(); document.getElementById('cart-drawer').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
@@ -1054,16 +1068,12 @@
       const b = document.getElementById(btnId);
       if (b) { b.textContent = 'Copied!'; setTimeout(() => b.textContent = resetLabel, 1800); }
     }
-
-    function copyVenmoHandle() {
-      if (!venmoHandle) return;
-      copyTextValue('@' + venmoHandle, 'copy-venmo-btn', 'Copy @handle');
-    }
+    function copyVenmoHandle() { if (venmoHandle) copyTextValue('@' + venmoHandle, 'copy-venmo-btn', 'Copy @handle'); }
 
     document.getElementById('checkout-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('co-submit-btn');
-      btn.disabled = true; btn.textContent = 'Submitting order…';
+      btn.disabled = true; btn.textContent = 'Reserving…';
       try {
         const mode = document.querySelector('input[name="fulfillment"]:checked').value;
         const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
@@ -1093,9 +1103,7 @@
           document.getElementById('co-zelle-name').textContent = `Recipient: ${zelleName}`;
           document.getElementById('co-zelle-amount-note').textContent = `$${data.order.total} · ${note}`;
           zelleWrap.classList.remove('hidden');
-        } else {
-          zelleWrap.classList.add('hidden');
-        }
+        } else { zelleWrap.classList.add('hidden'); }
 
         const venmoWrap = document.getElementById('co-venmo-wrap');
         if (venmoHandle && paymentMethod === 'venmo') {
@@ -1105,16 +1113,11 @@
           document.getElementById('co-venmo-btn-label').textContent = `Pay $${data.order.total} with Venmo`;
           document.getElementById('co-venmo-note-hint').textContent = `Opens Venmo pre-filled with $${data.order.total} and note "${note}".`;
           venmoWrap.classList.remove('hidden');
-        } else {
-          venmoWrap.classList.add('hidden');
-        }
+        } else { venmoWrap.classList.add('hidden'); }
 
-        if (stripePaymentLink) {
-          document.getElementById('co-stripe-link').href = stripePaymentLink;
-          document.getElementById('co-stripe-wrap').classList.remove('hidden');
-        } else {
-          document.getElementById('co-stripe-wrap').classList.add('hidden');
-        }
+        const sw = document.getElementById('co-stripe-wrap');
+        if (stripePaymentLink) { document.getElementById('co-stripe-link').href = stripePaymentLink; sw.classList.remove('hidden'); }
+        else { sw.classList.add('hidden'); }
         e.target.reset();
       } catch (err) {
         showToast(err.message, true);
@@ -1172,21 +1175,19 @@
       const title = document.getElementById('up-title').value.trim() || 'Your New Painting';
       const price = Number(document.getElementById('up-price').value) || 0;
       const cat = document.getElementById('up-category').value;
-      const existingImg = document.getElementById('edit-existing-img').value;
-      const src = uploadedImageDataUrl || existingImg;
+      const src = uploadedImageDataUrl || document.getElementById('edit-existing-img').value;
       document.getElementById('live-card-preview').innerHTML = `
-        <div class="aspect-[4/3] bg-[#EFECE6] flex items-center justify-center overflow-hidden">
-          ${src ? `<img src="${src}" class="w-full h-full object-cover" />` : `<span class="text-xs text-[#78716C] p-4 text-center">Snap or select a photo to preview</span>`}
+        <div class="aspect-[4/3] card-spotlight p-3 flex items-center justify-center overflow-hidden">
+          ${src ? `<img src="${src}" class="w-full h-full object-cover rounded shadow-lg" />` : `<span class="text-xs text-[#8A8277] p-4 text-center">Snap or select a photo to preview</span>`}
         </div>
-        <div class="p-4"><div class="flex justify-between font-bold"><span class="font-serif-display text-lg">${escapeHtml(title)}</span><span class="text-[#24474F]">$${price || '—'}</span></div><p class="text-xs text-[#78716C]">${categoryLabel(cat)}</p></div>`;
+        <div class="p-4 border-t border-[#2A2622]"><div class="flex justify-between items-baseline"><span class="font-serif-display text-xl font-semibold text-[#F5F0E8]">${escapeHtml(title)}</span><span class="font-semibold text-[#C9A66B]">$${price || '—'}</span></div><p class="text-[11px] uppercase tracking-wider text-[#8A8277] mt-0.5">${categoryLabel(cat)}</p></div>`;
     }
-
     ['up-title', 'up-price', 'up-category'].forEach(id => document.getElementById(id).addEventListener('input', updateLiveCardPreview));
 
     document.getElementById('upload-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('upload-submit-btn');
-      btn.disabled = true; btn.textContent = 'Uploading to InMotion…';
+      btn.disabled = true; btn.textContent = 'Publishing…';
       try {
         const data = await apiCall('save_painting', {
           id: document.getElementById('edit-id').value,
@@ -1207,11 +1208,8 @@
         cancelEditing();
         renderStudioStats(); renderInventoryViews(); renderCategoryTabs(); renderGallery();
         showToast(`Published "${data.painting.title}" ($${data.painting.price}) live!`);
-      } catch (err) {
-        showToast(err.message, true);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Publish Live to Website';
-      }
+      } catch (err) { showToast(err.message, true); }
+      finally { btn.disabled = false; btn.textContent = 'Publish Live to Gallery'; }
     });
 
     function startEditing(id) {
@@ -1246,7 +1244,7 @@
       document.getElementById('up-new').checked = true;
       clearUploadedPhoto();
       document.getElementById('upload-form-heading').textContent = 'Upload a New Painting';
-      document.getElementById('upload-submit-btn').textContent = 'Publish Live to Website';
+      document.getElementById('upload-submit-btn').textContent = 'Publish Live to Gallery';
       document.getElementById('cancel-edit-btn').classList.add('hidden');
     }
 
@@ -1264,25 +1262,25 @@
       const rows = artworks.filter(a => !q || `${a.title} ${a.category}`.toLowerCase().includes(q));
 
       document.getElementById('inventory-mobile-cards').innerHTML = rows.map(item => `
-        <div class="bg-white rounded-xl border border-[#E6E0D6] p-3.5 space-y-3">
+        <div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-3.5 space-y-3">
           <div class="flex items-center gap-3">
-            <div class="w-16 h-12 rounded-lg overflow-hidden bg-[#EFECE6] shrink-0">${item.img ? `<img src="${escapeHtml(item.img)}" class="w-full h-full object-cover" />` : renderCatalogCanvasSVG(item)}</div>
-            <div class="flex-1 min-w-0"><div class="font-semibold text-sm truncate">${escapeHtml(item.title)}</div><div class="text-xs text-[#78716C]">${categoryLabel(item.category)}</div></div>
-            <button type="button" onclick="toggleSold('${item.id}', ${!item.sold})" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${item.sold ? 'bg-red-50 text-red-700 border-red-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${item.sold ? 'Sold' : 'Available'}</button>
+            <div class="w-16 h-12 rounded-lg overflow-hidden bg-[#141312] shrink-0">${item.img ? `<img src="${escapeHtml(item.img)}" class="w-full h-full object-cover" />` : renderCatalogCanvasSVG(item)}</div>
+            <div class="flex-1 min-w-0"><div class="font-semibold text-sm text-[#F5F0E8] truncate">${escapeHtml(item.title)}</div><div class="text-xs text-[#8A8277]">${categoryLabel(item.category)}</div></div>
+            <button type="button" onclick="toggleSold('${item.id}', ${!item.sold})" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${item.sold ? 'bg-red-950 text-red-300 border-red-700/40' : 'bg-emerald-950 text-emerald-300 border-emerald-700/40'}">${item.sold ? 'Sold' : 'Available'}</button>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-[#F3EFE8]">
-            <div class="flex items-center gap-1.5"><span>$</span><input type="number" inputmode="numeric" value="${item.price}" id="mprice-${item.id}" class="w-20 px-2 py-1 text-sm font-bold bg-[#FAF8F5] border border-[#D6CEC1] rounded-lg" /><button type="button" onclick="saveInlinePrice('${item.id}','mprice-')" class="px-3 py-1.5 rounded-lg bg-[#24474F] text-white text-xs font-semibold">Save</button></div>
-            <div class="flex gap-3 text-xs font-semibold"><button type="button" onclick="startEditing('${item.id}')" class="text-[#24474F]">Edit</button><button type="button" onclick="deletePainting('${item.id}')" class="text-red-700">Delete</button></div>
+          <div class="flex items-center justify-between pt-2 border-t border-[#2A2622]">
+            <div class="flex items-center gap-1.5"><span class="text-[#C9A66B]">$</span><input type="number" inputmode="numeric" value="${item.price}" id="mprice-${item.id}" class="w-20 px-2 py-1 text-sm font-bold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg" /><button type="button" onclick="saveInlinePrice('${item.id}','mprice-')" class="px-3 py-1.5 rounded-lg bg-[#C9A66B] text-[#141312] text-xs font-bold">Save</button></div>
+            <div class="flex gap-3 text-xs font-semibold"><button type="button" onclick="startEditing('${item.id}')" class="text-[#C9A66B]">Edit</button><button type="button" onclick="deletePainting('${item.id}')" class="text-red-400">Delete</button></div>
           </div>
         </div>`).join('');
 
       document.getElementById('inventory-tbody').innerHTML = rows.map(item => `
-        <tr class="hover:bg-[#FAF8F5]">
-          <td class="py-3 px-4"><div class="flex items-center gap-3"><div class="w-12 h-10 rounded overflow-hidden bg-[#EFECE6] shrink-0">${item.img ? `<img src="${escapeHtml(item.img)}" class="w-full h-full object-cover" />` : renderCatalogCanvasSVG(item)}</div><div class="font-semibold">${escapeHtml(item.title)}</div></div></td>
-          <td class="py-3 px-3 text-xs text-[#57534E]">${categoryLabel(item.category)}</td>
-          <td class="py-3 px-3"><div class="flex items-center gap-1.5"><span>$</span><input type="number" value="${item.price}" id="dprice-${item.id}" class="w-20 px-2 py-1 font-semibold border border-[#D6CEC1] rounded-md" /><button type="button" onclick="saveInlinePrice('${item.id}','dprice-')" class="px-2.5 py-1 rounded-md bg-[#24474F] text-white text-xs font-semibold">Save</button></div></td>
-          <td class="py-3 px-3"><button type="button" onclick="toggleSold('${item.id}', ${!item.sold})" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${item.sold ? 'bg-red-50 text-red-700 border-red-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${item.sold ? 'Sold' : 'Available'}</button></td>
-          <td class="py-3 px-4 text-right space-x-2"><button type="button" onclick="startEditing('${item.id}')" class="text-xs font-semibold text-[#24474F]">Edit</button><button type="button" onclick="deletePainting('${item.id}')" class="text-xs font-semibold text-red-700">Delete</button></td>
+        <tr class="hover:bg-[#23201D]">
+          <td class="py-3 px-4"><div class="flex items-center gap-3"><div class="w-12 h-10 rounded overflow-hidden bg-[#141312] shrink-0">${item.img ? `<img src="${escapeHtml(item.img)}" class="w-full h-full object-cover" />` : renderCatalogCanvasSVG(item)}</div><div class="font-semibold text-[#F5F0E8]">${escapeHtml(item.title)}</div></div></td>
+          <td class="py-3 px-3 text-xs text-[#A8A095]">${categoryLabel(item.category)}</td>
+          <td class="py-3 px-3"><div class="flex items-center gap-1.5"><span class="text-[#C9A66B]">$</span><input type="number" value="${item.price}" id="dprice-${item.id}" class="w-20 px-2 py-1 font-semibold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-md" /><button type="button" onclick="saveInlinePrice('${item.id}','dprice-')" class="px-2.5 py-1 rounded-md bg-[#C9A66B] text-[#141312] text-xs font-bold">Save</button></div></td>
+          <td class="py-3 px-3"><button type="button" onclick="toggleSold('${item.id}', ${!item.sold})" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${item.sold ? 'bg-red-950 text-red-300 border-red-700/40' : 'bg-emerald-950 text-emerald-300 border-emerald-700/40'}">${item.sold ? 'Sold' : 'Available'}</button></td>
+          <td class="py-3 px-4 text-right space-x-3"><button type="button" onclick="startEditing('${item.id}')" class="text-xs font-semibold text-[#C9A66B]">Edit</button><button type="button" onclick="deletePainting('${item.id}')" class="text-xs font-semibold text-red-400">Delete</button></td>
         </tr>`).join('');
     }
 
@@ -1290,8 +1288,7 @@
       const price = Math.max(1, Number(document.getElementById(`${prefix}${id}`).value));
       try {
         const data = await apiCall('quick_update', { id, price });
-        artworks = data.artworks;
-        renderStudioStats(); renderInventoryViews(); renderGallery();
+        artworks = data.artworks; renderStudioStats(); renderInventoryViews(); renderGallery();
         showToast(`Saved new price: $${price}`);
       } catch (err) { showToast(err.message, true); }
     }
@@ -1299,8 +1296,7 @@
     async function toggleSold(id, sold) {
       try {
         const data = await apiCall('quick_update', { id, sold });
-        artworks = data.artworks;
-        renderStudioStats(); renderInventoryViews(); renderGallery();
+        artworks = data.artworks; renderStudioStats(); renderInventoryViews(); renderGallery();
         showToast(`Status updated to ${sold ? 'Sold' : 'Available'}`);
       } catch (err) { showToast(err.message, true); }
     }
@@ -1309,8 +1305,7 @@
       if (!confirm('Delete this painting from the live website?')) return;
       try {
         const data = await apiCall('delete_painting', { id });
-        artworks = data.artworks;
-        renderStudioStats(); renderInventoryViews(); renderCategoryTabs(); renderGallery();
+        artworks = data.artworks; renderStudioStats(); renderInventoryViews(); renderCategoryTabs(); renderGallery();
         showToast('Painting deleted.');
       } catch (err) { showToast(err.message, true); }
     }
@@ -1321,23 +1316,23 @@
         orders = data.orders || [];
         renderStudioStats();
         const wrap = document.getElementById('orders-list');
-        if (!orders.length) { wrap.innerHTML = `<div class="bg-white rounded-xl border border-[#E6E0D6] p-10 text-center text-sm text-[#57534E]">No customer orders yet.</div>`; return; }
+        if (!orders.length) { wrap.innerHTML = `<div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-10 text-center text-sm text-[#8A8277]">No customer orders yet.</div>`; return; }
         wrap.innerHTML = orders.map(ord => `
-          <div class="bg-white rounded-xl border border-[#E6E0D6] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#F3EFE8]">${escapeHtml(ord.id)}</span>
-                <span class="text-xs text-[#78716C]">${escapeHtml(ord.date)}</span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#F0F8FF] text-[#0074DE]">${escapeHtml(ord.paymentMethod || 'Pickup')}</span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${ord.status === 'Paid / Completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(ord.status)}</span>
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#141312] text-[#C9A66B]">${escapeHtml(ord.id)}</span>
+                <span class="text-xs text-[#8A8277]">${escapeHtml(ord.date)}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#1F172B] text-[#C79BFF]">${escapeHtml(ord.paymentMethod || 'Zelle')}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${ord.status === 'Paid / Completed' ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'}">${escapeHtml(ord.status)}</span>
               </div>
-              <div class="font-semibold text-sm">${escapeHtml(ord.buyer)} · ${escapeHtml(ord.phone)} · ${escapeHtml(ord.email)}</div>
-              <div class="text-xs text-[#57534E]">${escapeHtml(ord.fulfillment)}</div>
-              <div class="text-xs">${ord.items.map(i => `${escapeHtml(i.title)} ($${i.price})`).join(', ')}</div>
+              <div class="font-semibold text-sm text-[#F5F0E8]">${escapeHtml(ord.buyer)} · ${escapeHtml(ord.phone)} · ${escapeHtml(ord.email)}</div>
+              <div class="text-xs text-[#A8A095]">${escapeHtml(ord.fulfillment)}</div>
+              <div class="text-xs text-[#F5F0E8]">${ord.items.map(i => `${escapeHtml(i.title)} ($${i.price})`).join(', ')}</div>
             </div>
             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2">
-              <div class="font-serif-display text-xl font-bold text-[#24474F]">$${ord.total}</div>
-              <button type="button" onclick="updateOrderStatus('${ord.id}','${ord.status === 'Paid / Completed' ? 'Awaiting Payment' : 'Paid / Completed'}')" class="px-3 py-1.5 rounded-lg border border-[#D6CEC1] text-xs font-semibold hover:bg-[#FAF8F5]">
+              <div class="font-serif-display text-2xl font-semibold text-[#C9A66B]">$${ord.total}</div>
+              <button type="button" onclick="updateOrderStatus('${ord.id}','${ord.status === 'Paid / Completed' ? 'Awaiting Payment' : 'Paid / Completed'}')" class="px-3 py-1.5 rounded-lg border border-[#35302A] text-xs font-semibold text-[#F5F0E8] hover:border-[#C9A66B]">
                 Mark ${ord.status === 'Paid / Completed' ? 'Unpaid' : 'Paid / Completed'}
               </button>
             </div>
@@ -1345,10 +1340,7 @@
       } catch (err) {}
     }
 
-    async function updateOrderStatus(id, status) {
-      await apiCall('update_order', { id, status });
-      loadOrders();
-    }
+    async function updateOrderStatus(id, status) { await apiCall('update_order', { id, status }); loadOrders(); }
 
     document.getElementById('search-input').addEventListener('input', renderGallery);
     document.getElementById('status-filter').addEventListener('change', renderGallery);
