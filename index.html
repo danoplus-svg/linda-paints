@@ -22,6 +22,9 @@
   <meta name="twitter:title" content="Linda Paints — Original Hand-Painted Artwork" />
   <meta name="twitter:description" content="One-of-a-kind framed canvases hand-painted in Meriden, CT by Linda Demerchant." />
   <meta name="twitter:image" content="https://lindapaints.com/assets/hero-studio.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -32,14 +35,15 @@
     body {
       background-color: var(--canvas);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
       padding-bottom: 72px;
     }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
-    .font-serif-display { font-family: Georgia, "Times New Roman", Cambria, serif; }
+    .font-serif-display { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+    .font-art-script { font-family: "Caveat", cursive; }
     .hero-bg {
       background-image: linear-gradient(95deg, rgba(250, 248, 245, 0.96) 0%, rgba(250, 248, 245, 0.88) 44%, rgba(250, 248, 245, 0.25) 75%, rgba(250, 248, 245, 0.08) 100%), url('assets/hero-studio.jpg');
       background-size: cover;
@@ -81,20 +85,20 @@
 
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E6E0D6]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 h-16 flex items-center justify-between gap-3">
       <a href="#top" onclick="switchAppMode('store')" class="flex items-center gap-2.5 group">
-        <img src="assets/logo.png" alt="Linda Paints logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E6E0D6] bg-[#FAF8F5] object-contain shadow-sm" />
-        <div class="flex flex-col leading-tight">
-          <span class="font-serif-display text-lg sm:text-xl font-bold tracking-tight text-[#1C1917] group-hover:text-[#24474F] transition-colors">Linda Paints</span>
-          <span class="hidden sm:inline text-[10px] uppercase tracking-[0.18em] text-[#78716C]">Original Art · Meriden, CT</span>
+        <img src="assets/logo.png" alt="Linda Paints logo" class="w-10 h-10 rounded-full border border-[#E6E0D6] bg-[#FAF8F5] object-contain shadow-sm group-hover:scale-105 transition-transform" />
+        <div class="flex flex-col leading-none">
+          <span class="font-art-script text-[1.75rem] sm:text-[1.95rem] font-bold text-[#1C1917] group-hover:text-[#24474F] transition-colors -mb-0.5">Linda Paints</span>
+          <span class="hidden sm:inline text-[9.5px] uppercase tracking-[0.22em] text-[#8C6A4A] font-semibold">Fine Art Studio · Meriden, CT</span>
         </div>
       </a>
 
-      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-sm font-medium text-[#44403C]">
-        <a href="#gallery" onclick="switchAppMode('store')" class="hover:text-[#24474F]">Shop Gallery</a>
-        <a href="#gallery" onclick="switchAppMode('store'); setCategory('new');" class="hover:text-[#24474F]">New Arrivals</a>
-        <a href="#about" onclick="switchAppMode('store')" class="hover:text-[#24474F]">About</a>
-        <a href="#pickup" onclick="switchAppMode('store')" class="hover:text-[#24474F]">Local Pickup</a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 font-serif-display text-[17px] font-semibold tracking-wide text-[#44403C]">
+        <a href="#gallery" onclick="switchAppMode('store')" class="hover:text-[#24474F] transition-colors">Gallery</a>
+        <a href="#gallery" onclick="switchAppMode('store'); setCategory('new');" class="hover:text-[#24474F] transition-colors">New Arrivals</a>
+        <a href="#about" onclick="switchAppMode('store')" class="hover:text-[#24474F] transition-colors">The Artist</a>
+        <a href="#pickup" onclick="switchAppMode('store')" class="hover:text-[#24474F] transition-colors">Local Pickup</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -122,25 +126,53 @@
       <section class="hero-bg border-b border-[#E6E0D6]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 lg:py-24">
           <div class="max-w-xl">
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A5B25] mb-3">Original Hand-Painted Canvases</p>
-            <h1 class="font-serif-display text-3xl sm:text-5xl leading-[1.12] font-bold text-[#1C1917] tracking-tight mb-4">
-              Original artwork, framed &amp; ready for your home.
+            <!-- Hand-lettered Painterly Eyebrow -->
+            <div class="inline-flex items-center gap-2.5 mb-3">
+              <span class="font-art-script text-2xl sm:text-[1.7rem] font-semibold text-[#9A5B25] leading-none">Original hand-painted canvases</span>
+              <svg class="w-12 h-3 text-[#C48A4F] shrink-0" viewBox="0 0 60 12" fill="none" aria-hidden="true">
+                <path d="M2 8.5C16 3.5 36 2.5 58 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Museum Editorial Headline with Brushstroke Accent -->
+            <h1 class="font-serif-display text-[2.65rem] sm:text-6xl leading-[1.04] font-semibold text-[#1C1917] tracking-[-0.015em] mb-5">
+              One-of-a-kind art,<br />
+              <span class="relative inline-block italic font-bold text-[#24474F] pr-1">
+                hand-painted
+                <svg class="absolute left-0 -bottom-1.5 w-full h-3 text-[#D69E6B]/85 pointer-events-none" viewBox="0 0 220 14" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M3 10.5C52 3.5 148 2.5 217 8.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              &amp; framed for your walls.
             </h1>
-            <p class="text-sm sm:text-base text-[#44403C] leading-relaxed mb-7">
-              Every canvas is hand-painted by <strong class="font-semibold text-[#1C1917]">Linda Demerchant</strong> in Meriden, Connecticut. Purchase directly online for free local pickup or insured US shipping.
+
+            <p class="text-sm sm:text-base text-[#44403C] leading-relaxed mb-3 max-w-lg">
+              Each piece is painted by hand in Meriden, Connecticut—bringing coastal lighthouses, New England wildlife, and tranquil landscapes directly from the easel to your home.
             </p>
-            <div class="flex flex-wrap items-center gap-3 mb-8">
-              <a href="#gallery" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#24474F] text-white text-sm font-semibold hover:bg-[#1A353B] shadow-sm">
-                Shop Available Paintings
+            <p class="font-art-script text-xl sm:text-2xl text-[#57534E] mb-7">— Linda Demerchant</p>
+
+            <div class="flex flex-wrap items-center gap-3 mb-9">
+              <a href="#gallery" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#24474F] text-white text-sm font-semibold hover:bg-[#1A353B] shadow-sm transition-colors">
+                Explore the Gallery
               </a>
-              <a href="tel:+12035142013" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/95 border border-[#D6CEC1] text-[#1C1917] text-sm font-semibold hover:bg-white">
+              <a href="tel:+12035142013" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/95 border border-[#D6CEC1] text-[#1C1917] text-sm font-semibold hover:bg-white transition-colors">
                 Call / Text (203) 514-2013
               </a>
             </div>
+
             <div class="grid grid-cols-3 gap-4 pt-5 border-t border-[#D6CEC1]/80 max-w-md text-xs sm:text-sm">
-              <div><div id="hero-available-count" class="font-serif-display text-xl sm:text-2xl font-bold text-[#1C1917]">—</div><div class="text-[#57534E]">Available now</div></div>
-              <div><div class="font-serif-display text-xl sm:text-2xl font-bold text-[#1C1917]">1-of-1</div><div class="text-[#57534E]">Signed originals</div></div>
-              <div><div class="font-serif-display text-xl sm:text-2xl font-bold text-[#1C1917]">Free</div><div class="text-[#57534E]">Meriden pickup</div></div>
+              <div>
+                <div id="hero-available-count" class="font-serif-display text-2xl sm:text-3xl font-bold italic text-[#1C1917] leading-none mb-1">—</div>
+                <div class="text-[#57534E]">Available now</div>
+              </div>
+              <div class="border-l border-[#D6CEC1]/80 pl-4">
+                <div class="font-serif-display text-2xl sm:text-3xl font-bold italic text-[#1C1917] leading-none mb-1">1-of-1</div>
+                <div class="text-[#57534E]">Signed originals</div>
+              </div>
+              <div class="border-l border-[#D6CEC1]/80 pl-4">
+                <div class="font-serif-display text-2xl sm:text-3xl font-bold italic text-[#1C1917] leading-none mb-1">Free</div>
+                <div class="text-[#57534E]">Meriden pickup</div>
+              </div>
             </div>
           </div>
         </div>
@@ -149,8 +181,8 @@
       <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A5B25] mb-1">Direct From the Studio</p>
-            <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-[#1C1917] tracking-tight">Shop Original Paintings</h2>
+            <p class="font-art-script text-xl sm:text-2xl font-semibold text-[#9A5B25] leading-none mb-1">Fresh from the easel</p>
+            <h2 class="font-serif-display text-3xl sm:text-[2.75rem] font-semibold text-[#1C1917] tracking-tight leading-tight">Shop <span class="italic text-[#24474F]">Original</span> Paintings</h2>
           </div>
           <p id="gallery-count" class="text-sm text-[#57534E]">Loading gallery…</p>
         </div>
