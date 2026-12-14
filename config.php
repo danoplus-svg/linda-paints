@@ -20,7 +20,7 @@ return [
 
     // Zelle payment settings ($0 fee — phone number or email enrolled in Zelle)
     'zelle_recipient'    => '203-514-2013',
-    'zelle_name'         => 'Linda Demerchant',
+    'zelle_name'         => 'Linda DeMerchant',
 
     // Optional: Add a Venmo handle (without @) if you also want to show Venmo at checkout
     'venmo_handle'       => '',
