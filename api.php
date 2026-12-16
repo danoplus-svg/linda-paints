@@ -406,7 +406,7 @@ switch ($action) {
             foreach ($orderedItems as $oi) {
                 $lines[] = "- {$oi['title']} (\${$oi['price']})";
             }
-            $headers = "From: " . ($config['from_email'] ?? 'orders@lindapaints.com') . "\r\nReply-To: {$email}\r\n";
+            $headers = "From: " . ($config['from_email'] ?? 'info@lindapaints.com') . "\r\nReply-To: {$email}\r\n";
             @mail((string)$config['notify_email'], "New Order {$orderId} — {$buyer} (\${$total})", implode("\n", $lines), $headers);
         }
 
