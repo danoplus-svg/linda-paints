@@ -10,7 +10,7 @@ return [
 
     // Where new order notifications should be emailed (uses InMotion mail server)
     'notify_email'   => 'info@lindapaints.com',
-    'from_email'     => 'orders@lindapaints.com',
+    'from_email'     => 'info@lindapaints.com',
 
     // Store settings
     'store_name'     => 'Linda Paints',
