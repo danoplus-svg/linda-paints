@@ -6,7 +6,7 @@
 
 return [
     // Change this to your own strong password for Linda & Cameron's Studio Manager
-    'admin_password' => 'LindaPaints2026!',
+    'admin_password' => 'Linda12345!',
 
     // Where new order notifications should be emailed (uses InMotion mail server)
     'notify_email'   => 'info@lindapaints.com',
