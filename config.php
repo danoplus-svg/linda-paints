@@ -9,7 +9,7 @@ return [
     'admin_password' => 'LindaPaints2026!',
 
     // Where new order notifications should be emailed (uses InMotion mail server)
-    'notify_email'   => 'cameron@lindapaints.com',
+    'notify_email'   => 'info@lindapaints.com',
     'from_email'     => 'orders@lindapaints.com',
 
     // Store settings

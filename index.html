@@ -699,7 +699,7 @@
       const persistCat = () => { try { localStorage.setItem(PREVIEW_CAT_KEY, JSON.stringify(localCat)); } catch (e) {} };
       const persistOrd = () => { try { localStorage.setItem(PREVIEW_ORD_KEY, JSON.stringify(localOrd)); } catch (e) {} };
 
-      let localSet = { zelle_recipient: '203-514-2013', zelle_name: 'Linda DeMerchant', notify_email: 'cameron@lindapaints.com', store_phone: '(203) 514-2013', shipping_rate: 25, venmo_handle: '', hero_painting_id: 'orange-koi-fish' };
+      let localSet = { zelle_recipient: '203-514-2013', zelle_name: 'Linda DeMerchant', notify_email: 'info@lindapaints.com', store_phone: '(203) 514-2013', shipping_rate: 25, venmo_handle: '', hero_painting_id: 'orange-koi-fish' };
       try { localSet = { ...localSet, ...JSON.parse(localStorage.getItem(PREVIEW_SET_KEY) || '{}') }; } catch (e) {}
       const persistSet = () => { try { localStorage.setItem(PREVIEW_SET_KEY, JSON.stringify(localSet)); } catch (e) {} };
 
