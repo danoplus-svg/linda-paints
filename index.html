@@ -1449,7 +1449,7 @@
                 <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#141312] text-[#C9A66B]">${escapeHtml(ord.id)}</span>
                 <span class="text-xs text-[#8A8277]">${escapeHtml(ord.date)}</span>
                 <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#1F172B] text-[#C79BFF]">${escapeHtml(ord.paymentMethod || 'Zelle')}</span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${ord.status === 'Paid / Completed' ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'}">${escapeHtml(ord.status)}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${ord.status === 'Paid / Completed' ? 'bg-emerald-950 text-emerald-300' : (ord.status === 'Cancelled' ? 'bg-red-950 text-red-300' : 'bg-amber-950 text-amber-300')}">${escapeHtml(ord.status)}</span>
               </div>
               <div class="font-semibold text-sm text-[#F5F0E8]">${escapeHtml(ord.buyer)} · ${escapeHtml(ord.phone)}</div>
               <div class="text-xs text-[#A8A095]">${escapeHtml(ord.fulfillment)}</div>
@@ -1461,15 +1461,23 @@
             </div>
             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2">
               <div class="font-serif-display text-2xl font-semibold text-[#C9A66B]">$${ord.total}</div>
-              <button type="button" onclick="updateOrderStatus('${ord.id}','${ord.status === 'Paid / Completed' ? 'Awaiting Payment' : 'Paid / Completed'}')" class="px-3 py-1.5 rounded-lg border border-[#35302A] text-xs font-semibold text-[#F5F0E8] hover:border-[#C9A66B]">
+              ${ord.status === 'Cancelled' ? '' : `<button type="button" onclick="updateOrderStatus('${ord.id}','${ord.status === 'Paid / Completed' ? 'Awaiting Payment' : 'Paid / Completed'}')" class="px-3 py-1.5 rounded-lg border border-[#35302A] text-xs font-semibold text-[#F5F0E8] hover:border-[#C9A66B]">
                 Mark ${ord.status === 'Paid / Completed' ? 'Unpaid' : 'Paid / Completed'}
               </button>
+              <button type="button" onclick="cancelOrder('${ord.id}')" class="px-3 py-1.5 rounded-lg border border-red-900/60 text-xs font-semibold text-red-300 hover:border-red-500">Cancel Order</button>`}
             </div>
           </div>`).join('');
       } catch (err) {}
     }
 
     async function updateOrderStatus(id, status) { await apiCall('update_order', { id, status }); loadOrders(); }
+    async function cancelOrder(id) {
+      if (!confirm(`Cancel order ${id}? Its paintings will be marked available again.`)) return;
+      await apiCall('update_order', { id, status: 'Cancelled' });
+      showToast(`Order ${id} cancelled`);
+      loadOrders();
+      loadCatalog();
+    }
 
     document.getElementById('search-input').addEventListener('input', renderGallery);
     document.getElementById('status-filter').addEventListener('change', renderGallery);

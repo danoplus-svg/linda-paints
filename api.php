@@ -425,7 +425,22 @@ switch ($action) {
         $orders = readJsonFile($ordersFile, []);
         foreach ($orders as $idx => $ord) {
             if (($ord['id'] ?? '') === $orderId) {
+                $wasCancelled = ($ord['status'] ?? '') === 'Cancelled';
                 $orders[$idx]['status'] = $status;
+                if ($status === 'Cancelled' && !$wasCancelled) {
+                    // Release the paintings this order reserved so they can be sold again.
+                    $catalog = readJsonFile($catalogFile, []);
+                    $changed = false;
+                    foreach ($ord['items'] ?? [] as $oi) {
+                        foreach ($catalog as $cIdx => $cItem) {
+                            if (($cItem['id'] ?? '') === ($oi['id'] ?? '')) {
+                                $catalog[$cIdx]['sold'] = false;
+                                $changed = true;
+                            }
+                        }
+                    }
+                    if ($changed) writeJsonFile($catalogFile, $catalog);
+                }
                 break;
             }
         }
