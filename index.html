@@ -237,9 +237,9 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-[#141312] rounded-2xl border border-[#2F2B26] p-6 sm:p-8">
             <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A66B] mb-2">The Studio</p>
-            <h2 class="font-serif-display text-3xl font-semibold text-[#F5F0E8] mb-3">Linda DeMerchant &amp; Cameron</h2>
+            <h2 class="font-serif-display text-3xl font-semibold text-[#F5F0E8] mb-3">Linda DeMerchant</h2>
             <p class="text-sm text-[#A8A095] leading-relaxed mb-5">
-              Linda paints original wildlife, coastal lighthouses, landscapes, and florals by hand in Meriden, Connecticut. Cameron manages studio photography, pricing, local pickups, and online reservations so every framed piece reaches its new home safely.
+              Linda paints original wildlife, coastal lighthouses, landscapes, and florals by hand in Meriden, Connecticut.
             </p>
             <a href="tel:+12035142013" class="inline-block px-4 py-2.5 rounded-lg border border-[#3A352E] text-xs uppercase tracking-wider font-semibold text-[#F5F0E8] hover:border-[#C9A66B] hover:text-[#C9A66B] transition-colors">Call / Text (203) 514-2013</a>
           </div>
@@ -459,7 +459,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label for="set-notify-email" class="block text-xs font-semibold text-[#A8A095] mb-1">Order Alert Email</label>
-            <input id="set-notify-email" type="email" placeholder="cameron@lindapaints.com" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+            <input id="set-notify-email" type="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
           </div>
           <div>
             <label for="set-store-phone" class="block text-xs font-semibold text-[#A8A095] mb-1">Studio Phone (Call / Text)</label>
@@ -590,7 +590,7 @@
             </div>
             <button type="button" onclick="copyTextValue(lastZelleNote, 'copy-zelle-note-btn', 'Copy Note')" id="copy-zelle-note-btn" class="px-2.5 py-1.5 rounded-lg bg-[#7C3AED] text-white text-xs font-semibold shrink-0">Copy Note</button>
           </div>
-          <p class="text-[11px] text-[#A8A095] leading-snug">Open your bank’s app → <strong class="text-[#F5F0E8]">Zelle</strong> → send the exact total above with the order note. Cameron will confirm as soon as it arrives!</p>
+          <p class="text-[11px] text-[#A8A095] leading-snug">Open your bank’s app → <strong class="text-[#F5F0E8]">Zelle</strong> → send the exact total above with the order note. We will confirm as soon as it arrives!</p>
         </div>
 
         <!-- Optional Venmo Payment Box -->
@@ -1124,7 +1124,7 @@
         updateCartUI(); renderCategoryTabs(); renderGallery();
         document.getElementById('checkout-form-wrap').classList.add('hidden');
         document.getElementById('checkout-success').classList.remove('hidden');
-        document.getElementById('co-confirm-text').textContent = `Order ${data.order.id} ($${data.order.total}) is reserved! Cameron has been notified and will follow up at ${data.order.phone}.`;
+        document.getElementById('co-confirm-text').textContent = `Order ${data.order.id} ($${data.order.total}) is reserved! We have been notified and will follow up at ${data.order.phone}.`;
 
         const itemSummary = data.order.items.map(i => i.title).join(', ');
         const note = `Linda Paints Order ${data.order.id} - ${itemSummary}`;
