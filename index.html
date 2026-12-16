@@ -55,6 +55,21 @@
         radial-gradient(ellipse 60% 75% at 28% 18%, rgba(201, 166, 107, 0.16) 0%, rgba(201, 166, 107, 0.04) 45%, rgba(20, 19, 18, 0) 75%),
         linear-gradient(180deg, #191715 0%, #141312 100%);
     }
+    .hero-spotlight { position: relative; overflow: hidden; }
+    .hero-spotlight::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(90vw, 760px);
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      background: url(assets/logo-watermark.png) center / contain no-repeat;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-spotlight > * { position: relative; z-index: 1; }
     .card-spotlight {
       background: radial-gradient(ellipse 80% 70% at 50% 0%, rgba(201, 166, 107, 0.14) 0%, rgba(28, 26, 24, 0) 72%), #191715;
     }
