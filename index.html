@@ -793,6 +793,11 @@
         if (ord) { ord.status = payload.status; persistOrd(); }
         return { ok: true, orders: localOrd };
       }
+      if (action === 'delete_order') {
+        localOrd = localOrd.filter(o => o.id !== payload.id);
+        persistOrd();
+        return { ok: true, orders: localOrd };
+      }
       return { ok: false, error: 'Unsupported action' };
     }
 
@@ -1297,8 +1302,9 @@
       document.getElementById('stat-total').textContent = artworks.length;
       document.getElementById('stat-available').textContent = avail.length;
       document.getElementById('stat-value').textContent = `$${avail.reduce((s, a) => s + Number(a.price || 0), 0).toLocaleString()}`;
-      document.getElementById('stat-orders').textContent = orders.length;
-      document.getElementById('orders-tab-count').textContent = orders.length;
+      const activeOrders = orders.filter(o => o.status !== 'Cancelled').length;
+      document.getElementById('stat-orders').textContent = activeOrders;
+      document.getElementById('orders-tab-count').textContent = activeOrders;
     }
 
     function renderInventoryViews() {
@@ -1460,6 +1466,7 @@
                 Mark ${ord.status === 'Paid / Completed' ? 'Unpaid' : 'Paid / Completed'}
               </button>
               <button type="button" onclick="cancelOrder('${ord.id}')" class="px-3 py-1.5 rounded-lg border border-red-900/60 text-xs font-semibold text-red-300 hover:border-red-500">Cancel Order</button>`}
+              <button type="button" onclick="deleteOrder('${ord.id}')" class="px-3 py-1.5 rounded-lg border border-[#35302A] text-xs font-semibold text-[#8A8277] hover:border-red-500 hover:text-red-300">Delete Order</button>
             </div>
           </div>`).join('');
       } catch (err) {}
@@ -1470,6 +1477,19 @@
       if (!confirm(`Cancel order ${id}? Its paintings will be marked available again.`)) return;
       await apiCall('update_order', { id, status: 'Cancelled' });
       showToast(`Order ${id} cancelled`);
+      loadOrders();
+      loadCatalog();
+    }
+
+    async function deleteOrder(id) {
+      const ord = orders.find(o => o.id === id);
+      const releases = ord && ord.status !== 'Cancelled';
+      const msg = releases
+        ? `Delete order ${id}? It will be removed from the list and its paintings will be marked available again.`
+        : `Delete order ${id}? It will be removed from the list.`;
+      if (!confirm(msg)) return;
+      await apiCall('delete_order', { id });
+      showToast(`Order ${id} deleted`);
       loadOrders();
       loadCatalog();
     }

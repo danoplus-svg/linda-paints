@@ -447,6 +447,40 @@ switch ($action) {
         writeJsonFile($ordersFile, $orders);
         jsonResponse(['ok' => true, 'orders' => $orders]);
 
+    case 'delete_order':
+        requireAdmin();
+        $body = getJsonBody();
+        $orderId = (string)($body['id'] ?? '');
+        $orders = readJsonFile($ordersFile, []);
+        $kept = [];
+        $removed = null;
+        foreach ($orders as $ord) {
+            if ($removed === null && ($ord['id'] ?? '') === $orderId) {
+                $removed = $ord;
+                continue;
+            }
+            $kept[] = $ord;
+        }
+        if ($removed === null) {
+            jsonResponse(['ok' => false, 'error' => 'Order not found.'], 404);
+        }
+        // Release the paintings of an active order so they can be sold again.
+        if (($removed['status'] ?? '') !== 'Cancelled') {
+            $catalog = readJsonFile($catalogFile, []);
+            $changed = false;
+            foreach ($removed['items'] ?? [] as $oi) {
+                foreach ($catalog as $cIdx => $cItem) {
+                    if (($cItem['id'] ?? '') === ($oi['id'] ?? '')) {
+                        $catalog[$cIdx]['sold'] = false;
+                        $changed = true;
+                    }
+                }
+            }
+            if ($changed) writeJsonFile($catalogFile, $catalog);
+        }
+        writeJsonFile($ordersFile, $kept);
+        jsonResponse(['ok' => true, 'orders' => $kept]);
+
     default:
         jsonResponse(['ok' => false, 'error' => 'Unknown action.'], 400);
 }
