@@ -17,6 +17,7 @@ return [
     'store_phone'    => '(203) 514-2013',
     'store_location' => 'Meriden, CT',
     'shipping_rate'  => 65,
+    'tax_rate'       => 6.35, // CT sales tax % (set to 0 to disable)
 
     // Optional: Add a Venmo handle (without @) if you want to show Venmo at checkout
     'venmo_handle'       => '',

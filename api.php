@@ -155,6 +155,7 @@ switch ($action) {
             'artworks' => $catalog,
             'isAdmin' => isAdmin(),
             'shippingRate' => (int)($config['shipping_rate'] ?? 65),
+            'taxRate' => (float)($config['tax_rate'] ?? 6.35),
             'storePhone' => (string)($config['store_phone'] ?? '(203) 514-2013'),
             'heroPaintingId' => (string)($config['hero_painting_id'] ?? 'orange-koi-fish'),
             'venmoHandle' => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
@@ -283,6 +284,7 @@ switch ($action) {
                 'notify_email'       => (string)($config['notify_email'] ?? ''),
                 'store_phone'        => (string)($config['store_phone'] ?? '(203) 514-2013'),
                 'shipping_rate'      => (int)($config['shipping_rate'] ?? 65),
+                'tax_rate'           => (float)($config['tax_rate'] ?? 6.35),
                 'venmo_handle'       => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
                 'hero_painting_id'   => (string)($config['hero_painting_id'] ?? 'orange-koi-fish'),
             ],
@@ -301,6 +303,9 @@ switch ($action) {
         if (isset($body['shipping_rate'])) {
             $current['shipping_rate'] = max(0, (int)$body['shipping_rate']);
         }
+        if (isset($body['tax_rate'])) {
+            $current['tax_rate'] = max(0.0, min(25.0, round((float)$body['tax_rate'], 3)));
+        }
         if (!empty($body['new_password']) && is_string($body['new_password']) && strlen($body['new_password']) >= 6) {
             $current['admin_password'] = $body['new_password'];
         }
@@ -312,6 +317,7 @@ switch ($action) {
                 'notify_email'       => (string)($merged['notify_email'] ?? ''),
                 'store_phone'        => (string)($merged['store_phone'] ?? '(203) 514-2013'),
                 'shipping_rate'      => (int)($merged['shipping_rate'] ?? 65),
+                'tax_rate'           => (float)($merged['tax_rate'] ?? 6.35),
                 'venmo_handle'       => ltrim((string)($merged['venmo_handle'] ?? ''), '@'),
                 'hero_painting_id'   => (string)($merged['hero_painting_id'] ?? 'orange-koi-fish'),
             ],
@@ -374,7 +380,11 @@ switch ($action) {
         }
 
         $shipping = $mode === 'shipping' ? $shippingSum : 0;
-        $total = $subtotal + $shipping;
+        $taxRate = max(0.0, (float)($config['tax_rate'] ?? 6.35));
+        $tax = $taxRate > 0 ? round($subtotal * ($taxRate / 100), 2) : 0.0;
+        $total = round($subtotal + $shipping + $tax, 2);
+        $totalFmt = number_format($total, 2);
+        $taxFmt = number_format($tax, 2);
         $orderId = 'LP-' . random_int(10000, 99999);
 
         $order = [
@@ -386,6 +396,10 @@ switch ($action) {
             'fulfillment'   => $mode === 'pickup' ? 'Meriden, CT Local Pickup' : 'Insured Shipping: ' . ($addr ?: 'Pending address'),
             'paymentMethod' => $payLabel,
             'items'         => $orderedItems,
+            'subtotal'      => $subtotal,
+            'shipping'      => $shipping,
+            'taxRate'       => $taxRate,
+            'tax'           => $tax,
             'total'         => $total,
             'status'        => $initialStatus,
         ];
@@ -404,15 +418,20 @@ switch ($action) {
                 "Email: {$email}",
                 "Delivery: {$order['fulfillment']}",
                 "Payment: {$payLabel}",
-                "Total: \${$total}",
-                "",
-                "Paintings:",
+                "Subtotal: \${$subtotal}",
+                "Shipping: " . ($shipping > 0 ? "\${$shipping}" : "Free"),
             ];
+            if ($tax > 0) {
+                $lines[] = "Sales Tax ({$taxRate}%): \${$taxFmt}";
+            }
+            $lines[] = "Total: \${$totalFmt}";
+            $lines[] = "";
+            $lines[] = "Paintings:";
             foreach ($orderedItems as $oi) {
                 $lines[] = "- {$oi['title']} (\${$oi['price']})";
             }
             $headers = "From: " . ($config['from_email'] ?? 'info@lindapaints.com') . "\r\nReply-To: {$email}\r\n";
-            @mail((string)$config['notify_email'], "New Order {$orderId} — {$buyer} (\${$total})", implode("\n", $lines), $headers);
+            @mail((string)$config['notify_email'], "New Order {$orderId} — {$buyer} (\${$totalFmt})", implode("\n", $lines), $headers);
         }
 
         jsonResponse(['ok' => true, 'order' => $order, 'artworks' => $catalog]);

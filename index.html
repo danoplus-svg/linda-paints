@@ -481,9 +481,14 @@
             <input id="set-shipping" type="number" inputmode="numeric" min="0" step="1" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
           </div>
           <div>
-            <label for="set-venmo" class="block text-xs font-semibold text-[#A8A095] mb-1">Optional Venmo Handle (blank = hidden)</label>
-            <input id="set-venmo" type="text" placeholder="Leave blank for Cash at Pickup only" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+            <label for="set-tax-rate" class="block text-xs font-semibold text-[#C9A66B] mb-1">CT Sales Tax Rate (%) · 0 = off</label>
+            <input id="set-tax-rate" type="number" inputmode="decimal" min="0" max="25" step="0.01" placeholder="6.35" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
           </div>
+        </div>
+
+        <div>
+          <label for="set-venmo" class="block text-xs font-semibold text-[#A8A095] mb-1">Optional Venmo Handle (blank = hidden)</label>
+          <input id="set-venmo" type="text" placeholder="Leave blank for Cash at Pickup only" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
         </div>
 
         <div class="pt-2 border-t border-[#2A2622]">
@@ -567,6 +572,7 @@
           <div class="p-4 rounded-xl bg-[#141312] border border-[#2F2B26] space-y-1.5 text-sm">
             <div class="flex justify-between text-[#A8A095]"><span>Artwork (<span id="co-count">0</span>)</span><span id="co-sub">$0</span></div>
             <div class="flex justify-between text-[#A8A095]"><span>Shipping / Pickup</span><span id="co-ship">Free</span></div>
+            <div id="co-tax-row" class="flex justify-between text-[#A8A095]"><span>CT Sales Tax (<span id="co-tax-rate">6.35</span>%)</span><span id="co-tax">$0.00</span></div>
             <div class="flex justify-between font-bold text-base pt-2 border-t border-[#2A2622]"><span>Total</span><span id="co-total" class="text-[#C9A66B]">$0</span></div>
           </div>
           <button type="submit" id="co-submit-btn" class="w-full py-3 rounded-lg bg-[#C9A66B] text-[#141312] text-xs uppercase tracking-[0.16em] font-bold hover:bg-[#D8B880]">Place Order &amp; Reserve Originals</button>
@@ -640,6 +646,7 @@
     let cart = [];
     let isAdmin = false;
     let shippingRate = 65;
+    let taxRate = 6.35;
     let storePhone = '(203) 514-2013';
     let heroPaintingId = 'orange-koi-fish';
     let venmoHandle = '';
@@ -654,6 +661,11 @@
     const PREVIEW_CAT_KEY = 'lp_ghpages_catalog_v2';
     const PREVIEW_ORD_KEY = 'lp_ghpages_orders_v1';
     const PREVIEW_SET_KEY = 'lp_ghpages_settings_v2';
+
+    function formatMoney(n) {
+      const num = Math.round((Number(n) || 0) * 100) / 100;
+      return Number.isInteger(num) ? `$${num}` : `$${num.toFixed(2)}`;
+    }
 
     function getPaintingShipping(item) {
       return (item && item.shipping !== undefined && item.shipping !== null && item.shipping !== '')
@@ -687,12 +699,12 @@
       const persistCat = () => { try { localStorage.setItem(PREVIEW_CAT_KEY, JSON.stringify(localCat)); } catch (e) {} };
       const persistOrd = () => { try { localStorage.setItem(PREVIEW_ORD_KEY, JSON.stringify(localOrd)); } catch (e) {} };
 
-      let localSet = { notify_email: 'info@lindapaints.com', store_phone: '(203) 514-2013', shipping_rate: 65, venmo_handle: '', hero_painting_id: 'orange-koi-fish' };
+      let localSet = { notify_email: 'info@lindapaints.com', store_phone: '(203) 514-2013', shipping_rate: 65, tax_rate: 6.35, venmo_handle: '', hero_painting_id: 'orange-koi-fish' };
       try { localSet = { ...localSet, ...JSON.parse(localStorage.getItem(PREVIEW_SET_KEY) || '{}') }; } catch (e) {}
       const persistSet = () => { try { localStorage.setItem(PREVIEW_SET_KEY, JSON.stringify(localSet)); } catch (e) {} };
 
       if (action === 'catalog') {
-        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: Number(localSet.shipping_rate ?? 65), storePhone: localSet.store_phone, heroPaintingId: localSet.hero_painting_id, venmoHandle: localSet.venmo_handle, venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
+        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: Number(localSet.shipping_rate ?? 65), taxRate: Number(localSet.tax_rate ?? 6.35), storePhone: localSet.store_phone, heroPaintingId: localSet.hero_painting_id, venmoHandle: localSet.venmo_handle, venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
       }
       if (action === 'get_settings') return { ok: true, settings: localSet };
       if (action === 'save_settings') {
@@ -761,6 +773,9 @@
           }
         });
         const ship = payload.fulfillment === 'shipping' ? shipSum : 0;
+        const tRate = Math.max(0, Number(localSet.tax_rate ?? 6.35));
+        const tax = tRate > 0 ? Math.round(sub * (tRate / 100) * 100) / 100 : 0;
+        const total = Math.round((sub + ship + tax) * 100) / 100;
         const order = {
           id: 'LP-' + Math.floor(10000 + Math.random() * 90000),
           date: new Date().toLocaleDateString(),
@@ -770,7 +785,11 @@
           fulfillment: payload.fulfillment === 'pickup' ? 'Meriden, CT Local Pickup' : ('Insured Shipping: ' + (payload.address || 'Address provided')),
           paymentMethod: payload.paymentMethod === 'venmo' ? 'Venmo' : 'Cash at Pickup',
           items: orderedItems,
-          total: sub + ship,
+          subtotal: sub,
+          shipping: ship,
+          taxRate: tRate,
+          tax,
+          total,
           status: payload.paymentMethod === 'venmo' ? 'Awaiting Venmo' : 'Pending Pickup'
         };
         localOrd.unshift(order);
@@ -827,6 +846,7 @@
         artworks = data.artworks || [];
         isAdmin = Boolean(data.isAdmin);
         shippingRate = Number(data.shippingRate ?? 65);
+        taxRate = Number(data.taxRate ?? 6.35);
         storePhone = data.storePhone || '(203) 514-2013';
         heroPaintingId = data.heroPaintingId || 'orange-koi-fish';
         venmoHandle = (data.venmoHandle || '').replace(/^@/, '');
@@ -1097,11 +1117,19 @@
       const cartShipSum = cart.reduce((s, i) => s + Number(i.shipping ?? shippingRate), 0);
       document.getElementById('co-ship-label').textContent = cartShipSum;
       const ship = mode === 'shipping' ? cartShipSum : 0;
+      const tax = taxRate > 0 ? Math.round(sub * (taxRate / 100) * 100) / 100 : 0;
+      const total = Math.round((sub + ship + tax) * 100) / 100;
       document.getElementById('co-address-wrap').classList.toggle('hidden', mode !== 'shipping');
       document.getElementById('co-count').textContent = cart.length;
-      document.getElementById('co-sub').textContent = `$${sub}`;
-      document.getElementById('co-ship').textContent = ship ? `$${ship}` : 'Free';
-      document.getElementById('co-total').textContent = `$${sub + ship}`;
+      document.getElementById('co-sub').textContent = formatMoney(sub);
+      document.getElementById('co-ship').textContent = ship ? formatMoney(ship) : 'Free';
+      const taxRow = document.getElementById('co-tax-row');
+      if (taxRow) {
+        taxRow.classList.toggle('hidden', taxRate <= 0);
+        document.getElementById('co-tax-rate').textContent = taxRate;
+        document.getElementById('co-tax').textContent = `$${tax.toFixed(2)}`;
+      }
+      document.getElementById('co-total').textContent = formatMoney(total);
     }
 
     function copyTextValue(val, btnId, resetLabel) {
@@ -1133,18 +1161,19 @@
         updateCartUI(); renderCategoryTabs(); renderGallery();
         document.getElementById('checkout-form-wrap').classList.add('hidden');
         document.getElementById('checkout-success').classList.remove('hidden');
-        document.getElementById('co-confirm-text').textContent = `Order ${data.order.id} ($${data.order.total}) is reserved! We have been notified and will follow up at ${data.order.phone}.`;
+        document.getElementById('co-confirm-text').textContent = `Order ${data.order.id} (${formatMoney(data.order.total)}) is reserved! We have been notified and will follow up at ${data.order.phone}.`;
 
         const itemSummary = data.order.items.map(i => i.title).join(', ');
         const note = `Linda Paints Order ${data.order.id} - ${itemSummary}`;
 
         const venmoWrap = document.getElementById('co-venmo-wrap');
         if (venmoHandle && paymentMethod === 'venmo') {
-          const venmoUrl = `https://venmo.com/${encodeURIComponent(venmoHandle)}?txn=pay&amount=${encodeURIComponent(data.order.total)}&note=${encodeURIComponent(note)}`;
+          const venmoAmt = Number(data.order.total).toFixed(2);
+          const venmoUrl = `https://venmo.com/${encodeURIComponent(venmoHandle)}?txn=pay&amount=${encodeURIComponent(venmoAmt)}&note=${encodeURIComponent(note)}`;
           document.getElementById('co-venmo-handle-text').textContent = '@' + venmoHandle;
           document.getElementById('co-venmo-link').href = venmoUrl;
-          document.getElementById('co-venmo-btn-label').textContent = `Pay $${data.order.total} with Venmo`;
-          document.getElementById('co-venmo-note-hint').textContent = `Opens Venmo pre-filled with $${data.order.total} and note "${note}".`;
+          document.getElementById('co-venmo-btn-label').textContent = `Pay ${formatMoney(data.order.total)} with Venmo`;
+          document.getElementById('co-venmo-note-hint').textContent = `Opens Venmo pre-filled with ${formatMoney(data.order.total)} and note "${note}".`;
           venmoWrap.classList.remove('hidden');
         } else { venmoWrap.classList.add('hidden'); }
 
@@ -1384,6 +1413,7 @@
         document.getElementById('set-notify-email').value = s.notify_email || '';
         document.getElementById('set-store-phone').value = s.store_phone || '';
         document.getElementById('set-shipping').value = s.shipping_rate ?? 65;
+        document.getElementById('set-tax-rate').value = s.tax_rate ?? 6.35;
         document.getElementById('set-venmo').value = s.venmo_handle || '';
         document.getElementById('set-password').value = '';
       } catch (err) {}
@@ -1398,6 +1428,7 @@
           notify_email: document.getElementById('set-notify-email').value.trim(),
           store_phone: document.getElementById('set-store-phone').value.trim(),
           shipping_rate: Number(document.getElementById('set-shipping').value || 0),
+          tax_rate: Math.max(0, Number(document.getElementById('set-tax-rate').value || 0)),
           venmo_handle: document.getElementById('set-venmo').value.trim().replace(/^@/, '')
         };
         const newPw = document.getElementById('set-password').value;
@@ -1406,6 +1437,7 @@
         const s = data.settings;
         storePhone = s.store_phone;
         shippingRate = Number(s.shipping_rate);
+        taxRate = Number(s.tax_rate ?? 6.35);
         venmoHandle = s.venmo_handle || '';
         const vOpt = document.getElementById('co-venmo-option');
         if (vOpt) vOpt.classList.toggle('hidden', !venmoHandle);
@@ -1454,7 +1486,10 @@
               </div>
             </div>
             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2">
-              <div class="font-serif-display text-2xl font-semibold text-[#C9A66B]">$${ord.total}</div>
+              <div class="text-right">
+                <div class="font-serif-display text-2xl font-semibold text-[#C9A66B]">${formatMoney(ord.total)}</div>
+                ${Number(ord.tax) > 0 ? `<div class="text-[11px] text-[#8A8277]">incl. $${Number(ord.tax).toFixed(2)} tax</div>` : ''}
+              </div>
               ${ord.status === 'Cancelled' ? '' : `<button type="button" onclick="updateOrderStatus('${ord.id}','${ord.status === 'Paid / Completed' ? 'Awaiting Payment' : 'Paid / Completed'}')" class="px-3 py-1.5 rounded-lg border border-[#35302A] text-xs font-semibold text-[#F5F0E8] hover:border-[#C9A66B]">
                 Mark ${ord.status === 'Paid / Completed' ? 'Unpaid' : 'Paid / Completed'}
               </button>
