@@ -15,12 +15,11 @@ This is a **100% self-hosted PHP + HTML/JS** e-commerce website and phone-camera
 - Click **Upload**, select `linda-paints-inmotion.zip`, then right-click the uploaded ZIP and choose **Extract**.
 - Make sure `index.html`, `api.php`, `config.php`, `.htaccess`, `assets/`, `uploads/`, and `data/` are directly inside the document root (not nested in an extra subfolder).
 
-### 3. Edit `config.php` (Password, Email & Zelle)
+### 3. Edit `config.php` (Password & Email)
 - In cPanel File Manager, right-click **`config.php`** → **Edit**:
   - Change `'admin_password'` from `LindaPaints2026!` to your own private password.
   - Set `'notify_email'` to Cameron's or Linda's email address for instant order alerts.
-  - Set `'zelle_recipient'` (phone or email enrolled in Zelle) and `'zelle_name'` for \$0-fee instant bank payments.
-  - *(Optional)* Add `'venmo_handle'` or `'stripe_payment_link'` if you ever want to offer those alongside Zelle.
+  - *(Optional)* Add `'venmo_handle'` or `'stripe_payment_link'` if you ever want to offer those alongside Cash at Pickup.
 
 ### 4. Upload Paintings From a Phone!
 - Open `https://your-domain.com/#studio` on Linda's or Cameron's iPhone/Android.

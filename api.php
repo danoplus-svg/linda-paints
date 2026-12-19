@@ -157,8 +157,6 @@ switch ($action) {
             'shippingRate' => (int)($config['shipping_rate'] ?? 65),
             'storePhone' => (string)($config['store_phone'] ?? '(203) 514-2013'),
             'heroPaintingId' => (string)($config['hero_painting_id'] ?? 'orange-koi-fish'),
-            'zelleRecipient' => (string)($config['zelle_recipient'] ?? ''),
-            'zelleName' => (string)($config['zelle_name'] ?? 'Linda DeMerchant'),
             'venmoHandle' => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
             'venmoDisplayName' => (string)($config['venmo_display_name'] ?? 'Linda Paints'),
             'stripePaymentLink' => (string)($config['stripe_payment_link'] ?? ''),
@@ -282,8 +280,6 @@ switch ($action) {
         jsonResponse([
             'ok' => true,
             'settings' => [
-                'zelle_recipient'    => (string)($config['zelle_recipient'] ?? ''),
-                'zelle_name'         => (string)($config['zelle_name'] ?? 'Linda DeMerchant'),
                 'notify_email'       => (string)($config['notify_email'] ?? ''),
                 'store_phone'        => (string)($config['store_phone'] ?? '(203) 514-2013'),
                 'shipping_rate'      => (int)($config['shipping_rate'] ?? 65),
@@ -296,7 +292,7 @@ switch ($action) {
         requireAdmin();
         $body = getJsonBody();
         $current = readJsonFile($settingsFile, []);
-        $allowed = ['zelle_recipient', 'zelle_name', 'notify_email', 'store_phone', 'venmo_handle', 'hero_painting_id'];
+        $allowed = ['notify_email', 'store_phone', 'venmo_handle', 'hero_painting_id'];
         foreach ($allowed as $key) {
             if (array_key_exists($key, $body)) {
                 $current[$key] = trim((string)$body[$key]);
@@ -313,8 +309,6 @@ switch ($action) {
         jsonResponse([
             'ok' => true,
             'settings' => [
-                'zelle_recipient'    => (string)($merged['zelle_recipient'] ?? ''),
-                'zelle_name'         => (string)($merged['zelle_name'] ?? 'Linda DeMerchant'),
                 'notify_email'       => (string)($merged['notify_email'] ?? ''),
                 'store_phone'        => (string)($merged['store_phone'] ?? '(203) 514-2013'),
                 'shipping_rate'      => (int)($merged['shipping_rate'] ?? 65),
@@ -338,15 +332,13 @@ switch ($action) {
         $phone = trim((string)($body['phone'] ?? ''));
         $email = trim((string)($body['email'] ?? ''));
         $mode  = (string)($body['fulfillment'] ?? 'pickup');
-        $payMethod = (string)($body['paymentMethod'] ?? 'zelle');
+        $payMethod = (string)($body['paymentMethod'] ?? 'pickup_cash');
         $payLabelMap = [
-            'zelle'       => 'Zelle',
             'pickup_cash' => 'Cash at Pickup',
             'venmo'       => 'Venmo',
         ];
-        $payLabel = $payLabelMap[$payMethod] ?? 'Zelle';
+        $payLabel = $payLabelMap[$payMethod] ?? 'Cash at Pickup';
         $statusMap = [
-            'zelle'       => 'Awaiting Zelle',
             'pickup_cash' => 'Pending Pickup',
             'venmo'       => 'Awaiting Venmo',
         ];

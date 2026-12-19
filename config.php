@@ -18,11 +18,7 @@ return [
     'store_location' => 'Meriden, CT',
     'shipping_rate'  => 65,
 
-    // Zelle payment settings ($0 fee — phone number or email enrolled in Zelle)
-    'zelle_recipient'    => '203-514-2013',
-    'zelle_name'         => 'Linda DeMerchant',
-
-    // Optional: Add a Venmo handle (without @) if you also want to show Venmo at checkout
+    // Optional: Add a Venmo handle (without @) if you want to show Venmo at checkout
     'venmo_handle'       => '',
     'venmo_display_name' => 'Linda Paints',
 
