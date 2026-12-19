@@ -350,10 +350,14 @@ switch ($action) {
         ];
         $initialStatus = $statusMap[$payMethod] ?? 'Pending';
         $addr  = trim((string)($body['address'] ?? ''));
+        $shippingState = strtoupper(trim((string)($body['shippingState'] ?? '')));
         $itemIds = is_array($body['itemIds'] ?? null) ? $body['itemIds'] : [];
 
         if ($buyer === '' || $phone === '' || $email === '' || empty($itemIds)) {
             jsonResponse(['ok' => false, 'error' => 'Please complete all required fields.'], 400);
+        }
+        if ($mode === 'shipping' && $shippingState === '') {
+            jsonResponse(['ok' => false, 'error' => 'Please select a shipping state.'], 400);
         }
 
         $catalog = readJsonFile($catalogFile, []);
@@ -380,12 +384,17 @@ switch ($action) {
         }
 
         $shipping = $mode === 'shipping' ? $shippingSum : 0;
-        $taxRate = max(0.0, (float)($config['tax_rate'] ?? 6.35));
+        $isTaxable = ($mode === 'pickup') || ($shippingState === 'CT');
+        $taxRate = $isTaxable ? max(0.0, (float)($config['tax_rate'] ?? 6.35)) : 0.0;
         $tax = $taxRate > 0 ? round($subtotal * ($taxRate / 100), 2) : 0.0;
         $total = round($subtotal + $shipping + $tax, 2);
         $totalFmt = number_format($total, 2);
         $taxFmt = number_format($tax, 2);
         $orderId = 'LP-' . random_int(10000, 99999);
+        $addrDisplay = $addr;
+        if ($shippingState !== '' && ($addrDisplay === '' || !preg_match('/\b' . preg_quote($shippingState, '/') . '\b/i', $addrDisplay))) {
+            $addrDisplay = trim($addrDisplay . ($addrDisplay !== '' ? ', ' : '') . $shippingState);
+        }
 
         $order = [
             'id'            => $orderId,
@@ -393,7 +402,8 @@ switch ($action) {
             'buyer'         => $buyer,
             'phone'         => $phone,
             'email'         => $email,
-            'fulfillment'   => $mode === 'pickup' ? 'Meriden, CT Local Pickup' : 'Insured Shipping: ' . ($addr ?: 'Pending address'),
+            'fulfillment'   => $mode === 'pickup' ? 'Meriden, CT Local Pickup' : 'Insured Shipping: ' . ($addrDisplay ?: 'Pending address'),
+            'shippingState' => $mode === 'shipping' ? $shippingState : 'CT',
             'paymentMethod' => $payLabel,
             'items'         => $orderedItems,
             'subtotal'      => $subtotal,
