@@ -156,7 +156,7 @@ switch ($action) {
             'isAdmin' => isAdmin(),
             'shippingRate' => (int)($config['shipping_rate'] ?? 65),
             'taxRate' => (float)($config['tax_rate'] ?? 6.35),
-            'storePhone' => (string)($config['store_phone'] ?? '(203) 514-2013'),
+            'storePhone' => (string)($config['store_phone'] ?? '(860) 356-9529'),
             'heroPaintingId' => (string)($config['hero_painting_id'] ?? 'orange-koi-fish'),
             'venmoHandle' => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
             'venmoDisplayName' => (string)($config['venmo_display_name'] ?? 'Linda Paints'),
@@ -282,7 +282,7 @@ switch ($action) {
             'ok' => true,
             'settings' => [
                 'notify_email'       => (string)($config['notify_email'] ?? ''),
-                'store_phone'        => (string)($config['store_phone'] ?? '(203) 514-2013'),
+                'store_phone'        => (string)($config['store_phone'] ?? '(860) 356-9529'),
                 'shipping_rate'      => (int)($config['shipping_rate'] ?? 65),
                 'tax_rate'           => (float)($config['tax_rate'] ?? 6.35),
                 'venmo_handle'       => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
@@ -315,7 +315,7 @@ switch ($action) {
             'ok' => true,
             'settings' => [
                 'notify_email'       => (string)($merged['notify_email'] ?? ''),
-                'store_phone'        => (string)($merged['store_phone'] ?? '(203) 514-2013'),
+                'store_phone'        => (string)($merged['store_phone'] ?? '(860) 356-9529'),
                 'shipping_rate'      => (int)($merged['shipping_rate'] ?? 65),
                 'tax_rate'           => (float)($merged['tax_rate'] ?? 6.35),
                 'venmo_handle'       => ltrim((string)($merged['venmo_handle'] ?? ''), '@'),

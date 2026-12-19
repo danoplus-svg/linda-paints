@@ -14,7 +14,7 @@ return [
 
     // Store settings
     'store_name'     => 'Linda Paints',
-    'store_phone'    => '(203) 514-2013',
+    'store_phone'    => '(860) 356-9529',
     'store_location' => 'Meriden, CT',
     'shipping_rate'  => 65,
     'tax_rate'       => 6.35, // CT sales tax % (set to 0 to disable)
