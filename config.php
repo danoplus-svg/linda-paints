@@ -16,7 +16,7 @@ return [
     'store_name'     => 'Linda Paints',
     'store_phone'    => '(203) 514-2013',
     'store_location' => 'Meriden, CT',
-    'shipping_rate'  => 25,
+    'shipping_rate'  => 65,
 
     // Zelle payment settings ($0 fee — phone number or email enrolled in Zelle)
     'zelle_recipient'    => '203-514-2013',

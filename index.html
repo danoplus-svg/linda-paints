@@ -259,7 +259,7 @@
             <h2 class="font-serif-display text-3xl font-semibold text-[#F5F0E8] mb-3">Meriden, CT Pickup or Shipping</h2>
             <ul class="space-y-2.5 text-sm text-[#A8A095] mb-5">
               <li><strong class="text-[#F5F0E8]">Free Local Pickup:</strong> View and pick up your painting in person in Meriden, CT (minutes off I-91 / Route 15).</li>
-              <li><strong class="text-[#F5F0E8]">Insured Shipping ($<span id="pickup-ship-rate">25</span> flat rate):</strong> Protective corner guards and tracked US delivery.</li>
+              <li><strong class="text-[#F5F0E8]">Insured Shipping (default $<span id="pickup-ship-rate">65</span>/piece):</strong> Protective corner guards and tracked US delivery, priced per painting.</li>
               <li><strong class="text-[#F5F0E8]">Zelle ($0 Fee) or Cash:</strong> Instant bank transfer with zero processing fees, or pay in person.</li>
             </ul>
             <a href="https://maps.google.com/?q=Meriden,+CT,+USA" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-wider font-semibold text-[#C9A66B] hover:underline">Open Meriden, CT in Maps ↗</a>
@@ -385,14 +385,23 @@
                 <button type="button" onclick="setQuickPrice(300)" class="px-2.5 py-1 rounded-full bg-[#25221E] border border-[#35302A] hover:border-[#C9A66B] hover:text-[#C9A66B] text-xs font-semibold">$300</button>
               </div>
             </div>
-            <div>
-              <label for="up-category" class="block text-xs font-semibold text-[#A8A095] mb-1">Category</label>
-              <select id="up-category" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B]">
-                <option value="seascapes">Seascapes &amp; Coastal</option>
-                <option value="wildlife">Wildlife &amp; Birds</option>
-                <option value="landscapes">Landscapes</option>
-                <option value="florals">Florals &amp; Still Life</option>
-              </select>
+            <div class="space-y-3">
+              <div>
+                <label for="up-shipping" class="block text-xs font-semibold text-[#A8A095] mb-1">Shipping Cost (USD) · Default $65</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-[#A8A095]">$</span>
+                  <input id="up-shipping" type="number" inputmode="numeric" min="0" step="1" value="65" placeholder="65" class="w-full pl-8 pr-3 py-2.5 font-semibold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label for="up-category" class="block text-xs font-semibold text-[#A8A095] mb-1">Category</label>
+                <select id="up-category" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B]">
+                  <option value="seascapes">Seascapes &amp; Coastal</option>
+                  <option value="wildlife">Wildlife &amp; Birds</option>
+                  <option value="landscapes">Landscapes</option>
+                  <option value="florals">Florals &amp; Still Life</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
@@ -480,7 +489,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label for="set-shipping" class="block text-xs font-semibold text-[#A8A095] mb-1">Insured Shipping Flat Rate ($)</label>
+            <label for="set-shipping" class="block text-xs font-semibold text-[#A8A095] mb-1">Default Shipping Cost ($)</label>
             <input id="set-shipping" type="number" inputmode="numeric" min="0" step="1" class="w-full px-3.5 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-xl focus:border-[#C9A66B] focus:outline-none" />
           </div>
           <div>
@@ -551,7 +560,7 @@
           <input id="co-email" type="email" required placeholder="Email Address *" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg focus:outline-none focus:border-[#C9A66B]" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
             <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]"><input type="radio" name="fulfillment" value="pickup" checked onchange="updateCheckoutTotal()" class="mt-1 accent-[#C9A66B]" /><span><strong>Meriden Pickup</strong><span class="block text-xs text-[#8A8277]">Free</span></span></label>
-            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]"><input type="radio" name="fulfillment" value="shipping" onchange="updateCheckoutTotal()" class="mt-1 accent-[#C9A66B]" /><span><strong>Insured Shipping</strong><span class="block text-xs text-[#8A8277]">+$<span id="co-ship-label">25</span></span></span></label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]"><input type="radio" name="fulfillment" value="shipping" onchange="updateCheckoutTotal()" class="mt-1 accent-[#C9A66B]" /><span><strong>Insured Shipping</strong><span class="block text-xs text-[#8A8277]">+$<span id="co-ship-label">65</span></span></span></label>
           </div>
           <div id="co-address-wrap" class="hidden"><input id="co-address" type="text" placeholder="Shipping Address" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg" /></div>
           <div>
@@ -649,6 +658,7 @@
               <div class="flex justify-between"><dt class="text-[#8A8277]">Frame</dt><dd id="modal-frame" class="font-medium text-right text-[#F5F0E8]"></dd></div>
               <div class="flex justify-between"><dt class="text-[#8A8277]">Dimensions</dt><dd id="modal-size" class="font-medium text-right text-[#F5F0E8]"></dd></div>
               <div class="flex justify-between"><dt class="text-[#8A8277]">Signature</dt><dd id="modal-sig" class="font-medium text-right text-[#F5F0E8]"></dd></div>
+              <div class="flex justify-between"><dt class="text-[#8A8277]">Shipping</dt><dd id="modal-shipping" class="font-medium text-right text-[#C9A66B]"></dd></div>
             </dl>
           </div>
           <div class="space-y-2.5">
@@ -665,7 +675,7 @@
     let orders = [];
     let cart = [];
     let isAdmin = false;
-    let shippingRate = 25;
+    let shippingRate = 65;
     let storePhone = '(203) 514-2013';
     let heroPaintingId = 'orange-koi-fish';
     let zelleRecipient = '203-514-2013';
@@ -682,7 +692,13 @@
     let staticPreviewMode = false;
     const PREVIEW_CAT_KEY = 'lp_ghpages_catalog_v2';
     const PREVIEW_ORD_KEY = 'lp_ghpages_orders_v1';
-    const PREVIEW_SET_KEY = 'lp_ghpages_settings_v1';
+    const PREVIEW_SET_KEY = 'lp_ghpages_settings_v2';
+
+    function getPaintingShipping(item) {
+      return (item && item.shipping !== undefined && item.shipping !== null && item.shipping !== '')
+        ? Math.max(0, Number(item.shipping))
+        : shippingRate;
+    }
 
     function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
     function categoryLabel(c) { return { seascapes: 'Seascapes & Coastal', wildlife: 'Wildlife & Birds', landscapes: 'Landscapes', florals: 'Florals & Still Life' }[c] || 'Original'; }
@@ -710,12 +726,12 @@
       const persistCat = () => { try { localStorage.setItem(PREVIEW_CAT_KEY, JSON.stringify(localCat)); } catch (e) {} };
       const persistOrd = () => { try { localStorage.setItem(PREVIEW_ORD_KEY, JSON.stringify(localOrd)); } catch (e) {} };
 
-      let localSet = { zelle_recipient: '203-514-2013', zelle_name: 'Linda DeMerchant', notify_email: 'info@lindapaints.com', store_phone: '(203) 514-2013', shipping_rate: 25, venmo_handle: '', hero_painting_id: 'orange-koi-fish' };
+      let localSet = { zelle_recipient: '203-514-2013', zelle_name: 'Linda DeMerchant', notify_email: 'info@lindapaints.com', store_phone: '(203) 514-2013', shipping_rate: 65, venmo_handle: '', hero_painting_id: 'orange-koi-fish' };
       try { localSet = { ...localSet, ...JSON.parse(localStorage.getItem(PREVIEW_SET_KEY) || '{}') }; } catch (e) {}
       const persistSet = () => { try { localStorage.setItem(PREVIEW_SET_KEY, JSON.stringify(localSet)); } catch (e) {} };
 
       if (action === 'catalog') {
-        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: Number(localSet.shipping_rate), storePhone: localSet.store_phone, heroPaintingId: localSet.hero_painting_id, zelleRecipient: localSet.zelle_recipient, zelleName: localSet.zelle_name, venmoHandle: localSet.venmo_handle, venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
+        return { ok: true, artworks: localCat, isAdmin: true, shippingRate: Number(localSet.shipping_rate ?? 65), storePhone: localSet.store_phone, heroPaintingId: localSet.hero_painting_id, zelleRecipient: localSet.zelle_recipient, zelleName: localSet.zelle_name, venmoHandle: localSet.venmo_handle, venmoDisplayName: 'Linda Paints', stripePaymentLink: '' };
       }
       if (action === 'get_settings') return { ok: true, settings: localSet };
       if (action === 'save_settings') {
@@ -727,10 +743,13 @@
       if (action === 'logout') return { ok: true, isAdmin: false };
       if (action === 'orders') return { ok: true, orders: localOrd };
       if (action === 'save_painting') {
+        const defShip = Number(localSet.shipping_rate ?? 65);
+        const itemShip = (payload.shipping !== undefined && payload.shipping !== '' && payload.shipping !== null) ? Math.max(0, Number(payload.shipping)) : defShip;
         const entry = {
           id: payload.id || ('art-' + Date.now()),
           title: payload.title,
           price: Math.max(1, Number(payload.price)),
+          shipping: itemShip,
           category: payload.category || 'seascapes',
           size: payload.size || 'Original Canvas',
           frame: payload.frame || 'Framed canvas',
@@ -753,6 +772,7 @@
         const item = localCat.find(a => a.id === payload.id);
         if (item) {
           if (payload.price !== undefined) item.price = Math.max(1, Number(payload.price));
+          if (payload.shipping !== undefined) item.shipping = Math.max(0, Number(payload.shipping));
           if (payload.sold !== undefined) item.sold = Boolean(payload.sold);
           if (payload.featured !== undefined) item.featured = Boolean(payload.featured);
           persistCat();
@@ -765,13 +785,21 @@
         return { ok: true, artworks: localCat };
       }
       if (action === 'create_order') {
+        const defShip = Number(localSet.shipping_rate ?? 65);
         const orderedItems = [];
         let sub = 0;
+        let shipSum = 0;
         (payload.itemIds || []).forEach(id => {
           const item = localCat.find(a => a.id === id);
-          if (item && !item.sold) { item.sold = true; orderedItems.push({ id: item.id, title: item.title, price: item.price }); sub += Number(item.price); }
+          if (item && !item.sold) {
+            const s = (item.shipping !== undefined && item.shipping !== null && item.shipping !== '') ? Math.max(0, Number(item.shipping)) : defShip;
+            item.sold = true;
+            orderedItems.push({ id: item.id, title: item.title, price: item.price, shipping: s });
+            sub += Number(item.price);
+            shipSum += s;
+          }
         });
-        const ship = payload.fulfillment === 'shipping' ? 25 : 0;
+        const ship = payload.fulfillment === 'shipping' ? shipSum : 0;
         const order = {
           id: 'LP-' + Math.floor(10000 + Math.random() * 90000),
           date: new Date().toLocaleDateString(),
@@ -837,7 +865,7 @@
         const data = await apiCall('catalog');
         artworks = data.artworks || [];
         isAdmin = Boolean(data.isAdmin);
-        shippingRate = Number(data.shippingRate ?? 25);
+        shippingRate = Number(data.shippingRate ?? 65);
         storePhone = data.storePhone || '(203) 514-2013';
         heroPaintingId = data.heroPaintingId || 'orange-koi-fish';
         zelleRecipient = data.zelleRecipient || '203-514-2013';
@@ -849,6 +877,8 @@
         if (vOpt) vOpt.classList.toggle('hidden', !venmoHandle);
         document.getElementById('pickup-ship-rate').textContent = shippingRate;
         document.getElementById('co-ship-label').textContent = shippingRate;
+        const upShipEl = document.getElementById('up-shipping');
+        if (upShipEl && !document.getElementById('edit-id').value) upShipEl.value = shippingRate;
         renderHeroPainting();
         renderCategoryTabs();
         renderGallery();
@@ -1035,6 +1065,8 @@
       document.getElementById('modal-frame').textContent = active.frame || 'Framed';
       document.getElementById('modal-size').textContent = active.size || 'Original Canvas';
       document.getElementById('modal-sig').textContent = item.signature || 'Linda DeMerchant';
+      const itemShip = getPaintingShipping(item);
+      document.getElementById('modal-shipping').textContent = itemShip === 0 ? 'Free Shipping' : `$${itemShip} (Free Meriden pickup)`;
 
       const mp = document.getElementById('modal-marketplace');
       if (active.marketplace) { mp.href = active.marketplace; mp.classList.remove('hidden'); } else { mp.classList.add('hidden'); }
@@ -1067,7 +1099,7 @@
       const item = artworks.find(a => a.id === id);
       if (!item || item.sold || cart.some(c => c.id === id)) return;
       const active = item.variants ? item.variants[vIdx] : item;
-      cart.push({ id: item.id, title: item.variants ? active.label.split(' — ')[0] : item.title, price: Number(active.price), img: item.img || '', frame: active.frame || item.frame, palette: item.palette });
+      cart.push({ id: item.id, title: item.variants ? active.label.split(' — ')[0] : item.title, price: Number(active.price), shipping: getPaintingShipping(item), img: item.img || '', frame: active.frame || item.frame, palette: item.palette });
       updateCartUI(); renderGallery(); showToast(`Added "${item.title}" to cart!`);
     }
     function removeFromCart(id) { cart = cart.filter(c => c.id !== id); updateCartUI(); renderGallery(); }
@@ -1084,7 +1116,7 @@
       list.innerHTML = cart.map(i => `
         <div class="bg-[#1C1A18] rounded-xl border border-[#2F2B26] p-3 flex items-center gap-3">
           <div class="w-14 h-12 rounded-lg overflow-hidden bg-[#141312] shrink-0">${i.img ? `<img src="${escapeHtml(i.img)}" class="w-full h-full object-cover" />` : renderCatalogCanvasSVG(i)}</div>
-          <div class="flex-1 min-w-0"><div class="font-serif-display font-semibold text-base truncate">${escapeHtml(i.title)}</div><div class="text-sm font-semibold text-[#C9A66B]">$${i.price}</div></div>
+          <div class="flex-1 min-w-0"><div class="font-serif-display font-semibold text-base truncate">${escapeHtml(i.title)}</div><div class="text-sm font-semibold text-[#C9A66B]">$${i.price} <span class="text-[11px] font-normal text-[#8A8277]">· Ship $${i.shipping}</span></div></div>
           <button type="button" onclick="removeFromCart('${i.id}')" class="text-xs text-[#8A8277] hover:text-red-400">Remove</button>
         </div>`).join('');
     }
@@ -1103,7 +1135,9 @@
     function updateCheckoutTotal() {
       const mode = document.querySelector('input[name="fulfillment"]:checked').value;
       const sub = cart.reduce((s, i) => s + i.price, 0);
-      const ship = mode === 'shipping' ? shippingRate : 0;
+      const cartShipSum = cart.reduce((s, i) => s + Number(i.shipping ?? shippingRate), 0);
+      document.getElementById('co-ship-label').textContent = cartShipSum;
+      const ship = mode === 'shipping' ? cartShipSum : 0;
       document.getElementById('co-address-wrap').classList.toggle('hidden', mode !== 'shipping');
       document.getElementById('co-count').textContent = cart.length;
       document.getElementById('co-sub').textContent = `$${sub}`;
@@ -1244,6 +1278,7 @@
           imageDataUrl: uploadedImageDataUrl,
           title: document.getElementById('up-title').value.trim(),
           price: Number(document.getElementById('up-price').value),
+          shipping: document.getElementById('up-shipping').value === '' ? shippingRate : Math.max(0, Number(document.getElementById('up-shipping').value)),
           category: document.getElementById('up-category').value,
           size: document.getElementById('up-size').value.trim(),
           frame: document.getElementById('up-frame').value.trim(),
@@ -1268,6 +1303,7 @@
       document.getElementById('edit-existing-img').value = item.img || '';
       document.getElementById('up-title').value = item.title;
       document.getElementById('up-price').value = item.price;
+      document.getElementById('up-shipping').value = getPaintingShipping(item);
       document.getElementById('up-category').value = item.category;
       document.getElementById('up-size').value = item.size || '';
       document.getElementById('up-frame').value = item.frame || '';
@@ -1288,6 +1324,7 @@
       document.getElementById('upload-form').reset();
       document.getElementById('edit-id').value = '';
       document.getElementById('edit-existing-img').value = '';
+      document.getElementById('up-shipping').value = shippingRate;
       document.getElementById('up-sig').value = 'Linda DeMerchant · Acrylic';
       document.getElementById('up-featured').checked = true;
       document.getElementById('up-new').checked = true;
@@ -1319,7 +1356,11 @@
             <button type="button" onclick="toggleSold('${item.id}', ${!item.sold})" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${item.sold ? 'bg-red-950 text-red-300 border-red-700/40' : 'bg-emerald-950 text-emerald-300 border-emerald-700/40'}">${item.sold ? 'Sold' : 'Available'}</button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#2A2622]">
-            <div class="flex items-center gap-1.5"><span class="text-[#C9A66B]">$</span><input type="number" inputmode="numeric" value="${item.price}" id="mprice-${item.id}" class="w-20 px-2 py-1 text-sm font-bold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg" /><button type="button" onclick="saveInlinePrice('${item.id}','mprice-')" class="px-3 py-1.5 rounded-lg bg-[#C9A66B] text-[#141312] text-xs font-bold">Save</button></div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] text-[#8A8277]">Price $</span><input type="number" inputmode="numeric" value="${item.price}" id="mprice-${item.id}" class="w-16 px-2 py-1 text-sm font-bold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg" />
+              <span class="text-[11px] text-[#8A8277] ml-1">Ship $</span><input type="number" inputmode="numeric" min="0" value="${getPaintingShipping(item)}" id="mship-${item.id}" class="w-14 px-2 py-1 text-sm font-semibold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg" />
+              <button type="button" onclick="saveInlinePrice('${item.id}','mprice-','mship-')" class="px-3 py-1.5 rounded-lg bg-[#C9A66B] text-[#141312] text-xs font-bold">Save</button>
+            </div>
             <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
               <button type="button" onclick="toggleFeatured('${item.id}', ${!item.featured})" class="${item.featured ? 'text-[#C9A66B]' : 'text-[#8A8277]'}">${item.featured ? '★ Featured' : '☆ Feature'}</button>
               <button type="button" onclick="setHeroPainting('${item.id}')" class="${item.id === heroPaintingId ? 'text-emerald-400' : 'text-[#A8A095] hover:text-[#C9A66B]'}">${item.id === heroPaintingId ? 'Hero ✓' : 'Set Hero'}</button>
@@ -1333,7 +1374,13 @@
         <tr class="hover:bg-[#23201D]">
           <td class="py-3 px-4"><div class="flex items-center gap-3"><div class="w-12 h-10 rounded overflow-hidden bg-[#141312] shrink-0">${item.img ? `<img src="${escapeHtml(item.img)}" class="w-full h-full object-cover" />` : renderCatalogCanvasSVG(item)}</div><div class="font-semibold text-[#F5F0E8]">${escapeHtml(item.title)}</div></div></td>
           <td class="py-3 px-3 text-xs text-[#A8A095]">${categoryLabel(item.category)}</td>
-          <td class="py-3 px-3"><div class="flex items-center gap-1.5"><span class="text-[#C9A66B]">$</span><input type="number" value="${item.price}" id="dprice-${item.id}" class="w-20 px-2 py-1 font-semibold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-md" /><button type="button" onclick="saveInlinePrice('${item.id}','dprice-')" class="px-2.5 py-1 rounded-md bg-[#C9A66B] text-[#141312] text-xs font-bold">Save</button></div></td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[#C9A66B] text-xs">$</span><input type="number" value="${item.price}" id="dprice-${item.id}" class="w-16 px-2 py-1 font-semibold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-md" />
+              <span class="text-[#8A8277] text-xs ml-1">Ship $</span><input type="number" min="0" value="${getPaintingShipping(item)}" id="dship-${item.id}" class="w-14 px-2 py-1 font-semibold bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-md" />
+              <button type="button" onclick="saveInlinePrice('${item.id}','dprice-','dship-')" class="px-2.5 py-1 rounded-md bg-[#C9A66B] text-[#141312] text-xs font-bold">Save</button>
+            </div>
+          </td>
           <td class="py-3 px-3"><button type="button" onclick="toggleSold('${item.id}', ${!item.sold})" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${item.sold ? 'bg-red-950 text-red-300 border-red-700/40' : 'bg-emerald-950 text-emerald-300 border-emerald-700/40'}">${item.sold ? 'Sold' : 'Available'}</button></td>
           <td class="py-3 px-4 text-right space-x-2.5 whitespace-nowrap">
             <button type="button" onclick="toggleFeatured('${item.id}', ${!item.featured})" class="text-xs font-semibold ${item.featured ? 'text-[#C9A66B]' : 'text-[#8A8277]'}">${item.featured ? '★' : '☆'}</button>
@@ -1344,12 +1391,14 @@
         </tr>`).join('');
     }
 
-    async function saveInlinePrice(id, prefix) {
-      const price = Math.max(1, Number(document.getElementById(`${prefix}${id}`).value));
+    async function saveInlinePrice(id, pricePrefix, shipPrefix) {
+      const price = Math.max(1, Number(document.getElementById(`${pricePrefix}${id}`).value));
+      const shipEl = document.getElementById(`${shipPrefix}${id}`);
+      const shipping = shipEl ? Math.max(0, Number(shipEl.value)) : shippingRate;
       try {
-        const data = await apiCall('quick_update', { id, price });
+        const data = await apiCall('quick_update', { id, price, shipping });
         artworks = data.artworks; renderStudioStats(); renderInventoryViews(); renderHeroPainting(); renderGallery();
-        showToast(`Saved new price: $${price}`);
+        showToast(`Saved: $${price} (Ship $${shipping})`);
       } catch (err) { showToast(err.message, true); }
     }
 
@@ -1386,7 +1435,7 @@
         document.getElementById('set-zelle-name').value = s.zelle_name || '';
         document.getElementById('set-notify-email').value = s.notify_email || '';
         document.getElementById('set-store-phone').value = s.store_phone || '';
-        document.getElementById('set-shipping').value = s.shipping_rate ?? 25;
+        document.getElementById('set-shipping').value = s.shipping_rate ?? 65;
         document.getElementById('set-venmo').value = s.venmo_handle || '';
         document.getElementById('set-password').value = '';
       } catch (err) {}

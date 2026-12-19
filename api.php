@@ -154,7 +154,7 @@ switch ($action) {
             'ok' => true,
             'artworks' => $catalog,
             'isAdmin' => isAdmin(),
-            'shippingRate' => (int)($config['shipping_rate'] ?? 25),
+            'shippingRate' => (int)($config['shipping_rate'] ?? 65),
             'storePhone' => (string)($config['store_phone'] ?? '(203) 514-2013'),
             'heroPaintingId' => (string)($config['hero_painting_id'] ?? 'orange-koi-fish'),
             'zelleRecipient' => (string)($config['zelle_recipient'] ?? ''),
@@ -203,10 +203,16 @@ switch ($action) {
             $imgPath = $saved;
         }
 
+        $defaultShip = (int)($config['shipping_rate'] ?? 65);
+        $itemShipping = (isset($body['shipping']) && $body['shipping'] !== '' && $body['shipping'] !== null)
+            ? max(0, (int)$body['shipping'])
+            : $defaultShip;
+
         $entry = [
             'id'          => $editId !== '' ? $editId : ('art-' . time() . '-' . bin2hex(random_bytes(2))),
             'title'       => $title,
             'price'       => $price,
+            'shipping'    => $itemShipping,
             'category'    => (string)($body['category'] ?? 'seascapes'),
             'size'        => trim((string)($body['size'] ?? '')) ?: 'Original Canvas',
             'frame'       => trim((string)($body['frame'] ?? '')) ?: 'Framed canvas',
@@ -254,6 +260,9 @@ switch ($action) {
                         $catalog[$idx]['variants'][0]['price'] = $p;
                     }
                 }
+                if (isset($body['shipping'])) {
+                    $catalog[$idx]['shipping'] = max(0, (int)$body['shipping']);
+                }
                 if (isset($body['sold'])) {
                     $catalog[$idx]['sold'] = (bool)$body['sold'];
                 }
@@ -277,7 +286,7 @@ switch ($action) {
                 'zelle_name'         => (string)($config['zelle_name'] ?? 'Linda DeMerchant'),
                 'notify_email'       => (string)($config['notify_email'] ?? ''),
                 'store_phone'        => (string)($config['store_phone'] ?? '(203) 514-2013'),
-                'shipping_rate'      => (int)($config['shipping_rate'] ?? 25),
+                'shipping_rate'      => (int)($config['shipping_rate'] ?? 65),
                 'venmo_handle'       => ltrim((string)($config['venmo_handle'] ?? ''), '@'),
                 'hero_painting_id'   => (string)($config['hero_painting_id'] ?? 'orange-koi-fish'),
             ],
@@ -308,7 +317,7 @@ switch ($action) {
                 'zelle_name'         => (string)($merged['zelle_name'] ?? 'Linda DeMerchant'),
                 'notify_email'       => (string)($merged['notify_email'] ?? ''),
                 'store_phone'        => (string)($merged['store_phone'] ?? '(203) 514-2013'),
-                'shipping_rate'      => (int)($merged['shipping_rate'] ?? 25),
+                'shipping_rate'      => (int)($merged['shipping_rate'] ?? 65),
                 'venmo_handle'       => ltrim((string)($merged['venmo_handle'] ?? ''), '@'),
                 'hero_painting_id'   => (string)($merged['hero_painting_id'] ?? 'orange-koi-fish'),
             ],
@@ -350,17 +359,21 @@ switch ($action) {
         }
 
         $catalog = readJsonFile($catalogFile, []);
+        $defaultShip = (int)($config['shipping_rate'] ?? 65);
         $orderedItems = [];
         $subtotal = 0;
+        $shippingSum = 0;
 
         foreach ($catalog as $idx => $item) {
             if (in_array($item['id'], $itemIds, true)) {
                 if (!empty($item['sold'])) {
                     jsonResponse(['ok' => false, 'error' => '"' . $item['title'] . '" was just sold. Please remove it from your cart.'], 409);
                 }
+                $itemShip = isset($item['shipping']) ? max(0, (int)$item['shipping']) : $defaultShip;
                 $catalog[$idx]['sold'] = true;
-                $orderedItems[] = ['id' => $item['id'], 'title' => $item['title'], 'price' => (int)$item['price']];
+                $orderedItems[] = ['id' => $item['id'], 'title' => $item['title'], 'price' => (int)$item['price'], 'shipping' => $itemShip];
                 $subtotal += (int)$item['price'];
+                $shippingSum += $itemShip;
             }
         }
 
@@ -368,7 +381,7 @@ switch ($action) {
             jsonResponse(['ok' => false, 'error' => 'No valid available paintings selected.'], 400);
         }
 
-        $shipping = $mode === 'shipping' ? (int)($config['shipping_rate'] ?? 25) : 0;
+        $shipping = $mode === 'shipping' ? $shippingSum : 0;
         $total = $subtotal + $shipping;
         $orderId = 'LP-' . random_int(10000, 99999);
 
