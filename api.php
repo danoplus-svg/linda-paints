@@ -356,8 +356,13 @@ switch ($action) {
         if ($buyer === '' || $phone === '' || $email === '' || empty($itemIds)) {
             jsonResponse(['ok' => false, 'error' => 'Please complete all required fields.'], 400);
         }
-        if ($mode === 'shipping' && $shippingState === '') {
-            jsonResponse(['ok' => false, 'error' => 'Please select a shipping state.'], 400);
+        $continentalStates = [
+            'AL','AZ','AR','CA','CO','CT','DE','DC','FL','GA','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA',
+            'MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD',
+            'TN','TX','UT','VT','VA','WA','WV','WI','WY',
+        ];
+        if ($mode === 'shipping' && !in_array($shippingState, $continentalStates, true)) {
+            jsonResponse(['ok' => false, 'error' => 'Shipping is only available within the continental US (lower 48 states + DC).'], 400);
         }
 
         $catalog = readJsonFile($catalogFile, []);

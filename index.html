@@ -164,7 +164,7 @@
                 <span class="italic text-[#C9A66B] font-medium">by Linda DeMerchant</span>
               </h1>
               <p class="text-sm sm:text-base text-[#A8A095] leading-relaxed mb-7 max-w-lg">
-                One-of-a-kind original canvases, hand-painted and framed by <span class="text-[#F5F0E8] font-medium">Linda DeMerchant</span> in Connecticut. Reserve directly online for free Meriden pickup or insured US shipping.
+                One-of-a-kind original canvases, hand-painted and framed by <span class="text-[#F5F0E8] font-medium">Linda DeMerchant</span> in Connecticut. Reserve directly online for free Meriden pickup or insured continental US shipping.
               </p>
 
               <div class="flex flex-wrap items-center gap-3 mb-9">
@@ -258,7 +258,7 @@
             <h2 class="font-serif-display text-3xl font-semibold text-[#F5F0E8] mb-3">Meriden, CT Pickup or Shipping</h2>
             <ul class="space-y-2.5 text-sm text-[#A8A095] mb-5">
               <li><strong class="text-[#F5F0E8]">Free Local Pickup:</strong> View and pick up your painting in person in Meriden, CT (minutes off I-91 / Route 15).</li>
-              <li><strong class="text-[#F5F0E8]">Insured Shipping (default $<span id="pickup-ship-rate">65</span>/piece):</strong> Protective corner guards and tracked US delivery, priced per painting.</li>
+              <li><strong class="text-[#F5F0E8]">Insured Shipping (default $<span id="pickup-ship-rate">65</span>/piece):</strong> Protective corner guards and tracked continental US delivery, priced per painting.</li>
               <li><strong class="text-[#F5F0E8]">Direct Reservation:</strong> Reserve online and pay in person at pickup, or coordinate delivery directly with Linda.</li>
             </ul>
             <a href="https://maps.google.com/?q=Meriden,+CT,+USA" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-wider font-semibold text-[#C9A66B] hover:underline">Open Meriden, CT in Maps ↗</a>
@@ -553,27 +553,30 @@
           <input id="co-email" type="email" required placeholder="Email Address *" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg focus:outline-none focus:border-[#C9A66B]" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
             <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]"><input type="radio" name="fulfillment" value="pickup" checked onchange="updateCheckoutTotal()" class="mt-1 accent-[#C9A66B]" /><span><strong>Meriden Pickup</strong><span class="block text-xs text-[#8A8277]">Free</span></span></label>
-            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]"><input type="radio" name="fulfillment" value="shipping" onchange="updateCheckoutTotal()" class="mt-1 accent-[#C9A66B]" /><span><strong>Insured Shipping</strong><span class="block text-xs text-[#8A8277]">+$<span id="co-ship-label">65</span></span></span></label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#141312] border border-[#35302A] cursor-pointer has-[:checked]:border-[#C9A66B]"><input type="radio" name="fulfillment" value="shipping" onchange="updateCheckoutTotal()" class="mt-1 accent-[#C9A66B]" /><span><strong>Insured Shipping</strong><span class="block text-xs text-[#8A8277]">+$<span id="co-ship-label">65</span> · Continental US</span></span></label>
           </div>
-          <div id="co-address-wrap" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input id="co-address" type="text" placeholder="Street, City &amp; ZIP *" class="sm:col-span-2 w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg focus:outline-none focus:border-[#C9A66B]" />
-            <select id="co-state" onchange="updateCheckoutTotal()" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg focus:outline-none focus:border-[#C9A66B]">
-              <option value="">State *</option>
-              <option value="CT">CT (Connecticut)</option>
-              <option value="AL">AL</option><option value="AK">AK</option><option value="AZ">AZ</option><option value="AR">AR</option>
-              <option value="CA">CA</option><option value="CO">CO</option><option value="DE">DE</option><option value="DC">DC</option>
-              <option value="FL">FL</option><option value="GA">GA</option><option value="HI">HI</option><option value="ID">ID</option>
-              <option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option><option value="KS">KS</option>
-              <option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option>
-              <option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option>
-              <option value="MO">MO</option><option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option>
-              <option value="NH">NH</option><option value="NJ">NJ</option><option value="NM">NM</option><option value="NY">NY</option>
-              <option value="NC">NC</option><option value="ND">ND</option><option value="OH">OH</option><option value="OK">OK</option>
-              <option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option>
-              <option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option>
-              <option value="VT">VT</option><option value="VA">VA</option><option value="WA">WA</option><option value="WV">WV</option>
-              <option value="WI">WI</option><option value="WY">WY</option>
-            </select>
+          <div id="co-address-wrap" class="hidden space-y-1.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="co-address" type="text" placeholder="Street, City &amp; ZIP *" class="sm:col-span-2 w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] rounded-lg focus:outline-none focus:border-[#C9A66B]" />
+              <select id="co-state" onchange="updateCheckoutTotal()" class="w-full px-3 py-2.5 bg-[#141312] border border-[#35302A] text-[#F5F0E8] rounded-lg focus:outline-none focus:border-[#C9A66B]">
+                <option value="">State *</option>
+                <option value="CT">CT (Connecticut)</option>
+                <option value="AL">AL</option><option value="AZ">AZ</option><option value="AR">AR</option>
+                <option value="CA">CA</option><option value="CO">CO</option><option value="DE">DE</option><option value="DC">DC</option>
+                <option value="FL">FL</option><option value="GA">GA</option><option value="ID">ID</option>
+                <option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option><option value="KS">KS</option>
+                <option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option>
+                <option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option>
+                <option value="MO">MO</option><option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option>
+                <option value="NH">NH</option><option value="NJ">NJ</option><option value="NM">NM</option><option value="NY">NY</option>
+                <option value="NC">NC</option><option value="ND">ND</option><option value="OH">OH</option><option value="OK">OK</option>
+                <option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option>
+                <option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option>
+                <option value="VT">VT</option><option value="VA">VA</option><option value="WA">WA</option><option value="WV">WV</option>
+                <option value="WI">WI</option><option value="WY">WY</option>
+              </select>
+            </div>
+            <p class="text-[11px] text-[#8A8277]">Shipping is available within the continental US (lower 48 states + DC) only.</p>
           </div>
           <div>
             <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#A8A095] mb-1.5">Payment Method</span>
@@ -793,6 +796,10 @@
         });
         const ship = payload.fulfillment === 'shipping' ? shipSum : 0;
         const shipState = (payload.shippingState || '').toUpperCase();
+        const continentalStates = new Set(['AL','AZ','AR','CA','CO','CT','DE','DC','FL','GA','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY']);
+        if (payload.fulfillment === 'shipping' && !continentalStates.has(shipState)) {
+          return { ok: false, error: 'Shipping is only available within the continental US (lower 48 states + DC).' };
+        }
         const isTaxable = payload.fulfillment === 'pickup' || shipState === 'CT';
         const tRate = isTaxable ? Math.max(0, Number(localSet.tax_rate ?? 6.35)) : 0;
         const tax = tRate > 0 ? Math.round(sub * (tRate / 100) * 100) / 100 : 0;
